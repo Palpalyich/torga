@@ -1,0 +1,25 @@
+
+services:
+  db:
+    image: postgres:17
+    container_name: torga-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${DB_NAME:-torga}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Укажи DB_PASSWORD в .env}
+
+    ports:
+      - "5433:5432"
+    volumes:
+      - torga_postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-torga}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  torga_postgres_data:
