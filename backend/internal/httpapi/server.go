@@ -348,7 +348,10 @@ func (s *Server) listOpportunities(c *gin.Context, fav bool) {
 		size = 20
 	}
 	args := []any{}
-	where := []string{"o.status NOT IN ('cancelled','unavailable','closed')", "(o.deadline_at IS NULL OR o.deadline_at>now())"}
+	where := []string{}
+	if !fav {
+		where = append(where, "o.status NOT IN ('cancelled','unavailable','closed','stopped')", "(o.deadline_at IS NULL OR o.deadline_at>now())")
+	}
 	if fav {
 		args = append(args, uid(c))
 		where = append(where, "EXISTS(SELECT 1 FROM favorites f WHERE f.opportunity_id=o.id AND f.user_id=$1)")
@@ -403,12 +406,11 @@ func (s *Server) listOpportunities(c *gin.Context, fav bool) {
 	case "price_asc":
 		order = "pd.monthly_price ASC NULLS LAST,pd.price ASC NULLS LAST,o.id"
 	}
-	query := `SELECT o.id,o.kind,c.code,c.name,o.title,o.region_code,o.city,o.status,o.source_url,o.published_at,o.deadline_at,o.updated_at,src.code,src.name,pd.transaction_type,pd.price::text,pd.price_period,pd.monthly_price::text,pd.currency,pd.vat_status,pd.area_m2::text,sd.support_type,sd.amount_max::text,sd.industries,sd.recipients,EXISTS(SELECT 1 FROM favorites f WHERE f.opportunity_id=o.id AND f.user_id=`
-	favoriteUser := "NULL::uuid"
-	if _, ok := c.Get("user_id"); ok {
-		favoriteUser = "'" + uid(c) + "'::uuid"
+	favoriteExpr := "false"
+	if fav {
+		favoriteExpr = "true"
 	}
-	query += favoriteUser + `) FROM opportunities o JOIN categories c ON c.id=o.category_id JOIN sources src ON src.id=o.source_id LEFT JOIN property_details pd ON pd.opportunity_id=o.id LEFT JOIN support_details sd ON sd.opportunity_id=o.id WHERE ` + w + ` ORDER BY ` + order + ` LIMIT $` + strconv.Itoa(len(args)-1) + ` OFFSET $` + strconv.Itoa(len(args))
+	query := `SELECT o.id,o.kind,c.code,c.name,o.title,o.region_code,o.city,o.status,o.source_url,o.published_at,o.deadline_at,o.updated_at,src.code,src.name,pd.transaction_type,pd.price::text,pd.price_period,pd.monthly_price::text,pd.currency,pd.vat_status,pd.area_m2::text,sd.support_type,sd.amount_max::text,sd.industries,sd.recipients,` + favoriteExpr + ` FROM opportunities o JOIN categories c ON c.id=o.category_id JOIN sources src ON src.id=o.source_id LEFT JOIN property_details pd ON pd.opportunity_id=o.id LEFT JOIN support_details sd ON sd.opportunity_id=o.id WHERE ` + w + ` ORDER BY ` + order + ` LIMIT $` + strconv.Itoa(len(args)-1) + ` OFFSET $` + strconv.Itoa(len(args))
 	rows, e := s.db.Query(c, query, args...)
 	if e != nil {
 		fail(c, 500, "internal_error", "Ошибка получения каталога")
@@ -467,45 +469,57 @@ func (s *Server) opportunity(c *gin.Context) {
 		}
 	} else {
 		var stype, amount, recipients, conditions, requirements, procedure, documents, legal, operator *string
-		var industries []string
+		var industries, businessStages []string
 		var contacts []byte
-		e = s.db.QueryRow(c, `SELECT support_type,amount_max::text,industries,recipients,conditions,requirements,application_procedure,documents,legal_basis,operator,contacts FROM support_details WHERE opportunity_id=$1`, id).Scan(&stype, &amount, &industries, &recipients, &conditions, &requirements, &procedure, &documents, &legal, &operator, &contacts)
+		e = s.db.QueryRow(c, `SELECT support_type,amount_max::text,industries,recipients,business_stages,conditions,requirements,application_procedure,documents,legal_basis,operator,contacts FROM support_details WHERE opportunity_id=$1`, id).Scan(&stype, &amount, &industries, &recipients, &businessStages, &conditions, &requirements, &procedure, &documents, &legal, &operator, &contacts)
 		if e == nil {
-			out["support"] = gin.H{"support_type": stype, "amount_max": amount, "industries": industries, "recipients": recipients, "conditions": conditions, "requirements": requirements, "application_procedure": procedure, "documents": documents, "legal_basis": legal, "operator": operator, "contacts": contacts}
+			out["support"] = gin.H{"support_type": stype, "amount_max": amount, "industries": industries, "recipients": recipients, "business_stages": businessStages, "conditions": conditions, "requirements": requirements, "application_procedure": procedure, "documents": documents, "legal_basis": legal, "operator": operator, "contacts": contacts}
 		}
 	}
 	c.JSON(200, out)
 }
 func (s *Server) addFavorite(c *gin.Context)    { s.favoriteChange(c, true) }
 func (s *Server) deleteFavorite(c *gin.Context) { s.favoriteChange(c, false) }
+
 func (s *Server) favoriteChange(c *gin.Context, add bool) {
-	id, e := uuid.Parse(c.Param("id"))
-	if e != nil {
+	id, err := uuid.Parse(c.Param("id"))
+	if err != nil {
 		fail(c, 404, "not_found", "Предложение не найдено")
 		return
 	}
 	if add {
-		var tag pgconn.CommandTag
-		tag, e = s.db.Exec(c, `INSERT INTO favorites(user_id,opportunity_id) SELECT $1,id FROM opportunities WHERE id=$2 ON CONFLICT DO NOTHING`, uid(c), id)
-		if e == nil && tag.RowsAffected() == 0 {
+		var exists bool
+		if err = s.db.QueryRow(c, `SELECT EXISTS(SELECT 1 FROM opportunities WHERE id=$1)`, id).Scan(&exists); err != nil {
+			fail(c, 500, "internal_error", "Не удалось проверить предложение")
+			return
+		}
+		if !exists {
 			fail(c, 404, "not_found", "Предложение не найдено")
 			return
 		}
-	} else {
-		_, e = s.db.Exec(c, `DELETE FROM favorites WHERE user_id=$1 AND opportunity_id=$2`, uid(c), id)
+		// ON CONFLICT makes adding the same favorite idempotent.
+		if _, err = s.db.Exec(c, `INSERT INTO favorites(user_id,opportunity_id) VALUES($1,$2) ON CONFLICT(user_id,opportunity_id) DO NOTHING`, uid(c), id); err != nil {
+			fail(c, 500, "internal_error", "Не удалось добавить предложение в избранное")
+			return
+		}
+		c.Status(204)
+		return
 	}
-	if e != nil {
-		fail(c, 500, "internal_error", "Не удалось изменить избранное")
+	// Deleting a missing favorite is also idempotent.
+	if _, err = s.db.Exec(c, `DELETE FROM favorites WHERE user_id=$1 AND opportunity_id=$2`, uid(c), id); err != nil {
+		fail(c, 500, "internal_error", "Не удалось удалить предложение из избранного")
 		return
 	}
 	c.Status(204)
 }
+
 func (s *Server) recommendations(c *gin.Context) {
 	var p recommendations.Profile
 	var city, legal, industry, stage, transaction *string
 	var monthly, purchase, amin, amax *float64
 	var goals []string
-	err := s.db.QueryRow(c, `SELECT legal_form,industry,business_stage,region_code,city,preferred_transaction,budget_monthly::float8,purchase_budget::float8,area_min::float8,area_max::float8,goals FROM business_profiles WHERE user_id=$1`, uid(c)).Scan(&legal, &industry, &stage, &p.Region, &city, &transaction, &monthly, &purchase, &amin, &amax, &goals)
+	err := s.db.QueryRow(c, `SELECT legal_form,industry,business_stage,region_code,city,preferred_transaction,budget_monthly::float8,purchase_budget::float8,area_min::float8,area_max::float8,goals FROM business_profiles WHERE user_id=$1`, uid(c)).
+		Scan(&legal, &industry, &stage, &p.Region, &city, &transaction, &monthly, &purchase, &amin, &amax, &goals)
 	if errors.Is(err, pgx.ErrNoRows) {
 		c.JSON(200, gin.H{"items": []any{}, "pagination": gin.H{"page": 1, "page_size": 20, "total": 0, "total_pages": 0}, "reason_code": "profile_incomplete"})
 		return
@@ -529,71 +543,121 @@ func (s *Server) recommendations(c *gin.Context) {
 	if transaction != nil {
 		p.Transaction = *transaction
 	}
-	p.MonthlyBudget = monthly
-	p.PurchaseBudget = purchase
-	p.AreaMin = amin
-	p.AreaMax = amax
+	p.MonthlyBudget, p.PurchaseBudget, p.AreaMin, p.AreaMax = monthly, purchase, amin, amax
 	p.Goals = goals
-	if p.LegalForm == "" && p.Industry == "" && p.City == "" && p.Transaction == "" && monthly == nil && purchase == nil && amin == nil && amax == nil && len(goals) == 0 {
+
+	// region_code defaults to 02 for every profile, so it alone is not enough
+	// to consider an otherwise empty profile complete.
+	profileComplete := p.LegalForm != "" || p.Industry != "" || p.Stage != "" ||
+		p.City != "" || p.Transaction != "" || monthly != nil || purchase != nil ||
+		amin != nil || amax != nil || len(goals) > 0
+	if !profileComplete {
 		c.JSON(200, gin.H{"items": []any{}, "pagination": gin.H{"page": 1, "page_size": 20, "total": 0, "total_pages": 0}, "reason_code": "profile_incomplete"})
 		return
 	}
-	rows, err := s.db.Query(c, `SELECT o.id::text,o.kind,o.title,o.status,o.region_code,o.city,o.source_url,o.deadline_at,pd.transaction_type,pd.intended_use,pd.monthly_price::float8,pd.price::float8,pd.price_period,pd.area_m2::float8,pd.vat_status,sd.recipients,array_to_string(sd.industries,',') FROM opportunities o JOIN sources src ON src.id=o.source_id LEFT JOIN property_details pd ON pd.opportunity_id=o.id LEFT JOIN support_details sd ON sd.opportunity_id=o.id WHERE o.status NOT IN ('closed','cancelled','unavailable') AND (o.deadline_at IS NULL OR o.deadline_at>now())`)
+
+	rows, err := s.db.Query(c, `
+		SELECT o.id::text,o.kind,c.code,c.name,o.title,o.region_code,o.city,o.status,o.source_url,
+		       o.published_at,o.deadline_at,o.updated_at,src.code,src.name,
+		       pd.transaction_type,pd.price::text,pd.price::float8,pd.price_period,
+		       pd.monthly_price::text,pd.monthly_price::float8,pd.currency,pd.vat_status,
+		       pd.area_m2::text,pd.area_m2::float8,pd.images,pd.intended_use,pd.restrictions,
+		       sd.support_type,sd.amount_max::text,sd.industries,sd.recipients,
+		       sd.business_stages,
+		       EXISTS(SELECT 1 FROM favorites f WHERE f.opportunity_id=o.id AND f.user_id=$1)
+		FROM opportunities o
+		JOIN categories c ON c.id=o.category_id
+		JOIN sources src ON src.id=o.source_id
+		LEFT JOIN property_details pd ON pd.opportunity_id=o.id
+		LEFT JOIN support_details sd ON sd.opportunity_id=o.id
+		WHERE o.status NOT IN ('closed','cancelled','unavailable','stopped')
+		  AND (o.deadline_at IS NULL OR o.deadline_at>now())
+		ORDER BY o.published_at DESC NULLS LAST,o.id`, uid(c))
 	if err != nil {
 		fail(c, 500, "internal_error", "Не удалось построить рекомендации")
 		return
 	}
 	defer rows.Close()
+
 	type ranked struct {
-		id, kind, title, status, url string
-		city                         *string
-		match                        recommendations.Match
+		id, kind, categoryCode, categoryName, title, status, url string
+		region, city                                             *string
+		published, deadline, updated                             *time.Time
+		sourceCode, sourceName                                   string
+		transaction, priceText, pricePeriod, monthlyText         *string
+		currency, vat, areaText                                  *string
+		images                                                   []string
+		intendedUse, restrictions                                *string
+		supportType, amountText, recipients                      *string
+		industries, businessStages                               []string
+		favorite                                                 bool
+		price, monthlyPrice, area                                *float64
+		match                                                    recommendations.Match
 	}
-	rankedItems := []ranked{}
+	rankedItems := make([]ranked, 0)
 	for rows.Next() {
-		var id, kind, title, status, url string
-		var region, offerCity, tt, intended, vat, recipients, industries *string
+		var item ranked
 		var deadline *time.Time
-		var monthlyPrice, price, area *float64
-		var period *string
-		if rows.Scan(&id, &kind, &title, &status, &region, &offerCity, &url, &deadline, &tt, &intended, &monthlyPrice, &price, &period, &area, &vat, &recipients, &industries) != nil {
-			continue
+		if err := rows.Scan(
+			&item.id, &item.kind, &item.categoryCode, &item.categoryName, &item.title,
+			&item.region, &item.city, &item.status, &item.url, &item.published,
+			&deadline, &item.updated, &item.sourceCode, &item.sourceName,
+			&item.transaction, &item.priceText, &item.price, &item.pricePeriod,
+			&item.monthlyText, &item.monthlyPrice, &item.currency, &item.vat,
+			&item.areaText, &item.area, &item.images, &item.intendedUse, &item.restrictions,
+			&item.supportType, &item.amountText, &item.industries, &item.recipients,
+			&item.businessStages, &item.favorite,
+		); err != nil {
+			fail(c, 500, "internal_error", "Ошибка чтения данных для рекомендаций")
+			return
 		}
-		o := recommendations.Offer{Kind: kind, Status: status, Deadline: deadline, City: value(offerCity), Region: value(region), Transaction: value(tt), IntendedUse: value(intended), Recipients: value(recipients), Industry: value(industries), MonthlyPrice: monthlyPrice, Price: price, Area: area, VATStatus: vatValue(vat)}
-		if o.MonthlyPrice == nil && o.Transaction == "rent" && price != nil && period != nil {
-			if *period == "year" {
-				v := *price / 12
-				o.MonthlyPrice = &v
-			} else if *period == "month" {
-				o.MonthlyPrice = price
-			}
+		item.deadline = deadline
+		offer := recommendations.Offer{
+			Kind: item.kind, Status: item.status, Region: value(item.region), City: value(item.city),
+			Transaction: value(item.transaction), IntendedUse: value(item.intendedUse),
+			Restrictions: value(item.restrictions), Recipients: value(item.recipients),
+			SupportType: value(item.supportType), Category: item.categoryCode,
+			Industries: item.industries, BusinessStages: item.businessStages,
+			Price: item.price, MonthlyPrice: item.monthlyPrice, Area: item.area,
+			Deadline: deadline, VATStatus: vatValue(item.vat),
 		}
-		match := recommendations.Evaluate(p, o, time.Now())
-		if match.Eligibility == "ineligible" {
-			continue
+		// Derive monthly rent only from an explicit month/year price period.
+		if offer.MonthlyPrice == nil && offer.Transaction == "rent" && item.pricePeriod != nil {
+			offer.MonthlyPrice = recommendations.MonthlyRent(offer.Price, *item.pricePeriod)
 		}
-		rankedItems = append(rankedItems, ranked{id, kind, title, status, url, offerCity, match})
+		item.match = recommendations.Evaluate(p, offer, time.Now())
+		if item.match.Eligibility != "ineligible" {
+			rankedItems = append(rankedItems, item)
+		}
 	}
-	if rows.Err() != nil {
+	if err := rows.Err(); err != nil {
 		fail(c, 500, "internal_error", "Ошибка чтения рекомендаций")
 		return
 	}
+
 	sort.SliceStable(rankedItems, func(i, j int) bool {
-		a, b := rankedItems[i].match, rankedItems[j].match
-		if a.Eligibility != b.Eligibility {
-			return a.Eligibility == "eligible"
+		a, b := rankedItems[i], rankedItems[j]
+		if a.match.Eligibility != b.match.Eligibility {
+			return a.match.Eligibility == "eligible"
 		}
-		if a.Score == nil {
+		if a.match.Score == nil && b.match.Score != nil {
 			return false
 		}
-		if b.Score == nil {
+		if a.match.Score != nil && b.match.Score == nil {
 			return true
 		}
-		if *a.Score != *b.Score {
-			return *a.Score > *b.Score
+		if a.match.Score != nil && b.match.Score != nil && *a.match.Score != *b.match.Score {
+			return *a.match.Score > *b.match.Score
 		}
-		return a.Coverage > b.Coverage
+		if a.match.Coverage != b.match.Coverage {
+			return a.match.Coverage > b.match.Coverage
+		}
+		if a.published != nil && b.published != nil && !a.published.Equal(*b.published) {
+			return a.published.After(*b.published)
+		}
+		return a.id < b.id
 	})
+
 	page, _ := strconv.Atoi(c.DefaultQuery("page", "1"))
 	size, _ := strconv.Atoi(c.DefaultQuery("page_size", "20"))
 	if page < 1 {
@@ -613,16 +677,52 @@ func (s *Server) recommendations(c *gin.Context) {
 	}
 	items := make([]gin.H, 0, to-from)
 	for _, item := range rankedItems[from:to] {
-		items = append(items, gin.H{"id": item.id, "kind": item.kind, "title": item.title, "status": item.status, "city": item.city, "source_url": item.url, "match": item.match})
+		dto := gin.H{
+			"id": item.id, "kind": item.kind,
+			"category": gin.H{"code": item.categoryCode, "name": item.categoryName},
+			"title":    item.title, "region_code": item.region, "city": item.city,
+			"status": item.status, "source_url": item.url,
+			"source":       gin.H{"code": item.sourceCode, "name": item.sourceName},
+			"published_at": item.published, "deadline_at": item.deadline,
+			"updated_at": item.updated, "is_favorite": item.favorite,
+			"property": nil, "support": nil, "match": item.match,
+		}
+		if item.kind == "property" {
+			images := item.images
+			if images == nil {
+				images = []string{}
+			}
+			dto["property"] = gin.H{
+				"transaction_type": item.transaction, "price": item.priceText,
+				"price_period": item.pricePeriod, "monthly_price": item.monthlyText,
+				"currency": item.currency, "vat_status": item.vat,
+				"area_m2": item.areaText, "images": images,
+			}
+		} else {
+			industries := item.industries
+			if industries == nil {
+				industries = []string{}
+			}
+			dto["support"] = gin.H{
+				"support_type": item.supportType, "amount_max": item.amountText,
+				"industries": industries, "recipients": item.recipients,
+			}
+		}
+		items = append(items, dto)
 	}
-	c.JSON(200, gin.H{"items": items, "pagination": gin.H{"page": page, "page_size": size, "total": total, "total_pages": (total + size - 1) / size}})
+	c.JSON(200, gin.H{"items": items, "pagination": gin.H{
+		"page": page, "page_size": size, "total": total,
+		"total_pages": (total + size - 1) / size,
+	}})
 }
+
 func vatValue(v *string) string {
 	if v == nil || *v == "" {
 		return "unknown"
 	}
 	return *v
 }
+
 func value(v *string) string {
 	if v == nil {
 		return ""

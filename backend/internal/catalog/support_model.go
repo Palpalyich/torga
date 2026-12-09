@@ -4,6 +4,7 @@ type SupportDetails struct {
 	SupportType          *string  `json:"support_type"`
 	AmountMax            *float64 `json:"amount_max"`
 	Industries           []string `json:"industries"`
+	BusinessStages       []string `json:"business_stages"`
 	Recipients           *string  `json:"recipients"`
 	Conditions           *string  `json:"conditions"`
 	Requirements         *string  `json:"requirements"`

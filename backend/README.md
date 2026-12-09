@@ -43,6 +43,22 @@ PostgreSQL is bound to localhost port 5433 for local administration; it is not p
 
 Access JWT lifetime is 15 minutes. Opaque refresh tokens are random, stored only as SHA-256 hashes, rotated on refresh and revoked on logout. Login and registration have a per-process IP rate limit; use a shared gateway/rate limiter if the service is scaled horizontally.
 
+## Synthetic development data
+
+The repository includes clearly marked synthetic records in `testdata/seed.sql`.
+They are not real offers and use `example.test` links. Apply them only to a development
+database after migrations:
+
+```sh
+psql "$DATABASE_URL" -f testdata/seed.sql
+```
+
+For the Compose database, from `backend/`:
+
+```sh
+docker compose exec -T db psql -U "${DB_USER:-torga_app}" -d "${DB_NAME:-torga}" < testdata/seed.sql
+```
+
 ## Tests
 
 ```sh
@@ -56,6 +72,6 @@ The integration suite requires `TEST_DATABASE_URL` pointing to a disposable Post
 ## Current limitations
 
 - This repository snapshot contains the API/backend only; no Flutter client is included.
-- Recommendation matching is deterministic and explainable, but text-based intended-use/recipient matching is deliberately conservative and requires real-data validation. It is not a legal eligibility decision.
+- Recommendation matching is deterministic and explainable. Unknown recipient, industry, stage, price period or property-use information remains `unknown` and can require manual review; the score is not a probability or a legal eligibility decision.
 - The current import adapters are not wired into an automated production schedule. Do not run mass collection until the source terms, permitted reuse, TLS and request limits have been checked as required by `docs/SOURCES.md`.
 - Docker Compose provides a deployable container stack, not a provisioned VPS or production HTTPS certificate. Configure the host, firewall, reverse proxy, backups and monitoring separately.

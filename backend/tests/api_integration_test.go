@@ -55,7 +55,7 @@ func TestAuthProfileAndRefreshFlow(t *testing.T) {
 	if err = json.Unmarshal(rec.Body.Bytes(), &tokens); err != nil {
 		t.Fatal(err)
 	}
-	prof := `{"legal_form":"ip","industry":"trade_services","business_stage":"starting","region_code":"02","city":"Уфа","goals":["rent_property"],"preferred_transaction":"rent","budget_monthly":"40000.00","area_min":"8.00","area_max":"30.00"}`
+	prof := `{"legal_form":"ip","industry":"trade_services","business_stage":"starting","region_code":"02","city":"Уфа","goals":["rent_property","financial_support"],"preferred_transaction":"rent","budget_monthly":"40000.00","area_min":"8.00","area_max":"30.00"}`
 	rec = httptest.NewRecorder()
 	req = httptest.NewRequest(http.MethodPut, "/api/v1/profile", strings.NewReader(prof))
 	req.Header.Set("Authorization", "Bearer "+tokens.Access)
@@ -98,6 +98,24 @@ func TestAuthProfileAndRefreshFlow(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	var supportSourceID int16
+	if err = pool.QueryRow(ctx, `SELECT id FROM sources WHERE code='investrb'`).Scan(&supportSourceID); err != nil {
+		t.Fatal(err)
+	}
+	var supportCategoryID int
+	if err = pool.QueryRow(ctx, `SELECT id FROM categories WHERE code='grant'`).Scan(&supportCategoryID); err != nil {
+		t.Fatal(err)
+	}
+	var supportOpportunityID string
+	err = pool.QueryRow(ctx, `INSERT INTO opportunities(source_id,category_id,external_id,kind,title,region_code,city,status,source_url) VALUES($1,$2,$3,'support','Интеграционная мера поддержки','02','Уфа','open','https://example.test/integration-support') RETURNING id`, supportSourceID, supportCategoryID, "integration-support-"+strings.TrimPrefix(email, "integration-")).Scan(&supportOpportunityID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _, _ = pool.Exec(ctx, `DELETE FROM opportunities WHERE id=$1`, supportOpportunityID) }()
+	_, err = pool.Exec(ctx, `INSERT INTO support_details(opportunity_id,support_type,industries,recipients,business_stages) VALUES($1,'grant',ARRAY['trade_services'],'ИП и субъекты МСП',ARRAY['starting'])`, supportOpportunityID)
+	if err != nil {
+		t.Fatal(err)
+	}
 	call := func(method, path, token string) *httptest.ResponseRecorder {
 		r := httptest.NewRecorder()
 		q := httptest.NewRequest(method, path, nil)
@@ -115,17 +133,32 @@ func TestAuthProfileAndRefreshFlow(t *testing.T) {
 	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "Интеграционное помещение") {
 		t.Fatalf("detail endpoint failed: %d %s", rec.Code, rec.Body.String())
 	}
+	rec = call(http.MethodGet, "/api/v1/opportunities/"+supportOpportunityID, "")
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"business_stages":["starting"]`) {
+		t.Fatalf("support detail contract failed: %d %s", rec.Code, rec.Body.String())
+	}
 	rec = call(http.MethodPost, "/api/v1/favorites/"+opportunityID, tokens.Access)
 	if rec.Code != http.StatusNoContent {
 		t.Fatalf("favorite add failed: %d %s", rec.Code, rec.Body.String())
 	}
-	rec = call(http.MethodGet, "/api/v1/favorites", tokens.Access)
-	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), opportunityID) {
-		t.Fatalf("favorite list failed: %d %s", rec.Code, rec.Body.String())
+	// Repeated add must remain successful (idempotent).
+	rec = call(http.MethodPost, "/api/v1/favorites/"+opportunityID, tokens.Access)
+	if rec.Code != http.StatusNoContent {
+		t.Fatalf("duplicate favorite add should be idempotent: %d %s", rec.Code, rec.Body.String())
 	}
 	rec = call(http.MethodGet, "/api/v1/recommendations", tokens.Access)
-	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "needs_review") {
-		t.Fatalf("recommendations failed: %d %s", rec.Code, rec.Body.String())
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "needs_review") ||
+		!strings.Contains(rec.Body.String(), `"category"`) || !strings.Contains(rec.Body.String(), `"match"`) ||
+		!strings.Contains(rec.Body.String(), supportOpportunityID) {
+		t.Fatalf("recommendations contract failed: %d %s", rec.Code, rec.Body.String())
+	}
+	// Favorites retain offers after their status changes; clients see the current status.
+	if _, err = pool.Exec(ctx, `UPDATE opportunities SET status='closed' WHERE id=$1`, opportunityID); err != nil {
+		t.Fatal(err)
+	}
+	rec = call(http.MethodGet, "/api/v1/favorites", tokens.Access)
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), opportunityID) || !strings.Contains(rec.Body.String(), `"status":"closed"`) {
+		t.Fatalf("closed opportunity should remain in favorites: %d %s", rec.Code, rec.Body.String())
 	}
 	rec = call(http.MethodDelete, "/api/v1/favorites/"+opportunityID, tokens.Access)
 	if rec.Code != http.StatusNoContent {
