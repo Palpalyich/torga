@@ -1,0 +1,132 @@
+package investrb
+
+import (
+	"context"
+	"fmt"
+	"net/url"
+)
+
+const CatalogURL = "https://investrb.ru/ru/business/support/support/"
+const maxCatalogPages = 100
+
+// LoadCatalog загружает весь каталог без фильтра.
+func LoadCatalog(ctx context.Context) ([]Opportunity, error) {
+	return loadCatalogPages(ctx, FetchCatalog)
+}
+
+// LoadCatalogBySupportType загружает каталог по типу поддержки.
+func LoadCatalogBySupportType(
+	ctx context.Context,
+	supportType string,
+) ([]Opportunity, error) {
+	// Проверяем, что код категории известен.
+	if CategoryIDForSupportType(supportType) == UnknownSupportCategoryID {
+		return nil, fmt.Errorf("неизвестный тип поддержки: %q", supportType)
+	}
+
+	filterURL, err := url.Parse(CatalogURL)
+	if err != nil {
+		return nil, fmt.Errorf("неверный URL каталога: %w", err)
+	}
+
+	query := filterURL.Query()
+	query.Set("set_filter", "y")
+	query.Set("TYPE_SUPPORT", supportType)
+	filterURL.RawQuery = query.Encode()
+
+	items, err := loadCatalogPagesFromURL(
+		ctx,
+		filterURL.String(),
+		FetchCatalog,
+	)
+	if err != nil {
+		return nil, err
+	}
+
+	// Запоминаем категорию, по которой загружена карточка.
+	for i := range items {
+		items[i].SupportType = supportType
+	}
+
+	return items, nil
+}
+
+// catalogPageFetcher позволяет тестировать загрузчик без обращения к сайту.
+type catalogPageFetcher func(context.Context, string) (string, error)
+
+// loadCatalogPages загружает каталог без фильтра.
+func loadCatalogPages(
+	ctx context.Context,
+	fetch catalogPageFetcher,
+) ([]Opportunity, error) {
+	return loadCatalogPagesFromURL(ctx, CatalogURL, fetch)
+}
+
+// loadCatalogPagesFromURL обходит страницы и удаляет дубликаты.
+func loadCatalogPagesFromURL(
+	ctx context.Context,
+	startURL string,
+	fetch catalogPageFetcher,
+) ([]Opportunity, error) {
+	pageURL := startURL
+
+	visitedPages := make(map[string]bool)
+	seenIDs := make(map[string]bool)
+
+	var allItems []Opportunity
+
+	for pageNumber := 1; pageURL != ""; pageNumber++ {
+		if pageNumber > maxCatalogPages {
+			return nil, fmt.Errorf(
+				"превышен лимит страниц каталога: %d",
+				maxCatalogPages,
+			)
+		}
+
+		if visitedPages[pageURL] {
+			return nil, fmt.Errorf(
+				"обнаружен повторный URL страницы: %s",
+				pageURL,
+			)
+		}
+		visitedPages[pageURL] = true
+
+		html, err := fetch(ctx, pageURL)
+		if err != nil {
+			return nil, fmt.Errorf(
+				"не удалось загрузить страницу %d: %w",
+				pageNumber,
+				err,
+			)
+		}
+
+		items, nextURL, err := parseCatalogPage(html, pageURL)
+		if err != nil {
+			return nil, fmt.Errorf(
+				"ошибка разбора страницы %d: %w",
+				pageNumber,
+				err,
+			)
+		}
+
+		if len(items) == 0 {
+			return nil, fmt.Errorf(
+				"страница %d не содержит карточек; сбор остановлен",
+				pageNumber,
+			)
+		}
+
+		for _, item := range items {
+			if seenIDs[item.ExternalID] {
+				continue
+			}
+
+			seenIDs[item.ExternalID] = true
+			allItems = append(allItems, item)
+		}
+
+		pageURL = nextURL
+	}
+
+	return allItems, nil
+}

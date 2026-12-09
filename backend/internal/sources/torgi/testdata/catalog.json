@@ -1,0 +1,20 @@
+
+{
+  "totalElements": 1,
+  "content": [
+    {
+      "id": "22000010600000000399_2",
+      "lotName": "Нежилое помещение в Уфе",
+      "lotDescription": "Аренда нежилого помещения площадью 22.5 кв. м",
+      "subjectRFCode": "2",
+      "lotStatus": "APPLICATIONS_SUBMISSION",
+      "noticeFirstVersionPublicationDate": "2026-12-01T10:00:00Z",
+      "biddEndTime": "2026-12-15T12:00:00Z",
+      "priceMinExact": "110943.00",
+      "currencyCode": "643",
+      "typeTransaction": "Аренда",
+      "isStopped": false,
+      "isAnnulled": false
+    }
+  ]
+}

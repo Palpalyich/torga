@@ -79,18 +79,32 @@ func main() {
 		Title:      "Тестовая мера поддержки",
 		SourceURL:  "https://investrb.ru/",
 		Spheres:    "Тестирование",
+		Details: &investrb.MeasureDetails{
+			Description:          "Тестовое описание меры поддержки",
+			Recipients:           "Субъекты малого бизнеса",
+			Conditions:           "Регистрация в Башкортостане",
+			Requirements:         "Отсутствие налоговой задолженности",
+			ApplicationProcedure: "Подать заявку оператору",
+			Documents:            "Заявление и документы о регистрации",
+			LegalBasis:           "Тестовый нормативный акт",
+		},
 	}
 
-	item, err := investrb.ToCatalogOpportunity(testItem, 2, 15)
+	item, err := investrb.ToCatalogOpportunity(testItem, 2)
 	if err != nil {
 		log.Fatal(err)
 	}
 
 	repo := investrb.NewRepository(db)
 
-	if err := repo.Save(ctx, item); err != nil {
+	details, err := investrb.ToSupportDetails(testItem)
+	if err != nil {
 		log.Fatal(err)
 	}
 
-	log.Println("Тестовая карточка успешно сохранена")
+	if err := repo.SaveWithDetails(ctx, item, details); err != nil {
+		log.Fatal(err)
+	}
+
+	log.Println("Тестовая карточка и подробности успешно сохранены")
 }

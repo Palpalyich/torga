@@ -3,6 +3,7 @@ package investrb
 import (
 	"fmt"
 	"net/url"
+	"strconv"
 	"strings"
 
 	"github.com/PuerkitoBio/goquery"
@@ -11,24 +12,40 @@ import (
 const BaseURL = "https://investrb.ru"
 
 type Opportunity struct {
-	ExternalID string          `json:"external_id"`
-	Title      string          `json:"title"`
-	SourceURL  string          `json:"source_url"`
-	Spheres    string          `json:"spheres"`
-	Details    *MeasureDetails `json:"details,omitempty"`
+	ExternalID  string          `json:"external_id"`
+	Title       string          `json:"title"`
+	SourceURL   string          `json:"source_url"`
+	Spheres     string          `json:"spheres"`
+	SupportType string          `json:"support_type,omitempty"`
+	Details     *MeasureDetails `json:"details,omitempty"`
 }
 
+// ParseCatalog извлекает карточки из HTML одной страницы каталога.
 func ParseCatalog(html string) ([]Opportunity, error) {
-	doc, err := goquery.NewDocumentFromReader(
-		strings.NewReader(html),
-	)
+	items, _, err := parseCatalogPage(html, CatalogURL)
+	return items, err
+}
+
+// parseCatalogPage извлекает карточки и URL следующей страницы.
+func parseCatalogPage(html, pageURL string) ([]Opportunity, string, error) {
+	doc, err := goquery.NewDocumentFromReader(strings.NewReader(html))
 	if err != nil {
-		return nil, fmt.Errorf("не удалось разобрать HTML: %w", err)
+		return nil, "", fmt.Errorf("не удалось разобрать HTML: %w", err)
+	}
+
+	container := doc.Find("#support_measures_business")
+	if container.Length() == 0 {
+		return nil, "", fmt.Errorf("не найден контейнер каталога #support_measures_business")
+	}
+
+	baseURL, err := url.Parse(pageURL)
+	if err != nil {
+		return nil, "", fmt.Errorf("неверный URL страницы: %w", err)
 	}
 
 	var opportunities []Opportunity
 
-	doc.Find("#support_measures_business a[href*='/measures/']").Each(
+	container.Find("a[href*='/measures/']").Each(
 		func(_ int, selection *goquery.Selection) {
 			href, exists := selection.Attr("href")
 			if !exists {
@@ -45,31 +62,88 @@ func ParseCatalog(html string) ([]Opportunity, error) {
 				return
 			}
 
-			fullURL := url.URL{
-				Scheme: "https",
-				Host:   "investrb.ru",
-				Path:   parsedURL.Path,
-			}
-
-			externalID := extractID(parsedURL.Path)
+			fullURL := baseURL.ResolveReference(parsedURL)
+			externalID := extractID(fullURL.Path)
 			if externalID == "" {
 				return
 			}
 
-			spheres := strings.TrimSpace(
-				selection.Find("span[title]").Text(),
-			)
+			var spheres []string
+			selection.Find("span[title]").Each(func(_ int, span *goquery.Selection) {
+				value := strings.TrimSpace(span.Text())
+				if value != "" {
+					spheres = append(spheres, value)
+				}
+			})
 
 			opportunities = append(opportunities, Opportunity{
 				ExternalID: externalID,
 				Title:      title,
 				SourceURL:  fullURL.String(),
-				Spheres:    spheres,
+				Spheres:    strings.Join(spheres, ", "),
 			})
 		},
 	)
 
-	return opportunities, nil
+	if opportunities == nil {
+		opportunities = []Opportunity{}
+	}
+
+	// Если карточки есть в HTML, но ни одну не удалось разобрать,
+	// считаем структуру страницы неожиданной.
+	cardLinks := container.Find("a[href*='/measures/']")
+	if cardLinks.Length() > 0 && len(opportunities) == 0 {
+		return nil, "", fmt.Errorf("на странице найдены ссылки на меры, но карточки не удалось разобрать")
+	}
+
+	nextURL, err := findNextPage(doc, baseURL)
+	if err != nil {
+		return nil, "", err
+	}
+
+	return opportunities, nextURL, nil
+}
+
+func findNextPage(doc *goquery.Document, currentURL *url.URL) (string, error) {
+	currentPage := 1
+
+	if value := currentURL.Query().Get("PAGEN_7"); value != "" {
+		parsed, err := strconv.Atoi(value)
+		if err != nil || parsed < 1 {
+			return "", fmt.Errorf("неверный номер страницы PAGEN_7: %q", value)
+		}
+		currentPage = parsed
+	}
+
+	nextPage := 0
+	var nextURL string
+
+	doc.Find("a[href*='PAGEN_7=']").Each(func(_ int, link *goquery.Selection) {
+		href, exists := link.Attr("href")
+		if !exists {
+			return
+		}
+
+		parsedURL, err := url.Parse(href)
+		if err != nil {
+			return
+		}
+
+		resolvedURL := currentURL.ResolveReference(parsedURL)
+		pageValue := resolvedURL.Query().Get("PAGEN_7")
+
+		pageNumber, err := strconv.Atoi(pageValue)
+		if err != nil || pageNumber <= currentPage {
+			return
+		}
+
+		if nextPage == 0 || pageNumber < nextPage {
+			nextPage = pageNumber
+			nextURL = resolvedURL.String()
+		}
+	})
+
+	return nextURL, nil
 }
 
 func extractID(path string) string {
@@ -81,7 +155,6 @@ func extractID(path string) string {
 	}
 
 	id := parts[len(parts)-1]
-
 	if id == "" {
 		return ""
 	}

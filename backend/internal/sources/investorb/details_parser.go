@@ -43,5 +43,18 @@ func extractText(doc *goquery.Document, selector string) string {
 		return ""
 	}
 
-	return strings.Join(strings.Fields(selection.Text()), " ")
+	var parts []string
+
+	selection.Find("p, li").Each(func(_ int, element *goquery.Selection) {
+		text := strings.Join(strings.Fields(element.Text()), " ")
+		if text != "" {
+			parts = append(parts, text)
+		}
+	})
+
+	if len(parts) == 0 {
+		return strings.Join(strings.Fields(selection.Text()), " ")
+	}
+
+	return strings.Join(parts, "\n")
 }

@@ -2,7 +2,10 @@ package investrb
 
 import (
 	"os"
+	"strings"
 	"testing"
+
+	"github.com/PuerkitoBio/goquery"
 )
 
 func TestParseCatalog(t *testing.T) {
@@ -58,7 +61,7 @@ func TestToCatalogOpportunity(t *testing.T) {
 		Spheres:    "Производство",
 	}
 
-	result, err := ToCatalogOpportunity(item, 2, 10)
+	result, err := ToCatalogOpportunity(item, 2)
 	if err != nil {
 		t.Fatalf("Ошибка преобразования карточки: %v", err)
 	}
@@ -79,7 +82,7 @@ func TestToCatalogOpportunity(t *testing.T) {
 		t.Errorf("Неверный SourceID: %d", result.SourceID)
 	}
 
-	if result.CategoryID != 10 {
+	if result.CategoryID != UnknownSupportCategoryID {
 		t.Errorf("Неверный CategoryID: %d", result.CategoryID)
 	}
 
@@ -175,5 +178,31 @@ func TestToSupportDetails(t *testing.T) {
 
 	if details.LegalBasis == nil {
 		t.Error("неверно преобразована правовая основа")
+	}
+}
+
+func TestExtractTextPreservesParagraphsAndLists(t *testing.T) {
+	html := `
+	<div id="test">
+		<p>Первый абзац</p>
+		<p>Второй абзац</p>
+		<ul>
+			<li>Первый пункт</li>
+			<li>Второй пункт</li>
+		</ul>
+	</div>
+	`
+
+	doc, err := goquery.NewDocumentFromReader(strings.NewReader(html))
+	if err != nil {
+		t.Fatalf("ошибка чтения HTML: %v", err)
+	}
+
+	result := extractText(doc, "#test")
+
+	expected := "Первый абзац\nВторой абзац\nПервый пункт\nВторой пункт"
+
+	if result != expected {
+		t.Errorf("ожидалось:\n%s\nполучено:\n%s", expected, result)
 	}
 }

@@ -4,17 +4,45 @@ import (
 	"encoding/json"
 	"time"
 
-	"torga/backend/internal/catalog"
-
 	"github.com/google/uuid"
+
+	"torga/backend/internal/catalog"
 )
 
 const SourceCode = "investrb"
 
+const UnknownSupportCategoryID = 15
+
+// CategoryIDForSupportType определяет ID категории по коду TYPE_SUPPORT.
+func CategoryIDForSupportType(supportType string) int {
+	switch supportType {
+	case "692":
+		return 6
+	case "694":
+		return 7
+	case "2990":
+		return 8
+	case "693":
+		return 9
+	case "679":
+		return 10
+	case "2987":
+		return 11
+	case "2988":
+		return 12
+	case "2989":
+		return 13
+	case "2991":
+		return 14
+	default:
+		return UnknownSupportCategoryID
+	}
+}
+
+// ToCatalogOpportunity преобразует карточку ИнвестРБ в модель каталога.
 func ToCatalogOpportunity(
 	item Opportunity,
 	sourceID int16,
-	categoryID int,
 ) (catalog.Opportunity, error) {
 	now := time.Now().UTC()
 
@@ -26,7 +54,7 @@ func ToCatalogOpportunity(
 	return catalog.Opportunity{
 		ID:          uuid.NewString(),
 		SourceID:    sourceID,
-		CategoryID:  categoryID,
+		CategoryID:  CategoryIDForSupportType(item.SupportType),
 		ExternalID:  item.ExternalID,
 		Kind:        "support",
 		Title:       item.Title,
@@ -39,8 +67,8 @@ func ToCatalogOpportunity(
 	}, nil
 }
 
+// descriptionFromDetails возвращает описание меры поддержки.
 func descriptionFromDetails(details *MeasureDetails) *string {
-
 	if details == nil || details.Description == "" {
 		return nil
 	}
@@ -48,8 +76,12 @@ func descriptionFromDetails(details *MeasureDetails) *string {
 	return &details.Description
 }
 
+// ToSupportDetails преобразует подробности меры поддержки.
 func ToSupportDetails(item Opportunity) (catalog.SupportDetails, error) {
-	details := catalog.SupportDetails{}
+	details := catalog.SupportDetails{
+		SupportType: stringPointer(item.SupportType),
+		Industries:  []string{},
+	}
 
 	if item.Details == nil {
 		return details, nil
@@ -65,9 +97,11 @@ func ToSupportDetails(item Opportunity) (catalog.SupportDetails, error) {
 	return details, nil
 }
 
+// stringPointer преобразует непустую строку в указатель.
 func stringPointer(value string) *string {
 	if value == "" {
 		return nil
 	}
+
 	return &value
 }
