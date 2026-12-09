@@ -29,7 +29,11 @@ func Connect(ctx context.Context) (*pgxpool.Pool, error) {
 	}
 
 	query := u.Query()
-	query.Set("sslmode", "disable")
+	sslmode := os.Getenv("DB_SSLMODE")
+	if sslmode == "" {
+		sslmode = "verify-full"
+	}
+	query.Set("sslmode", sslmode)
 	u.RawQuery = query.Encode()
 
 	config, err := pgxpool.ParseConfig(u.String())
