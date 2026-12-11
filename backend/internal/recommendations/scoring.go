@@ -15,14 +15,14 @@ type Profile struct {
 }
 
 type Offer struct {
-	Kind, Status, Region, City, Transaction string
-	IntendedUse, Restrictions               string
-	Recipients, Industry, SupportType       string
-	Category                                string
-	Industries, BusinessStages              []string
-	Price, MonthlyPrice, Area               *float64
-	Deadline                                *time.Time
-	VATStatus                               string
+	Kind, Status, Region, City, Transaction   string
+	IntendedUse, Restrictions                 string
+	Recipients, Industry, SupportType         string
+	Category                                  string
+	Industries, BusinessStages, CategoryCodes []string
+	Price, MonthlyPrice, Area                 *float64
+	Deadline                                  *time.Time
+	VATStatus, Currency                       string
 }
 
 type Reason struct {
@@ -199,16 +199,17 @@ func supportGoalMatches(goals []string, offer Offer) (bool, bool) {
 	if len(goals) == 0 {
 		return true, false
 	}
-	text := normalize(offer.SupportType + " " + offer.Category)
-	knownOfferType := containsAny(text,
-		"grant", "субсид", "грант", "subsidy", "loan", "microloan",
+	text := normalize(offer.SupportType + " " + offer.Category + " " + strings.Join(offer.CategoryCodes, " "))
+	finance := containsAny(text, "grant", "субсид", "грант", "subsidy", "loan", "microloan",
 		"льготн заем", "микрозаем", "налогов льгот", "tax benefit", "financial support",
-		"финансов", "export", "экспорт", "consulting", "консультац", "консалт",
-		"training", "обучен", "образован", "семинар", "повышен квалификац")
+		"финансов", "credit guarantee", "leasing", "rent benefit", "лизинг")
+	knownOfferType := containsAny(text,
+		"export", "экспорт", "consulting", "консультац", "консалт", "certification",
+		"training", "обучен", "образован", "семинар", "повышен квалификац") || finance
 	for _, goal := range goals {
 		switch normalize(goal) {
 		case "financial support":
-			if containsAny(text, "grant", "субсид", "грант", "subsidy", "loan", "microloan", "льготн заем", "микрозаем", "налогов льгот", "tax benefit", "financial support", "финансов") {
+			if finance {
 				return true, true
 			}
 		case "export":
@@ -323,6 +324,25 @@ func Evaluate(p Profile, o Offer, now time.Time) Match {
 	}
 
 	if o.Kind == "property" {
+		use := o.IntendedUse + " " + o.Restrictions
+		nkoOnly := containsAny(use, "только для нко", "только социально ориентированных нко",
+			"только для социально ориентированных некоммерческих организаций",
+			"исключительно для некоммерческих организаций") ||
+			(containsAny(use, "уставная деятельность", "уставной деятельности") && containsAny(use, "нко", "некоммерческ"))
+		if nkoOnly {
+			weight := 0
+			if p.Industry != "" {
+				weight = 25
+			}
+			switch p.LegalForm {
+			case "":
+				add("recipient", "Помещение только для НКО, форма заявителя не указана", weight, "unknown")
+			case "nko":
+				// Check the intended use against the profile's activity below.
+			default:
+				add("recipient", "Имущество предназначено только для НКО", weight, "mismatched")
+			}
+		}
 		if ok, applicable := propertyGoalMatches(p.Goals, o); applicable {
 			if !ok {
 				add("goal", "Тип недвижимости не соответствует выбранной цели бизнеса", 0, "mismatched")
@@ -354,12 +374,9 @@ func Evaluate(p Profile, o Offer, now time.Time) Match {
 			}
 		}
 
-		if p.Industry != "" {
+		if p.Industry != "" && (!nkoOnly || p.LegalForm == "nko") {
 			if strings.TrimSpace(o.IntendedUse) == "" && strings.TrimSpace(o.Restrictions) == "" {
 				add("intended_use", "Назначение и ограничения имущества не указаны", 25, "unknown")
-			} else if (containsAny(o.IntendedUse+" "+o.Restrictions, "только для нко", "только социально ориентированных нко") ||
-				(containsAny(o.IntendedUse+" "+o.Restrictions, "уставной деятельности") && containsAny(o.IntendedUse+" "+o.Restrictions, "нко"))) && p.LegalForm != "nko" {
-				add("intended_use", "Имущество предназначено только для НКО", 25, "mismatched")
 			} else if industryMatches(p.Industry, o.IntendedUse, nil) {
 				add("intended_use", "Назначение имущества соответствует отрасли бизнеса", 25, "matched")
 			} else {
@@ -383,12 +400,16 @@ func Evaluate(p Profile, o Offer, now time.Time) Match {
 			budget, price = p.PurchaseBudget, o.Price
 		}
 		if budget != nil {
-			if price == nil {
+			if o.Currency != "" && o.Currency != "RUB" {
+				add("budget", "Валюта цены отличается от валюты бюджета", 20, "unknown")
+			} else if price == nil {
 				add("budget", "Цена не указана или период оплаты неизвестен", 20, "unknown")
 			} else if *price <= 0 {
 				add("budget", "Указана нулевая или неподтверждённая цена; требуется уточнение", 20, "unknown")
 			} else if *price <= *budget {
-				if o.VATStatus == "" || o.VATStatus == "unknown" {
+				if o.VATStatus == "excluded" {
+					add("budget", "Начальная цена в пределах бюджета без НДС; полная стоимость требует уточнения", 20, "unknown")
+				} else if o.VATStatus == "" || o.VATStatus == "unknown" {
 					add("budget", "Начальная цена в пределах бюджета, НДС требует уточнения", 20, "unknown")
 				} else {
 					add("budget", "Начальная цена в пределах бюджета", 20, "matched")

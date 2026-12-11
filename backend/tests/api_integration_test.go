@@ -9,33 +9,22 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
-	"os"
+
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"github.com/jackc/pgx/v5/pgxpool"
-	"torga/backend/internal/database"
+
 	"torga/backend/internal/httpapi"
+	"torga/backend/internal/testdb"
 )
 
 func TestAuthProfileAndRefreshFlow(t *testing.T) {
-	dsn := os.Getenv("TEST_DATABASE_URL")
-	if dsn == "" {
-		t.Skip("set TEST_DATABASE_URL to run PostgreSQL integration tests")
-	}
 	gin.SetMode(gin.TestMode)
 	ctx := context.Background()
-	pool, err := pgxpool.New(ctx, dsn)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer pool.Close()
-	t.Setenv("MIGRATIONS_DIR", "../migrations")
-	if err = database.Migrate(ctx, pool); err != nil {
-		t.Fatal(err)
-	}
+	pool := testdb.Open(t, "../migrations")
+	var err error
 	secret := strings.Repeat("integration-secret-", 3)
 	router := httpapi.New(pool, secret).Router()
 	email := fmt.Sprintf("integration-%d@example.test", time.Now().UnixNano())
@@ -63,6 +52,16 @@ func TestAuthProfileAndRefreshFlow(t *testing.T) {
 	router.ServeHTTP(rec, req)
 	if rec.Code != http.StatusOK {
 		t.Fatalf("profile status %d: %s", rec.Code, rec.Body.String())
+	}
+	for _, invalid := range []string{`null`, `{} {}`, `{"area_min":"NaN"}`} {
+		profile := httptest.NewRequest(http.MethodPut, "/api/v1/profile", strings.NewReader(invalid))
+		profile.Header.Set("Authorization", "Bearer "+tokens.Access)
+		profile.Header.Set("Content-Type", "application/json")
+		rec = httptest.NewRecorder()
+		router.ServeHTTP(rec, profile)
+		if rec.Code != 400 {
+			t.Errorf("invalid profile returned %d %s", rec.Code, rec.Body.String())
+		}
 	}
 	refreshBody, _ := json.Marshal(map[string]string{"refresh_token": tokens.Refresh})
 	rec = httptest.NewRecorder()
@@ -94,7 +93,7 @@ func TestAuthProfileAndRefreshFlow(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer func() { _, _ = pool.Exec(ctx, `DELETE FROM opportunities WHERE id=$1`, opportunityID) }()
-	_, err = pool.Exec(ctx, `INSERT INTO property_details(opportunity_id,transaction_type,price,price_period,monthly_price,currency,vat_status,area_m2,intended_use) VALUES($1,'rent',120000,'year',10000,'RUB','unknown',20,'Торговля и услуги')`, opportunityID)
+	_, err = pool.Exec(ctx, `INSERT INTO property_details(opportunity_id,transaction_type,price,price_period,monthly_price,currency,vat_status,area_m2,intended_use,images,characteristics) VALUES($1,'rent',120000,'year',10000,'RUB','unknown',20,'Торговля и услуги',ARRAY['https://example.test/photo.jpg'],'[{"code":"totalAreaRealty"}]')`, opportunityID)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -130,7 +129,9 @@ func TestAuthProfileAndRefreshFlow(t *testing.T) {
 		t.Fatalf("catalog endpoint failed: %d %s", rec.Code, rec.Body.String())
 	}
 	rec = call(http.MethodGet, "/api/v1/opportunities/"+opportunityID, "")
-	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "Интеграционное помещение") {
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "Интеграционное помещение") ||
+		!strings.Contains(rec.Body.String(), `"is_favorite":false`) ||
+		!strings.Contains(rec.Body.String(), `"characteristics":[{"code":"totalAreaRealty"}]`) {
 		t.Fatalf("detail endpoint failed: %d %s", rec.Code, rec.Body.String())
 	}
 	rec = call(http.MethodGet, "/api/v1/opportunities/"+supportOpportunityID, "")
@@ -146,6 +147,53 @@ func TestAuthProfileAndRefreshFlow(t *testing.T) {
 	if rec.Code != http.StatusNoContent {
 		t.Fatalf("duplicate favorite add should be idempotent: %d %s", rec.Code, rec.Body.String())
 	}
+	rec = call(http.MethodGet, "/api/v1/opportunities?kind=property&category=nonresidential&price_month_max=10000&area_min=15&sort=deadline", tokens.Access)
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), opportunityID) ||
+		!strings.Contains(rec.Body.String(), `"images":["https://example.test/photo.jpg"]`) ||
+		!strings.Contains(rec.Body.String(), `"is_favorite":true`) {
+		t.Fatalf("authenticated catalog contract failed: %d %s", rec.Code, rec.Body.String())
+	}
+	rec = call(http.MethodGet, "/api/v1/opportunities/"+opportunityID, tokens.Access)
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"is_favorite":true`) {
+		t.Fatalf("authenticated detail contract failed: %d %s", rec.Code, rec.Body.String())
+	}
+	secondUser := httptest.NewRequest(http.MethodPost, "/api/v1/auth/register", strings.NewReader(
+		`{"email":"second@example.test","password":"other-test-password"}`))
+	secondUser.Header.Set("Content-Type", "application/json")
+	rec = httptest.NewRecorder()
+	router.ServeHTTP(rec, secondUser)
+	var other struct {
+		Access string `json:"access_token"`
+	}
+	if rec.Code != 201 || json.Unmarshal(rec.Body.Bytes(), &other) != nil || other.Access == "" {
+		t.Fatalf("second registration returned %d", rec.Code)
+	}
+	for path, want := range map[string]string{
+		"/api/v1/profile": `"profile":null`, "/api/v1/favorites": `"items":[]`,
+		"/api/v1/opportunities/" + opportunityID: `"is_favorite":false`,
+	} {
+		got := call(http.MethodGet, path, other.Access)
+		if got.Code != 200 || !strings.Contains(got.Body.String(), want) {
+			t.Errorf("unexpected response for second user %s: %d %s", path, got.Code, got.Body.String())
+		}
+	}
+	for _, path := range []string{
+		"/api/v1/opportunities?page_size=51", "/api/v1/opportunities?price_month_max=NaN",
+		"/api/v1/opportunities?area_min=25&area_max=2", "/api/v1/recommendations?page=0",
+	} {
+		if got := call(http.MethodGet, path, tokens.Access); got.Code != 400 {
+			t.Errorf("%s returned %d %s", path, got.Code, got.Body.String())
+		}
+	}
+	if got := call(http.MethodGet, "/api/v1/opportunities?q=%25", ""); got.Code != 200 ||
+		!strings.Contains(got.Body.String(), `"items":[]`) {
+		t.Fatalf("literal search returned %d %s", got.Code, got.Body.String())
+	}
+	for _, path := range []string{"/api/v1/health", "/api/v1/categories", "/api/v1/profile"} {
+		if got := call(http.MethodGet, path, tokens.Access); got.Code != http.StatusOK {
+			t.Errorf("%s returned %d %s", path, got.Code, got.Body.String())
+		}
+	}
 	rec = call(http.MethodGet, "/api/v1/recommendations", tokens.Access)
 	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "needs_review") ||
 		!strings.Contains(rec.Body.String(), `"category"`) || !strings.Contains(rec.Body.String(), `"match"`) ||
@@ -160,8 +208,34 @@ func TestAuthProfileAndRefreshFlow(t *testing.T) {
 	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), opportunityID) || !strings.Contains(rec.Body.String(), `"status":"closed"`) {
 		t.Fatalf("closed opportunity should remain in favorites: %d %s", rec.Code, rec.Body.String())
 	}
+	rec = call(http.MethodGet, "/api/v1/opportunities?status=closed", "")
+	if rec.Code != 200 || !strings.Contains(rec.Body.String(), opportunityID) {
+		t.Fatalf("explicit closed filter returned %d %s", rec.Code, rec.Body.String())
+	}
 	rec = call(http.MethodDelete, "/api/v1/favorites/"+opportunityID, tokens.Access)
 	if rec.Code != http.StatusNoContent {
 		t.Fatalf("favorite delete failed: %d %s", rec.Code, rec.Body.String())
+	}
+	login := httptest.NewRequest(http.MethodPost, "/api/v1/auth/login", bytes.NewReader(body))
+	login.Header.Set("Content-Type", "application/json")
+	rec = httptest.NewRecorder()
+	router.ServeHTTP(rec, login)
+	if rec.Code != 200 || json.Unmarshal(rec.Body.Bytes(), &tokens) != nil {
+		t.Fatalf("login failed: %d %s", rec.Code, rec.Body.String())
+	}
+	for _, action := range []string{"logout", "refresh"} {
+		payload, _ := json.Marshal(map[string]string{"refresh_token": tokens.Refresh})
+		req := httptest.NewRequest(http.MethodPost, "/api/v1/auth/"+action, bytes.NewReader(payload))
+		req.Header.Set("Content-Type", "application/json")
+		rec = httptest.NewRecorder()
+		router.ServeHTTP(rec, req)
+		expected := map[string]int{"logout": 204, "refresh": 401}[action]
+		if rec.Code != expected {
+			t.Fatalf("%s returned %d %s", action, rec.Code, rec.Body.String())
+		}
+	}
+	pool.Close()
+	if got := call(http.MethodGet, "/api/v1/health", ""); got.Code != 503 || !strings.Contains(got.Body.String(), "database_unavailable") {
+		t.Fatalf("unavailable DB health contract returned %d %s", got.Code, got.Body.String())
 	}
 }
