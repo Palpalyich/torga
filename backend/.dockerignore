@@ -1,4 +1,14 @@
-.env
+.env*
 *.dump
+*.backup
+*.bak
+*.key
+*.pem
+*.pfx
+*.tmp
+*.log
+.local
+bin
+dist
 .git
 **/*_test.go
