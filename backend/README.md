@@ -1,77 +1,62 @@
-# Торга API
+# Бэкенд «Торги»
 
-Go/Gin REST API backed by PostgreSQL. The server applies versioned SQL migrations on startup.
+REST API на Go/Gin и PostgreSQL. Версия Go в `go.mod` — 1.27.4, Docker-образ сборки использует 1.27.5. Для локального запуска и Compose используется PostgreSQL 17.
 
-## Local run
+## Быстрый запуск
 
-Requires Go version declared in `go.mod` and PostgreSQL 17+.
-
-1. Create a database and application role.
-2. Copy `.env.example` to `.env`; set database credentials and a random `JWT_SECRET` (at least 32 characters). For a local PostgreSQL without TLS, set `DB_SSLMODE=disable`.
-3. From `backend/`, run `go run ./cmd/api`.
-4. Check `GET http://localhost:8080/api/v1/health`.
-
-Migrations are in `migrations/`; the `schema_migrations` table records applied versions. Do not edit an already-applied migration: add a new numbered migration instead.
-
-## Docker Compose
-
-From `backend/`, copy `.env.example` to `.env`, set `DB_PASSWORD` and `JWT_SECRET`, then run:
+В каталоге `backend/` скопируйте `.env.example` в `.env`, если локального файла ещё нет. Задайте новый `DB_PASSWORD` и случайный `JWT_SECRET` длиной от 32 символов. Пароль БД из старой истории репозитория требует ротации. Изменение `POSTGRES_PASSWORD` в Compose применяется при создании пустого тома. Для существующего тома меняйте пароль роли в PostgreSQL с сохранением данных.
 
 ```sh
-docker compose up --build -d
-docker compose logs -f api
+docker compose config --quiet
+docker compose up --build -d --wait
+curl -fsS http://127.0.0.1:8080/api/v1/health
 ```
 
-PostgreSQL is bound to localhost port 5433 for local administration; it is not publicly exposed. The API listens on port 8080. Put a reverse proxy with HTTPS in front of it before production use. Configure `DB_SSLMODE=verify-full` and a trusted CA when PostgreSQL is remote. The Compose network uses `disable` only for its private container-to-container connection.
+Ответ при готовой базе — `{"status":"ok"}`. Для запуска без Docker установите Go и создайте отдельную БД PostgreSQL с ролью, у которой есть права на схемы и таблицы приложения. Настройте `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, затем выполните `go run ./cmd/api`. Для локальной БД без TLS установите `DB_SSLMODE=disable`; для удалённой используйте `verify-full` с доверенной CA. `HTTP_ADDR` задаёт порт API, `MIGRATIONS_DIR` указывает путь к SQL-файлам. API и команда синхронизации применяют новые миграции при старте.
 
-## Routes
+Compose привязывает оба опубликованных порта к loopback. `API_PUBLISH_PORT` по умолчанию 8080, `DB_PUBLISH_PORT` — 5433. Для VPS поставьте перед API reverse proxy с HTTPS и перенаправлением на `127.0.0.1:8080`. Публичный доступ нужен только к reverse proxy. Контейнеры API и импорта работают с UID 10001, данные БД находятся в именованном томе. За обратным прокси ограничивайте запросы авторизации по IP на самом прокси: бэкенд использует адрес непосредственного сетевого подключения.
 
-| Method | Route | Auth |
-|---|---|---|
-| GET | `/api/v1/health` | no |
-| POST | `/api/v1/auth/register` | no |
-| POST | `/api/v1/auth/login` | no |
-| POST | `/api/v1/auth/refresh` | refresh token in body |
-| POST | `/api/v1/auth/logout` | refresh token in body |
-| GET / PUT | `/api/v1/profile` | bearer |
-| GET | `/api/v1/categories` | no |
-| GET | `/api/v1/opportunities` | no |
-| GET | `/api/v1/opportunities/:id` | no |
-| GET | `/api/v1/recommendations` | bearer |
-| GET | `/api/v1/favorites` | bearer |
-| POST / DELETE | `/api/v1/favorites/:id` | bearer |
+## Демонстрационные данные
 
-Access JWT lifetime is 15 minutes. Opaque refresh tokens are random, stored only as SHA-256 hashes, rotated on refresh and revoked on logout. Login and registration have a per-process IP rate limit; use a shared gateway/rate limiter if the service is scaled horizontally.
-
-## Synthetic development data
-
-The repository includes clearly marked synthetic records in `testdata/seed.sql`.
-They are not real offers and use `example.test` links. Apply them only to a development
-database after migrations:
+`testdata/seed.sql` добавляет синтетические записи с меткой `[ТЕСТ]` и ссылками на `example.test`. Выполните после миграций в отдельной БД разработки.
 
 ```sh
-psql "$DATABASE_URL" -f testdata/seed.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f testdata/seed.sql
 ```
 
-For the Compose database, from `backend/`:
+Для Compose в POSIX-оболочке можно передать файл через stdin:
 
 ```sh
-docker compose exec -T db psql -U "${DB_USER:-torga_app}" -d "${DB_NAME:-torga}" < testdata/seed.sql
+docker compose exec -T db psql -U torga_app -d torga -v ON_ERROR_STOP=1 < testdata/seed.sql
 ```
 
-## Tests
+Если роль или БД переименованы, подставьте свои значения. В PowerShell используйте локальный `psql -f` либо передайте содержимое через `Get-Content -Raw -Encoding UTF8 testdata/seed.sql | docker compose exec -T db psql -U torga_app -d torga -v ON_ERROR_STOP=1`.
+
+## Синхронизация
+
+`SYNC_TORGI_ENABLED` и `SYNC_INVESTRB_ENABLED` по умолчанию равны `false`. Включайте только проверенный источник после подтверждения условий сбора, повторного использования и TLS. Приложение использует системную цепочку доверия. При необходимости укажите проверенный PEM-файл удостоверяющего центра в `SYNC_TORGI_CA_FILE`. Для Compose поместите файл в контейнер через bind mount только для чтения в локальном override и укажите путь внутри контейнера. Дополнительный CA применяется только к запросам ГИС Торги.
 
 ```sh
-go test ./...
+go run ./cmd/sync -source torgi -torgi-pages 2 -timeout 2m
+go run ./cmd/sync -source investrb
+go run ./cmd/sync -source all -interval 12h
+docker compose --profile sync run --rm sync -source investrb
+docker compose --profile sync up -d sync
+```
+
+`-interval 0` означает одноразовый запуск. Для обоих источников нужны оба разрешающих флага. В профиле Compose `sync` расписание задают `SYNC_SOURCE` и `SYNC_INTERVAL`. Команда одноразового запуска возвращает ненулевой код при `partial` или `failed`. Счётчики и типы ошибок доступны в журнале и таблице `sync_runs`. Автоматическое удаление отсутствующих записей не выполняется.
+
+## Проверки
+
+```sh
+go build ./...
+go test -count=1 ./...
 go vet ./...
-go test -tags=integration ./tests
+TEST_DATABASE_URL='postgres://torga_test@127.0.0.1:55439/torga_test?sslmode=disable' go test -count=1 -tags=integration ./...
 ```
 
-The integration suite requires `TEST_DATABASE_URL` pointing to a disposable PostgreSQL database. It applies migrations and creates/deletes a temporary user. Do not point it at production.
+Для интеграционных тестов нужна временная локальная БД с суффиксом `_test` и пользователь с правом создавать схемы. Каждый тест создаёт изолированную схему и удаляет её по завершении. В PowerShell задайте строку подключения через `$env:TEST_DATABASE_URL` и запустите команду отдельно. Образцы парсеров работают автономно. Интеграционные тесты используют локальные HTTP-серверы и реальную PostgreSQL.
 
-## Current limitations
+## Подключение Flutter
 
-- This repository snapshot contains the API/backend only; no Flutter client is included.
-- Recommendation matching is deterministic and explainable. Unknown recipient, industry, stage, price period or property-use information remains `unknown` and can require manual review; the score is not a probability or a legal eligibility decision.
-- The current import adapters are not wired into an automated production schedule. Do not run mass collection until the source terms, permitted reuse, TLS and request limits have been checked as required by `docs/SOURCES.md`.
-- Docker Compose provides a deployable container stack, not a provisioned VPS or production HTTPS certificate. Configure the host, firewall, reverse proxy, backups and monitoring separately.
+[Руководство по API](../docs/API.md) содержит контракт, JSON-примеры и порядок работы с токенами. [OpenAPI](../docs/openapi.json) описывает маршруты и схемы DTO. Эмулятор Android обращается к хосту по `http://10.0.2.2:8080/api/v1`. Для устройства по USB можно выполнить `adb reverse tcp:8080 tcp:8080` и указать `http://127.0.0.1:8080/api/v1` в отладочной конфигурации. Для боевой сборки используйте адрес HTTPS reverse proxy.

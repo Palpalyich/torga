@@ -1,0 +1,614 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Торга API",
+    "version": "1.0.0",
+    "description": "Контракт MVP для мобильного клиента. Неизвестные значения возвращаются как null."
+  },
+  "servers": [{"url":"/api/v1"},{"url":"http://localhost:8080/api/v1","description":"Локальный API"}],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Готовность API и PostgreSQL",
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Health"}}}
+          },
+          "503": {
+            "description": "База данных недоступна",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Unavailable"}}}
+          }
+        }
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "summary": "Регистрация",
+        "requestBody": {
+          "required": true,
+          "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Credentials"}}}
+        },
+        "responses": {
+          "201": {
+            "description": "Успешный ответ",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Tokens"}}}
+          },
+          "400": {"$ref":"#/components/responses/Error400"},
+          "409": {"$ref":"#/components/responses/Error409"},
+          "429": {"$ref":"#/components/responses/Error429"},
+          "500": {"$ref":"#/components/responses/Error500"}
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Вход",
+        "requestBody": {
+          "required": true,
+          "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Credentials"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Tokens"}}}
+          },
+          "400": {"$ref":"#/components/responses/Error400"},
+          "401": {"$ref":"#/components/responses/Error401"},
+          "429": {"$ref":"#/components/responses/Error429"},
+          "500": {"$ref":"#/components/responses/Error500"}
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "summary": "Обновление пары токенов",
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Refresh"}}}},
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Tokens"}}}
+          },
+          "400": {"$ref":"#/components/responses/Error400"},
+          "401": {"$ref":"#/components/responses/Error401"},
+          "429": {"$ref":"#/components/responses/Error429"},
+          "500": {"$ref":"#/components/responses/Error500"}
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "Отзыв refresh-сессии",
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Refresh"}}}},
+        "responses": {
+          "204": {"description":"Успешно, тело отсутствует"},
+          "400": {"$ref":"#/components/responses/Error400"},
+          "429": {"$ref":"#/components/responses/Error429"},
+          "500": {"$ref":"#/components/responses/Error500"}
+        }
+      }
+    },
+    "/profile": {
+      "get": {
+        "summary": "Получение профиля",
+        "security": [{"bearerAuth":[]}],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/ProfileResponse"}}}
+          },
+          "401": {"$ref":"#/components/responses/Error401"},
+          "500": {"$ref":"#/components/responses/Error500"}
+        }
+      },
+      "put": {
+        "summary": "Замена профиля",
+        "security": [{"bearerAuth":[]}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Profile"}}}},
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/ProfileResponse"}}}
+          },
+          "400": {"$ref":"#/components/responses/Error400"},
+          "401": {"$ref":"#/components/responses/Error401"},
+          "500": {"$ref":"#/components/responses/Error500"}
+        }
+      }
+    },
+    "/categories": {
+      "get": {
+        "summary": "Список категорий",
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {"items":{"type":"array","items":{"$ref":"#/components/schemas/Category"}}},
+                  "required": ["items"]
+                }
+              }
+            }
+          },
+          "500": {"$ref":"#/components/responses/Error500"}
+        }
+      }
+    },
+    "/opportunities": {
+      "get": {
+        "summary": "Каталог",
+        "security": [{},{"bearerAuth":[]}],
+        "parameters": [
+          {"name":"page","in":"query","schema":{"type":"integer","minimum":1,"maximum":10000,"default":1}},
+          {"name":"page_size","in":"query","schema":{"type":"integer","minimum":1,"maximum":50,"default":20}},
+          {"name":"q","in":"query","schema":{"type":"string","maxLength":400}},
+          {"name":"kind","in":"query","schema":{"type":"string","enum":["property","support"]}},
+          {"name":"category","in":"query","schema":{"type":"string"}},
+          {"name":"region_code","in":"query","schema":{"type":"string"}},
+          {"name":"city","in":"query","schema":{"type":"string","maxLength":400}},
+          {
+            "name": "transaction_type",
+            "in": "query",
+            "schema": {"type":"string","enum":["rent","sale","trustManagement"]}
+          },
+          {
+            "name": "price_month_max",
+            "in": "query",
+            "schema": {"type":"string","pattern":"^[0-9]+(?:\\.[0-9]{1,2})?$","examples":["30000.00"]}
+          },
+          {
+            "name": "purchase_price_max",
+            "in": "query",
+            "schema": {"type":"string","pattern":"^[0-9]+(?:\\.[0-9]{1,2})?$","examples":["30000.00"]}
+          },
+          {
+            "name": "area_min",
+            "in": "query",
+            "schema": {"type":"string","pattern":"^[0-9]+(?:\\.[0-9]{1,2})?$","examples":["30000.00"]}
+          },
+          {
+            "name": "area_max",
+            "in": "query",
+            "schema": {"type":"string","pattern":"^[0-9]+(?:\\.[0-9]{1,2})?$","examples":["30000.00"]}
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {"type":"string","enum":["unknown","published","open","closed","cancelled","unavailable","stopped"]}
+          },
+          {"name":"sort","in":"query","schema":{"type":"string","enum":["newest","deadline","price_asc"]}}
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/CatalogPage"}}}
+          },
+          "400": {"$ref":"#/components/responses/Error400"},
+          "401": {"$ref":"#/components/responses/Error401"},
+          "500": {"$ref":"#/components/responses/Error500"}
+        }
+      }
+    },
+    "/opportunities/{id}": {
+      "get": {
+        "summary": "Детали предложения",
+        "security": [{},{"bearerAuth":[]}],
+        "parameters": [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/OpportunityDetail"}}}
+          },
+          "401": {"$ref":"#/components/responses/Error401"},
+          "404": {"$ref":"#/components/responses/Error404"},
+          "500": {"$ref":"#/components/responses/Error500"}
+        }
+      }
+    },
+    "/recommendations": {
+      "get": {
+        "summary": "Персональный подбор",
+        "security": [{"bearerAuth":[]}],
+        "parameters": [
+          {"name":"page","in":"query","schema":{"type":"integer","minimum":1,"maximum":10000,"default":1}},
+          {"name":"page_size","in":"query","schema":{"type":"integer","minimum":1,"maximum":50,"default":20}}
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/RecommendationPage"}}}
+          },
+          "400": {"$ref":"#/components/responses/Error400"},
+          "401": {"$ref":"#/components/responses/Error401"},
+          "500": {"$ref":"#/components/responses/Error500"}
+        }
+      }
+    },
+    "/favorites": {
+      "get": {
+        "summary": "Избранные предложения",
+        "security": [{"bearerAuth":[]}],
+        "parameters": [
+          {"name":"page","in":"query","schema":{"type":"integer","minimum":1,"maximum":10000,"default":1}},
+          {"name":"page_size","in":"query","schema":{"type":"integer","minimum":1,"maximum":50,"default":20}},
+          {"name":"q","in":"query","schema":{"type":"string","maxLength":400}},
+          {"name":"kind","in":"query","schema":{"type":"string","enum":["property","support"]}},
+          {"name":"category","in":"query","schema":{"type":"string"}},
+          {"name":"region_code","in":"query","schema":{"type":"string"}},
+          {"name":"city","in":"query","schema":{"type":"string","maxLength":400}},
+          {
+            "name": "transaction_type",
+            "in": "query",
+            "schema": {"type":"string","enum":["rent","sale","trustManagement"]}
+          },
+          {
+            "name": "price_month_max",
+            "in": "query",
+            "schema": {"type":"string","pattern":"^[0-9]+(?:\\.[0-9]{1,2})?$","examples":["30000.00"]}
+          },
+          {
+            "name": "purchase_price_max",
+            "in": "query",
+            "schema": {"type":"string","pattern":"^[0-9]+(?:\\.[0-9]{1,2})?$","examples":["30000.00"]}
+          },
+          {
+            "name": "area_min",
+            "in": "query",
+            "schema": {"type":"string","pattern":"^[0-9]+(?:\\.[0-9]{1,2})?$","examples":["30000.00"]}
+          },
+          {
+            "name": "area_max",
+            "in": "query",
+            "schema": {"type":"string","pattern":"^[0-9]+(?:\\.[0-9]{1,2})?$","examples":["30000.00"]}
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {"type":"string","enum":["unknown","published","open","closed","cancelled","unavailable","stopped"]}
+          },
+          {"name":"sort","in":"query","schema":{"type":"string","enum":["newest","deadline","price_asc"]}}
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {"application/json":{"schema":{"$ref":"#/components/schemas/CatalogPage"}}}
+          },
+          "400": {"$ref":"#/components/responses/Error400"},
+          "401": {"$ref":"#/components/responses/Error401"},
+          "500": {"$ref":"#/components/responses/Error500"}
+        }
+      }
+    },
+    "/favorites/{id}": {
+      "post": {
+        "summary": "Добавление в избранное",
+        "security": [{"bearerAuth":[]}],
+        "parameters": [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}],
+        "responses": {
+          "204": {"description":"Успешно, тело отсутствует"},
+          "401": {"$ref":"#/components/responses/Error401"},
+          "404": {"$ref":"#/components/responses/Error404"},
+          "500": {"$ref":"#/components/responses/Error500"}
+        }
+      },
+      "delete": {
+        "summary": "Удаление из избранного",
+        "security": [{"bearerAuth":[]}],
+        "parameters": [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}],
+        "responses": {
+          "204": {"description":"Успешно, тело отсутствует"},
+          "401": {"$ref":"#/components/responses/Error401"},
+          "404": {"$ref":"#/components/responses/Error404"},
+          "500": {"$ref":"#/components/responses/Error500"}
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {"bearerAuth":{"type":"http","scheme":"bearer","bearerFormat":"JWT"}},
+    "responses": {
+      "Error400": {
+        "description": "Некорректный запрос",
+        "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+      },
+      "Error401": {
+        "description": "Недействительная авторизация или сессия",
+        "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+      },
+      "Error404": {
+        "description": "Ресурс не найден",
+        "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+      },
+      "Error405": {
+        "description": "Метод не поддерживается",
+        "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+      },
+      "Error409": {
+        "description": "Email уже зарегистрирован",
+        "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+      },
+      "Error429": {
+        "description": "Превышен лимит запросов",
+        "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}},
+        "headers": {
+          "Retry-After": {"description":"Задержка до следующей попытки в секундах","schema":{"type":"integer"}}
+        }
+      },
+      "Error500": {
+        "description": "Ошибка обработки запроса",
+        "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {"code":{"type":"string"},"message":{"type":"string"}},
+            "required": ["code","message"]
+          }
+        },
+        "required": ["error"]
+      },
+      "Health": {"type":"object","properties":{"status":{"const":"ok"}},"required":["status"]},
+      "Unavailable": {
+        "allOf": [
+          {"$ref":"#/components/schemas/Error"},
+          {"type":"object","properties":{"status":{"const":"unavailable"}},"required":["status"]}
+        ]
+      },
+      "NamedCode": {
+        "type": "object",
+        "properties": {"code":{"type":"string"},"name":{"type":"string"}},
+        "required": ["code","name"]
+      },
+      "Category": {
+        "allOf": [
+          {"$ref":"#/components/schemas/NamedCode"},
+          {
+            "type": "object",
+            "properties": {"kind":{"type":"string","enum":["property","support"]}},
+            "required": ["kind"]
+          }
+        ]
+      },
+      "Credentials": {
+        "type": "object",
+        "properties": {
+          "email": {"type":"string","format":"email","maxLength":255},
+          "password": {"type":"string","description":"При регистрации 8–72 байта UTF-8"}
+        },
+        "required": ["email","password"]
+      },
+      "Refresh": {
+        "type": "object",
+        "properties": {"refresh_token":{"type":"string","minLength":1,"maxLength":128}},
+        "required": ["refresh_token"]
+      },
+      "Tokens": {
+        "type": "object",
+        "properties": {
+          "access_token": {"type":"string"},
+          "refresh_token": {"type":"string"},
+          "expires_in": {"type":"integer","example":900},
+          "user": {
+            "type": "object",
+            "properties": {"id":{"type":"string","format":"uuid"},"email":{"type":"string","format":"email"}},
+            "required": ["id","email"]
+          }
+        },
+        "required": ["access_token","refresh_token","expires_in","user"]
+      },
+      "Profile": {
+        "type": "object",
+        "properties": {
+          "legal_form": {
+            "type": ["string","null"],
+            "enum": ["ip","company","self_employed","nko","farm","individual","other",null]
+          },
+          "industry": {"type":["string","null"]},
+          "business_stage": {"type":["string","null"],"enum":["idea","starting","operating","expanding",null]},
+          "region_code": {"const":"02","default":"02"},
+          "city": {"type":["string","null"]},
+          "goals": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["rent_property","buy_property","land","financial_support","export","consulting","training","other"]
+            },
+            "maxItems": 8
+          },
+          "preferred_transaction": {"type":["string","null"],"enum":["rent","sale","any",null]},
+          "budget_monthly": {"type":["string","null"],"pattern":"^[0-9]+(?:\\.[0-9]{1,2})?$","examples":["30000.00"]},
+          "purchase_budget": {"type":["string","null"],"pattern":"^[0-9]+(?:\\.[0-9]{1,2})?$","examples":["30000.00"]},
+          "area_min": {"type":["string","null"],"pattern":"^[0-9]+(?:\\.[0-9]{1,2})?$","examples":["30000.00"]},
+          "area_max": {"type":["string","null"],"pattern":"^[0-9]+(?:\\.[0-9]{1,2})?$","examples":["30000.00"]}
+        }
+      },
+      "ProfileResponse": {
+        "type": "object",
+        "properties": {"profile":{"anyOf":[{"$ref":"#/components/schemas/Profile"},{"type":"null"}]}},
+        "required": ["profile"]
+      },
+      "Property": {
+        "type": "object",
+        "properties": {
+          "transaction_type": {"type":["string","null"],"enum":["rent","sale","trustManagement",null]},
+          "price": {"type":["string","null"],"pattern":"^[0-9]+(?:\\.[0-9]{1,2})?$","examples":["30000.00"]},
+          "price_period": {"type":["string","null"]},
+          "monthly_price": {"type":["string","null"],"pattern":"^[0-9]+(?:\\.[0-9]{1,2})?$","examples":["30000.00"]},
+          "currency": {"type":["string","null"]},
+          "vat_status": {"type":["string","null"]},
+          "area_m2": {"type":["string","null"],"pattern":"^[0-9]+(?:\\.[0-9]{1,2})?$","examples":["30000.00"]},
+          "images": {"type":"array","items":{"type":"string","format":"uri"}}
+        },
+        "required": [
+          "transaction_type",
+          "price",
+          "price_period",
+          "monthly_price",
+          "currency",
+          "vat_status",
+          "area_m2",
+          "images"
+        ]
+      },
+      "PropertyDetail": {
+        "allOf": [
+          {"$ref":"#/components/schemas/Property"},
+          {
+            "type": "object",
+            "properties": {
+              "payment_frequency": {"type":["string","null"]},
+              "address": {"type":["string","null"]},
+              "cadastral_number": {"type":["string","null"]},
+              "intended_use": {"type":["string","null"]},
+              "restrictions": {"type":["string","null"]},
+              "characteristics": {"description":"Исходные характеристики в JSON"}
+            }
+          }
+        ]
+      },
+      "Support": {
+        "type": "object",
+        "properties": {
+          "support_type": {"type":["string","null"]},
+          "amount_max": {"type":["string","null"],"pattern":"^[0-9]+(?:\\.[0-9]{1,2})?$","examples":["30000.00"]},
+          "industries": {"type":"array","items":{"type":"string"}},
+          "recipients": {"type":["string","null"]},
+          "category_codes": {"type":"array","items":{"type":"string"}},
+          "territory": {"type":["string","null"]}
+        },
+        "required": ["support_type","amount_max","industries","recipients","category_codes","territory"]
+      },
+      "SupportDetail": {
+        "allOf": [
+          {"$ref":"#/components/schemas/Support"},
+          {
+            "type": "object",
+            "properties": {
+              "business_stages": {"type":"array","items":{"type":"string"}},
+              "conditions": {"type":["string","null"]},
+              "requirements": {"type":["string","null"]},
+              "application_procedure": {"type":["string","null"]},
+              "documents": {"type":["string","null"]},
+              "legal_basis": {"type":["string","null"]},
+              "operator": {"type":["string","null"]},
+              "contacts": {"type":["object","null"],"additionalProperties":{"type":"string"}}
+            }
+          }
+        ]
+      },
+      "Opportunity": {
+        "type": "object",
+        "properties": {
+          "id": {"type":"string","format":"uuid"},
+          "kind": {"type":"string","enum":["property","support"]},
+          "category": {"$ref":"#/components/schemas/NamedCode"},
+          "title": {"type":"string"},
+          "region_code": {"type":["string","null"]},
+          "city": {"type":["string","null"]},
+          "status": {"type":"string","enum":["unknown","published","open","closed","cancelled","unavailable","stopped"]},
+          "source": {"$ref":"#/components/schemas/NamedCode"},
+          "source_url": {"type":"string","format":"uri"},
+          "published_at": {"type":["string","null"],"format":"date-time"},
+          "deadline_at": {"type":["string","null"],"format":"date-time"},
+          "updated_at": {"type":["string","null"],"format":"date-time"},
+          "is_favorite": {"type":"boolean"},
+          "property": {"anyOf":[{"$ref":"#/components/schemas/Property"},{"type":"null"}]},
+          "support": {"anyOf":[{"$ref":"#/components/schemas/Support"},{"type":"null"}]}
+        },
+        "required": [
+          "id",
+          "kind",
+          "category",
+          "title",
+          "region_code",
+          "city",
+          "status",
+          "source",
+          "source_url",
+          "published_at",
+          "deadline_at",
+          "updated_at",
+          "is_favorite",
+          "property",
+          "support"
+        ]
+      },
+      "OpportunityDetail": {
+        "allOf": [
+          {"$ref":"#/components/schemas/Opportunity"},
+          {
+            "type": "object",
+            "properties": {
+              "description": {"type":["string","null"]},
+              "property": {"anyOf":[{"$ref":"#/components/schemas/PropertyDetail"},{"type":"null"}]},
+              "support": {"anyOf":[{"$ref":"#/components/schemas/SupportDetail"},{"type":"null"}]}
+            },
+            "required": ["description"]
+          }
+        ]
+      },
+      "Match": {
+        "type": "object",
+        "properties": {
+          "score": {"type":["integer","null"],"minimum":0,"maximum":100},
+          "coverage": {"type":"integer","minimum":0,"maximum":100},
+          "eligibility": {"type":"string","enum":["eligible","needs_review"]},
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {"type":"string"},
+                "state": {"type":"string","enum":["matched","mismatched","unknown"]},
+                "text": {"type":"string"}
+              },
+              "required": ["code","state","text"]
+            }
+          }
+        },
+        "required": ["score","coverage","eligibility","reasons"]
+      },
+      "Pagination": {
+        "type": "object",
+        "properties": {
+          "page": {"type":"integer"},
+          "page_size": {"type":"integer"},
+          "total": {"type":"integer"},
+          "total_pages": {"type":"integer"}
+        },
+        "required": ["page","page_size","total","total_pages"]
+      },
+      "CatalogPage": {
+        "type": "object",
+        "properties": {
+          "items": {"type":"array","items":{"$ref":"#/components/schemas/Opportunity"}},
+          "pagination": {"$ref":"#/components/schemas/Pagination"}
+        },
+        "required": ["items","pagination"]
+      },
+      "RecommendationPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "allOf": [
+                {"$ref":"#/components/schemas/Opportunity"},
+                {"type":"object","properties":{"match":{"$ref":"#/components/schemas/Match"}},"required":["match"]}
+              ]
+            }
+          },
+          "pagination": {"$ref":"#/components/schemas/Pagination"},
+          "reason_code": {"const":"profile_incomplete"}
+        },
+        "required": ["items","pagination"]
+      }
+    }
+  }
+}
