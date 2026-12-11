@@ -2,179 +2,108 @@ package investrb
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"net/http"
+	"slices"
 
 	"github.com/jackc/pgx/v5/pgxpool"
-
 	"torga/backend/internal/syncer"
 )
 
-const InvestRBSourceID = int16(2)
-
-const investRBSourceScope = "all_support_types"
-
-var supportTypes = []string{
-	"692",
-	"694",
-	"2990",
-	"693",
-	"679",
-	"2987",
-	"2988",
-	"2989",
-	"2991",
-}
-
-func SyncCatalog(ctx context.Context, db *pgxpool.Pool) error {
-	runRepo := syncer.NewRepository(db)
-
-	runID, err := runRepo.Start(
-		ctx,
-		InvestRBSourceID,
-		investRBSourceScope,
-	)
-	if err != nil {
-		return fmt.Errorf("не удалось начать синхронизацию: %w", err)
-	}
-
-	var insertedCount int
-	var updatedCount int
-
-	fail := func(cause error) error {
-		saveErr := runRepo.Fail(
-			ctx,
-			runID,
-			cause,
-			insertedCount,
-			updatedCount,
-			0,
-		)
-
-		if saveErr != nil {
-			return fmt.Errorf(
-				"%w; дополнительно не удалось записать ошибку синхронизации: %v",
-				cause,
-				saveErr,
-			)
-		}
-
-		return cause
-	}
-
-	items, err := loadAllSupportItems(ctx, LoadCatalogBySupportType)
-	if err != nil {
-		return fail(fmt.Errorf("ошибка загрузки каталога ИнвестРБ: %w", err))
-	}
-
-	repo := NewRepository(db)
-
-	for _, item := range items {
-		opportunity, err := ToCatalogOpportunity(item, InvestRBSourceID)
-		if err != nil {
-			return fail(fmt.Errorf(
-				"ошибка преобразования карточки %s: %w",
-				item.ExternalID,
-				err,
-			))
-		}
-
-		details, err := ToSupportDetails(item)
-		if err != nil {
-			return fail(fmt.Errorf(
-				"ошибка преобразования подробностей карточки %s: %w",
-				item.ExternalID,
-				err,
-			))
-		}
-
-		inserted, err := repo.SaveWithDetailsAndResult(
-			ctx,
-			opportunity,
-			details,
-		)
-		if err != nil {
-			return fail(fmt.Errorf(
-				"ошибка сохранения карточки %s: %w",
-				item.ExternalID,
-				err,
-			))
-		}
-
-		if inserted {
-			insertedCount++
-		} else {
-			updatedCount++
-		}
-	}
-
-	if err := runRepo.Complete(
-		ctx,
-		runID,
-		"success",
-		insertedCount,
-		updatedCount,
-		0,
-	); err != nil {
-		return fmt.Errorf("карточки сохранены, но не удалось завершить запись синхронизации: %w", err)
-	}
-
-	return nil
-}
+var supportTypes = []string{"692", "694", "2990", "693", "679", "2987", "2988", "2989", "2991"}
 
 type supportCatalogLoader func(context.Context, string) ([]Opportunity, error)
 
-func loadAllSupportItems(
-	ctx context.Context,
-	load supportCatalogLoader,
-) ([]Opportunity, error) {
-	var allItems []Opportunity
+func Import(db *pgxpool.Pool, client *http.Client, endpoint string) syncer.Import {
+	repository := NewRepository(db)
+	fetch := func(ctx context.Context, address string) (string, error) {
+		return fetchHTML(ctx, client, address)
+	}
+	return func(ctx context.Context, sourceID int16, result *syncer.Result) error {
+		return importCatalog(ctx, endpoint, fetch, result, func(item Opportunity) error {
+			opportunity, err := ToCatalogOpportunity(item, sourceID)
+			if err != nil {
+				return err
+			}
+			details, err := ToSupportDetails(item)
+			if err != nil {
+				return err
+			}
+			inserted, err := repository.SaveWithDetailsAndResult(ctx, opportunity, details)
+			if err == nil {
+				result.Saved(inserted)
+			}
+			return err
+		})
+	}
+}
 
-	seenItems := make(map[string]string)
-
-	for _, supportType := range supportTypes {
-		items, err := load(ctx, supportType)
+func importCatalog(ctx context.Context, endpoint string, fetch catalogPageFetcher, result *syncer.Result, save func(Opportunity) error) error {
+	items, loadErr := loadAllSupportItems(ctx, func(ctx context.Context, supportType string) ([]Opportunity, error) {
+		if supportType == "" {
+			return loadCatalogPagesFromURL(ctx, endpoint, fetch)
+		}
+		return loadSupportType(ctx, endpoint, supportType, fetch)
+	}, result)
+	for _, item := range items {
+		if ctx.Err() != nil {
+			return errors.Join(loadErr, ctx.Err())
+		}
+		item.PartialCatalog = loadErr != nil
+		html, err := fetch(ctx, item.SourceURL)
 		if err != nil {
-			return nil, fmt.Errorf(
-				"ошибка загрузки категории %s: %w",
-				supportType,
-				err,
-			)
+			result.Record("загрузка подробностей")
+			continue
 		}
-
-		if len(items) == 0 {
-			return nil, fmt.Errorf(
-				"категория %s вернула пустой список",
-				supportType,
-			)
+		details, err := ParseMeasureDetails(html)
+		if err != nil {
+			result.Record("разбор подробностей")
+			continue
 		}
-
-		for _, item := range items {
-			if item.ExternalID == "" {
-				return nil, fmt.Errorf(
-					"категория %s содержит карточку без внешнего ID",
-					supportType,
-				)
-			}
-
-			previousType, exists := seenItems[item.ExternalID]
-			if exists {
-				if previousType != supportType {
-					return nil, fmt.Errorf(
-						"карточка %s найдена в нескольких категориях: %s и %s",
-						item.ExternalID,
-						previousType,
-						supportType,
-					)
-				}
-
-				continue
-			}
-
-			item.SupportType = supportType
-			seenItems[item.ExternalID] = supportType
-			allItems = append(allItems, item)
+		item.Details = &details
+		if err := save(item); err != nil {
+			result.Record("сохранение меры")
 		}
 	}
+	return loadErr
+}
 
-	return allItems, nil
+func loadAllSupportItems(ctx context.Context, load supportCatalogLoader, result *syncer.Result) ([]Opportunity, error) {
+	items := []Opportunity{}
+	index := map[string]int{}
+	var issues []error
+	for _, supportType := range append([]string{""}, supportTypes...) {
+		if ctx.Err() != nil {
+			return items, errors.Join(append(issues, ctx.Err())...)
+		}
+		pageItems, err := load(ctx, supportType)
+		if err != nil {
+			result.Record("загрузка каталога")
+			issues = append(issues, fmt.Errorf("каталог ИнвестРБ, фильтр %q: %w", supportType, err))
+		}
+		for _, item := range pageItems {
+			if item.ExternalID == "" {
+				result.Record("разбор карточки")
+				continue
+			}
+			i, exists := index[item.ExternalID]
+			if !exists {
+				i = len(items)
+				index[item.ExternalID] = i
+				item.SupportType = ""
+				item.SupportTypes = nil
+				items = append(items, item)
+			} else {
+				result.Skipped++
+			}
+			if supportType != "" && !slices.Contains(items[i].SupportTypes, supportType) {
+				if items[i].SupportType == "" {
+					items[i].SupportType = supportType
+				}
+				items[i].SupportTypes = append(items[i].SupportTypes, supportType)
+			}
+		}
+	}
+	return items, errors.Join(issues...)
 }

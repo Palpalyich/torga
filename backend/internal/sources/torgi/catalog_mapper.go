@@ -2,6 +2,7 @@ package torgi
 
 import (
 	"fmt"
+	"net/url"
 	"strings"
 	"time"
 
@@ -10,11 +11,7 @@ import (
 	"torga/backend/internal/catalog"
 )
 
-const (
-	TorgiSourceID             int16 = 1
-	DefaultPropertyCategoryID       = 5
-	TorgiCatalogURL                 = "https://torgi.gov.ru/new/public/lots/reg"
-)
+const SourceCode = "torgi"
 
 func ToCatalogOpportunity(lot Lot) (catalog.Opportunity, error) {
 	if strings.TrimSpace(lot.ExternalID) == "" {
@@ -26,20 +23,23 @@ func ToCatalogOpportunity(lot Lot) (catalog.Opportunity, error) {
 	}
 
 	now := time.Now().UTC()
+	category := lot.CategoryCode
+	if category == "" {
+		category = "other_property"
+	}
 
 	return catalog.Opportunity{
 		ID:           uuid.NewString(),
-		SourceID:     TorgiSourceID,
-		CategoryID:   DefaultPropertyCategoryID,
+		CategoryCode: category,
 		ExternalID:   lot.ExternalID,
 		Kind:         "property",
 		Title:        lot.Title,
 		Description:  optionalString(lot.Description),
 		RegionCode:   optionalString(lot.RegionCode),
-		City:         nil,
+		City:         optionalString(lot.City),
 		Status:       lot.Status,
 		SourceStatus: optionalString(lot.SourceStatus),
-		SourceURL:    TorgiCatalogURL,
+		SourceURL:    "https://torgi.gov.ru/new/public/lots/lot/" + url.PathEscape(lot.ExternalID),
 		PublishedAt:  lot.PublishedAt,
 		DeadlineAt:   lot.DeadlineAt,
 		RawData:      lot.RawData,

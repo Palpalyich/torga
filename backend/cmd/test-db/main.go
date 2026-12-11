@@ -8,7 +8,6 @@ import (
 	"github.com/joho/godotenv"
 
 	"torga/backend/internal/database"
-	investrb "torga/backend/internal/sources/investorb"
 )
 
 func main() {
@@ -74,37 +73,4 @@ func main() {
 
 	log.Printf("Всего найдено источников: %d", count)
 
-	testItem := investrb.Opportunity{
-		ExternalID: "test-torga-001",
-		Title:      "Тестовая мера поддержки",
-		SourceURL:  "https://investrb.ru/",
-		Spheres:    "Тестирование",
-		Details: &investrb.MeasureDetails{
-			Description:          "Тестовое описание меры поддержки",
-			Recipients:           "Субъекты малого бизнеса",
-			Conditions:           "Регистрация в Башкортостане",
-			Requirements:         "Отсутствие налоговой задолженности",
-			ApplicationProcedure: "Подать заявку оператору",
-			Documents:            "Заявление и документы о регистрации",
-			LegalBasis:           "Тестовый нормативный акт",
-		},
-	}
-
-	item, err := investrb.ToCatalogOpportunity(testItem, 2)
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	repo := investrb.NewRepository(db)
-
-	details, err := investrb.ToSupportDetails(testItem)
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	if err := repo.SaveWithDetails(ctx, item, details); err != nil {
-		log.Fatal(err)
-	}
-
-	log.Println("Тестовая карточка и подробности успешно сохранены")
 }

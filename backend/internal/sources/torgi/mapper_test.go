@@ -108,14 +108,9 @@ func TestToCatalogOpportunity(t *testing.T) {
 		t.Fatalf("ошибка преобразования: %v", err)
 	}
 
-	if opportunity.SourceID != 1 {
-		t.Errorf("ожидался SourceID 1, получен %d", opportunity.SourceID)
+	if opportunity.CategoryCode != "other_property" {
+		t.Errorf("неверная категория: %s", opportunity.CategoryCode)
 	}
-
-	if opportunity.CategoryID != 5 {
-		t.Errorf("ожидался CategoryID 5, получен %d", opportunity.CategoryID)
-	}
-
 	if opportunity.Kind != "property" {
 		t.Errorf("ожидался kind property, получен %s", opportunity.Kind)
 	}

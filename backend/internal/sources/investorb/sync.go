@@ -20,11 +20,14 @@ func LoadCatalogBySupportType(
 	supportType string,
 ) ([]Opportunity, error) {
 	// Проверяем, что код категории известен.
-	if CategoryIDForSupportType(supportType) == UnknownSupportCategoryID {
+	if _, ok := categoryCodes[supportType]; !ok {
 		return nil, fmt.Errorf("неизвестный тип поддержки: %q", supportType)
 	}
+	return loadSupportType(ctx, CatalogURL, supportType, FetchCatalog)
+}
 
-	filterURL, err := url.Parse(CatalogURL)
+func loadSupportType(ctx context.Context, endpoint, supportType string, fetch catalogPageFetcher) ([]Opportunity, error) {
+	filterURL, err := url.Parse(endpoint)
 	if err != nil {
 		return nil, fmt.Errorf("неверный URL каталога: %w", err)
 	}
@@ -37,18 +40,15 @@ func LoadCatalogBySupportType(
 	items, err := loadCatalogPagesFromURL(
 		ctx,
 		filterURL.String(),
-		FetchCatalog,
+		fetch,
 	)
-	if err != nil {
-		return nil, err
-	}
 
 	// Запоминаем категорию, по которой загружена карточка.
 	for i := range items {
 		items[i].SupportType = supportType
 	}
 
-	return items, nil
+	return items, err
 }
 
 // catalogPageFetcher позволяет тестировать загрузчик без обращения к сайту.
@@ -77,14 +77,14 @@ func loadCatalogPagesFromURL(
 
 	for pageNumber := 1; pageURL != ""; pageNumber++ {
 		if pageNumber > maxCatalogPages {
-			return nil, fmt.Errorf(
+			return allItems, fmt.Errorf(
 				"превышен лимит страниц каталога: %d",
 				maxCatalogPages,
 			)
 		}
 
 		if visitedPages[pageURL] {
-			return nil, fmt.Errorf(
+			return allItems, fmt.Errorf(
 				"обнаружен повторный URL страницы: %s",
 				pageURL,
 			)
@@ -93,7 +93,7 @@ func loadCatalogPagesFromURL(
 
 		html, err := fetch(ctx, pageURL)
 		if err != nil {
-			return nil, fmt.Errorf(
+			return allItems, fmt.Errorf(
 				"не удалось загрузить страницу %d: %w",
 				pageNumber,
 				err,
@@ -102,20 +102,18 @@ func loadCatalogPagesFromURL(
 
 		items, nextURL, err := parseCatalogPage(html, pageURL)
 		if err != nil {
-			return nil, fmt.Errorf(
+			return allItems, fmt.Errorf(
 				"ошибка разбора страницы %d: %w",
 				pageNumber,
 				err,
 			)
 		}
 
-		if len(items) == 0 {
-			return nil, fmt.Errorf(
-				"страница %d не содержит карточек; сбор остановлен",
-				pageNumber,
-			)
+		if len(items) == 0 && (pageNumber > 1 || nextURL != "") {
+			return allItems, fmt.Errorf("неожиданно пустая страница %d", pageNumber)
 		}
 
+		added := 0
 		for _, item := range items {
 			if seenIDs[item.ExternalID] {
 				continue
@@ -123,6 +121,10 @@ func loadCatalogPagesFromURL(
 
 			seenIDs[item.ExternalID] = true
 			allItems = append(allItems, item)
+			added++
+		}
+		if len(items) > 0 && added == 0 {
+			return allItems, fmt.Errorf("страница %d повторяет предыдущие карточки", pageNumber)
 		}
 
 		pageURL = nextURL

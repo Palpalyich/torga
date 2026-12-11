@@ -1,3 +1,5 @@
+//go:build integration
+
 package syncer
 
 import (
@@ -6,33 +8,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/joho/godotenv"
-
-	"torga/backend/internal/database"
+	"torga/backend/internal/testdb"
 )
 
 func newTestRepository(t *testing.T) *Repository {
 	t.Helper()
 
-	if err := godotenv.Load("../../.env"); err != nil {
-		t.Fatalf("не удалось загрузить .env: %v", err)
-	}
-
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	defer cancel()
-
-	db, err := database.Connect(ctx)
-	if err != nil {
-		t.Fatalf("не удалось подключиться к PostgreSQL: %v", err)
-	}
-
-	repo := NewRepository(db)
-
-	t.Cleanup(func() {
-		db.Close()
-	})
-
-	return repo
+	return NewRepository(testdb.Open(t, "../../migrations"))
 }
 
 func cleanupTestRun(t *testing.T, repo *Repository, id int64) {

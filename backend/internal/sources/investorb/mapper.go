@@ -2,106 +2,92 @@ package investrb
 
 import (
 	"encoding/json"
+	"strings"
 	"time"
 
 	"github.com/google/uuid"
-
 	"torga/backend/internal/catalog"
 )
 
 const SourceCode = "investrb"
 
-const UnknownSupportCategoryID = 15
-
-// CategoryIDForSupportType определяет ID категории по коду TYPE_SUPPORT.
-func CategoryIDForSupportType(supportType string) int {
-	switch supportType {
-	case "692":
-		return 6
-	case "694":
-		return 7
-	case "2990":
-		return 8
-	case "693":
-		return 9
-	case "679":
-		return 10
-	case "2987":
-		return 11
-	case "2988":
-		return 12
-	case "2989":
-		return 13
-	case "2991":
-		return 14
-	default:
-		return UnknownSupportCategoryID
-	}
+var categoryCodes = map[string]string{
+	"692": "grant", "694": "tax_benefit", "2990": "rent_benefit",
+	"693": "credit_guarantee", "679": "consulting", "2987": "training",
+	"2988": "leasing", "2989": "export", "2991": "certification",
 }
 
-// ToCatalogOpportunity преобразует карточку ИнвестРБ в модель каталога.
-func ToCatalogOpportunity(
-	item Opportunity,
-	sourceID int16,
-) (catalog.Opportunity, error) {
-	now := time.Now().UTC()
+func CategoryCodeForSupportType(code string) string {
+	if category, ok := categoryCodes[code]; ok {
+		return category
+	}
+	return "other_support"
+}
 
+func ToCatalogOpportunity(item Opportunity, sourceID int16) (catalog.Opportunity, error) {
+	now := time.Now().UTC()
 	rawData, err := json.Marshal(item)
 	if err != nil {
 		return catalog.Opportunity{}, err
 	}
-
-	return catalog.Opportunity{
-		ID:          uuid.NewString(),
-		SourceID:    sourceID,
-		CategoryID:  CategoryIDForSupportType(item.SupportType),
-		ExternalID:  item.ExternalID,
-		Kind:        "support",
-		Title:       item.Title,
-		Description: descriptionFromDetails(item.Details),
-		Status:      "unknown",
-		SourceURL:   item.SourceURL,
-		RawData:     rawData,
-		LastSeenAt:  now,
-		UpdatedAt:   now,
-	}, nil
-}
-
-// descriptionFromDetails возвращает описание меры поддержки.
-func descriptionFromDetails(details *MeasureDetails) *string {
-	if details == nil || details.Description == "" {
-		return nil
+	out := catalog.Opportunity{
+		ID: uuid.NewString(), SourceID: sourceID, CategoryCode: CategoryCodeForSupportType(item.SupportType),
+		PreserveCategory: item.PartialCatalog,
+		ExternalID:       item.ExternalID, Kind: "support", Title: item.Title, Status: "unknown",
+		SourceURL: item.SourceURL, RawData: rawData, LastSeenAt: now, UpdatedAt: now,
 	}
-
-	return &details.Description
+	if item.Details != nil {
+		if item.Details.Title != "" {
+			out.Title = item.Details.Title
+		}
+		out.Description = stringPointer(item.Details.Description)
+		out.SourceStatus = stringPointer(item.Details.ApplicationStatus)
+		switch strings.ToLower(item.Details.ApplicationStatus) {
+		case "приём заявок открыт", "прием заявок открыт", "идёт приём заявок", "идет прием заявок":
+			out.Status = "open"
+		case "приём заявок завершён", "прием заявок завершен", "приём заявок закрыт", "прием заявок закрыт":
+			out.Status = "closed"
+		}
+		if strings.EqualFold(item.Details.Territory, "Республика Башкортостан") {
+			out.RegionCode = stringPointer("02")
+		}
+	}
+	return out, nil
 }
 
-// ToSupportDetails преобразует подробности меры поддержки.
 func ToSupportDetails(item Opportunity) (catalog.SupportDetails, error) {
-	details := catalog.SupportDetails{
-		SupportType: stringPointer(item.SupportType),
-		Industries:  []string{},
+	industries := item.Industries
+	if industries == nil {
+		industries = []string{}
 	}
-
-	if item.Details == nil {
-		return details, nil
+	categories := []string{}
+	for _, sourceCode := range item.SupportTypes {
+		categories = append(categories, CategoryCodeForSupportType(sourceCode))
 	}
-
-	details.Recipients = stringPointer(item.Details.Recipients)
-	details.Conditions = stringPointer(item.Details.Conditions)
-	details.Requirements = stringPointer(item.Details.Requirements)
-	details.ApplicationProcedure = stringPointer(item.Details.ApplicationProcedure)
-	details.Documents = stringPointer(item.Details.Documents)
-	details.LegalBasis = stringPointer(item.Details.LegalBasis)
-
-	return details, nil
+	if len(categories) == 0 {
+		categories = append(categories, CategoryCodeForSupportType(item.SupportType))
+	}
+	out := catalog.SupportDetails{
+		SupportType: stringPointer(item.SupportType), Industries: industries, CategoryCodes: categories,
+	}
+	if d := item.Details; d != nil {
+		out.Recipients = stringPointer(d.Recipients)
+		out.Conditions = stringPointer(d.Conditions)
+		out.Requirements = stringPointer(d.Requirements)
+		out.ApplicationProcedure = stringPointer(d.ApplicationProcedure)
+		out.Documents = stringPointer(d.Documents)
+		out.LegalBasis = stringPointer(d.LegalBasis)
+		out.Operator = stringPointer(d.Operator)
+		out.Contacts = d.Contacts
+		out.Territory = stringPointer(d.Territory)
+		out.AmountMax = d.AmountMax
+	}
+	return out, nil
 }
 
-// stringPointer преобразует непустую строку в указатель.
 func stringPointer(value string) *string {
 	if value == "" {
 		return nil
 	}
-
 	return &value
 }

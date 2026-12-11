@@ -2,31 +2,31 @@ package investrb
 
 import "testing"
 
-func TestCategoryIDForSupportType(t *testing.T) {
+func TestCategoryCodeForSupportType(t *testing.T) {
 	tests := []struct {
 		supportType string
-		want        int
+		want        string
 	}{
-		{"692", 6},
-		{"694", 7},
-		{"2990", 8},
-		{"693", 9},
-		{"679", 10},
-		{"2987", 11},
-		{"2988", 12},
-		{"2989", 13},
-		{"2991", 14},
-		{"", 15},
-		{"unknown", 15},
+		{"692", "grant"},
+		{"694", "tax_benefit"},
+		{"2990", "rent_benefit"},
+		{"693", "credit_guarantee"},
+		{"679", "consulting"},
+		{"2987", "training"},
+		{"2988", "leasing"},
+		{"2989", "export"},
+		{"2991", "certification"},
+		{"", "other_support"},
+		{"unknown", "other_support"},
 	}
 
 	for _, test := range tests {
 		t.Run(test.supportType, func(t *testing.T) {
-			got := CategoryIDForSupportType(test.supportType)
+			got := CategoryCodeForSupportType(test.supportType)
 
 			if got != test.want {
 				t.Errorf(
-					"CategoryIDForSupportType(%q) = %d, want %d",
+					"CategoryCodeForSupportType(%q) = %s, want %s",
 					test.supportType,
 					got,
 					test.want,

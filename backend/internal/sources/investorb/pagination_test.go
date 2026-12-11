@@ -72,7 +72,7 @@ func TestParseCatalogPageWithoutNextPage(t *testing.T) {
 
 func TestLoadCatalogPagesDeduplicatesItems(t *testing.T) {
 	page1URL := CatalogURL
-	page2URL := CatalogURL + "?set_filter=y&TYPE_SUPPORT=692&PAGEN_7=2"
+	page2URL := CatalogURL + "?PAGEN_7=2&TYPE_SUPPORT=692&set_filter=y"
 
 	page1HTML := `
 	<div id="support_measures_business">

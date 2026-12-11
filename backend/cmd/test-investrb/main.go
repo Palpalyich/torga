@@ -1,37 +1,27 @@
 package main
 
 import (
-	"context"
 	"fmt"
 	"log"
-	"time"
+	"os"
 
 	investrb "torga/backend/internal/sources/investorb"
 )
 
 func main() {
-	ctx, cancel := context.WithTimeout(
-		context.Background(),
-		30*time.Second,
-	)
-	defer cancel()
-
-	fmt.Println("Загружаем каталог ИнвестРБ...")
-
-	items, err := investrb.LoadCatalog(ctx)
-	if err != nil {
-		log.Fatal("Ошибка загрузки каталога: ", err)
+	if len(os.Args) != 2 {
+		log.Fatal("Использование: go run ./cmd/test-investrb путь-к-снимку-каталога.html")
 	}
-
-	fmt.Printf("Найдено карточек: %d\n\n", len(items))
-
-	for i, item := range items {
-		if i >= 5 {
-			break
-		}
-
-		fmt.Printf("%d. %s\n", i+1, item.Title)
-		fmt.Printf("   ID: %s\n", item.ExternalID)
-		fmt.Printf("   URL: %s\n\n", item.SourceURL)
+	body, err := os.ReadFile(os.Args[1])
+	if err != nil {
+		log.Fatal(err)
+	}
+	items, err := investrb.ParseCatalog(string(body))
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Printf("Найдено карточек: %d\n", len(items))
+	for _, item := range items[:min(len(items), 5)] {
+		fmt.Printf("%s: %s\n", item.ExternalID, item.Title)
 	}
 }
