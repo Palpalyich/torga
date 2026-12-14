@@ -221,26 +221,26 @@ class Layout {
     }
     return Scaffold(
       backgroundColor: Colors.white,
+      // Let Scaffold position transient errors above the persistent controls.
+      bottomNavigationBar: reference
+          ? null
+          : SafeArea(
+              top: false,
+              child: box(
+                foot,
+                content: [
+                  for (final c in foot.children)
+                    if (c.name != 'Системная область жестов') build(c),
+                ],
+              ),
+            ),
       body: SafeArea(
+        bottom: reference,
         child: Column(
           children: [
             build(head),
             Expanded(child: scroll),
-            if (reference)
-              build(foot)
-            else
-              Builder(
-                builder: (context) =>
-                    MediaQuery.viewInsetsOf(context).bottom > 0
-                    ? const SizedBox.shrink()
-                    : box(
-                        foot,
-                        content: [
-                          for (final c in foot.children)
-                            if (c.name != 'Системная область жестов') build(c),
-                        ],
-                      ),
-              ),
+            if (reference) build(foot),
           ],
         ),
       ),

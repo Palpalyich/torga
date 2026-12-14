@@ -221,7 +221,8 @@ class BoundView extends Layout {
     }
     if (r == 13 && sorts.containsValue(n)) {
       final key = sorts.keys.firstWhere((k) => sorts[k] == n);
-      final check = screens[13].find('Сначала новые').children.last;
+      final selected = key == m.sort;
+      final active = screens[index].find('Сначала новые');
       return tap(
         p,
         () {
@@ -229,11 +230,27 @@ class BoundView extends Layout {
         },
         child: box(
           p,
+          background: selected
+              ? Color(active.data['color'])
+              : Colors.transparent,
           content: [
             Expanded(child: build(p.children.first)),
-            if (key == m.sort) build(check),
+            if (selected) build(active.children.last),
           ],
         ),
+      );
+    }
+    if (r == 15 && n == 'Почему в подборке' && current!.review) {
+      return box(
+        p,
+        content: [
+          SizedBox.square(
+            key: const ValueKey('property-review'),
+            dimension: 16,
+            child: build(screens.first.find('Rune / alert / bronze / 19')),
+          ),
+          Expanded(child: build(p.children.last)),
+        ],
       );
     }
     if (r == 0) {

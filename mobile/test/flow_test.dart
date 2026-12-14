@@ -80,7 +80,29 @@ void main() {
     await tap(find.text('Сначала новые'));
     await tap(find.text('Ближайший срок'));
     expect(last?.queryParameters['sort'], 'deadline');
+    await tap(find.text('Ближайший срок'));
+    Color? rowColor(String title) {
+      final row = find
+          .ancestor(of: find.text(title), matching: find.byType(Container))
+          .first;
+      return (t.widget<Container>(row).decoration as BoxDecoration).color;
+    }
+
+    expect(rowColor('Сначала новые'), Colors.transparent);
+    expect(rowColor('Ближайший срок'), const Color(0xffeeecfc));
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
     await tap(find.bySemanticsLabel('Фильтры'));
+    await t.enterText(find.byType(TextField).at(2), '80');
+    await t.enterText(find.byType(TextField).at(3), '30');
+    await tap(find.text('Показать'));
+    expect(
+      t.getBottomLeft(find.byType(SnackBar)).dy,
+      lessThan(t.getTopLeft(find.text('Показать')).dy),
+    );
+    await t.pump(const Duration(seconds: 5));
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(TextField).at(2), '8');
     await tap(find.text('Покупка'));
     await t.enterText(find.byType(TextField).at(1), '1000000');
     await tap(find.text('Показать'));
@@ -92,6 +114,23 @@ void main() {
     expect(last?.queryParameters.containsKey('transaction_type'), false);
     await tap(find.text('Поддержка'));
     expect(last?.queryParameters['kind'], 'support');
+  });
+  testWidgets('Uncertain property uses the warning instead of confirmation', (
+    t,
+  ) async {
+    final m = Mobile(Api(Memory()), (_) {})..loading = false;
+    m.history.add(15);
+    final data = sample(0);
+    data['match']['eligibility'] = 'needs_review';
+    m.detail = Offer(data);
+    await t.pumpWidget(
+      MaterialApp(home: Builder(builder: (ctx) => BoundView(ctx, m).screen())),
+    );
+    await t.pumpAndSettle();
+    expect(find.textContaining('Требует уточнения'), findsWidgets);
+    expect(find.byKey(const ValueKey('property-review')), findsOneWidget);
+    await t.pumpWidget(const SizedBox.shrink());
+    m.dispose();
   });
   testWidgets('First launch, guest catalog, details and back', (t) async {
     t.view.devicePixelRatio = 1;
