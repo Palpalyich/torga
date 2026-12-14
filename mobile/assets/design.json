@@ -1,0 +1,10860 @@
+{
+ "roots": [
+  88,
+  159,
+  206,
+  243,
+  261,
+  273,
+  285,
+  304,
+  358,
+  380,
+  390,
+  413,
+  418,
+  432,
+  441,
+  488,
+  511,
+  545,
+  566,
+  607,
+  650,
+  694,
+  718,
+  738,
+  757,
+  772,
+  789,
+  822,
+  855,
+  863,
+  884,
+  912,
+  937,
+  964,
+  975
+ ],
+ "styles": [
+  [
+   28,
+   800,
+   32,
+   -1.0499999523162842,
+   "LEFT"
+  ],
+  [
+   12,
+   600,
+   16,
+   0,
+   "LEFT"
+  ],
+  [
+   34,
+   800,
+   41,
+   -0.75,
+   "LEFT"
+  ],
+  [
+   24,
+   800,
+   28,
+   -0.44999998807907104,
+   "LEFT"
+  ],
+  [
+   13,
+   700,
+   18,
+   0,
+   "LEFT"
+  ],
+  [
+   24,
+   800,
+   29,
+   -0.5799999833106995,
+   "LEFT"
+  ],
+  [
+   16,
+   700,
+   21,
+   -0.30000001192092896,
+   "LEFT"
+  ],
+  [
+   11,
+   600,
+   15,
+   0,
+   "LEFT"
+  ],
+  [
+   11,
+   700,
+   15,
+   0,
+   "LEFT"
+  ],
+  [
+   12,
+   600,
+   17,
+   0,
+   "LEFT"
+  ],
+  [
+   15,
+   500,
+   22,
+   0,
+   "LEFT"
+  ],
+  [
+   14,
+   700,
+   19,
+   0,
+   "LEFT"
+  ],
+  [
+   17,
+   700,
+   22,
+   -0.25,
+   "LEFT"
+  ],
+  [
+   24,
+   800,
+   29,
+   -0.5,
+   "LEFT"
+  ],
+  [
+   31,
+   800,
+   37,
+   -0.699999988079071,
+   "LEFT"
+  ],
+  [
+   34,
+   800,
+   40,
+   -0.8500000238418579,
+   "LEFT"
+  ],
+  [
+   21,
+   800,
+   26,
+   -0.4000000059604645,
+   "LEFT"
+  ],
+  [
+   40,
+   800,
+   44,
+   -1.149999976158142,
+   "LEFT"
+  ]
+ ],
+ "nodes": [
+  {
+   "name": "text",
+   "text": "торга",
+   "color": 4279512355,
+   "style": 0
+  },
+  {
+   "name": "Точка словесного знака",
+   "w": 7,
+   "h": 7,
+   "icon": "assets/icons/0.svg"
+  },
+  {
+   "name": "Акцент словесного знака",
+   "pad": [
+    0,
+    0,
+    0,
+    6
+   ],
+   "children": [
+    1
+   ]
+  },
+  {
+   "name": "Словесный знак «Торга»",
+   "row": true,
+   "gap": 2,
+   "cross": "MAX",
+   "children": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "Rune / location / secondary / 16",
+   "w": 16,
+   "h": 16,
+   "icon": "assets/icons/1.svg"
+  },
+  {
+   "name": "text",
+   "text": "Башкортостан",
+   "color": 4282800205,
+   "style": 1
+  },
+  {
+   "name": "Регион",
+   "h": 48,
+   "row": true,
+   "gap": 4,
+   "cross": "CENTER",
+   "children": [
+    4,
+    5
+   ]
+  },
+  {
+   "name": "Шапка «Торги»",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    24,
+    0,
+    24,
+    0
+   ],
+   "children": [
+    3,
+    6
+   ]
+  },
+  {
+   "name": "Android · Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    7
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Выберите задачу",
+   "fill": true,
+   "color": 4279512355,
+   "style": 2
+  },
+  {
+   "name": "Заголовок главной",
+   "fill": true,
+   "row": true,
+   "gap": 10,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "children": [
+    9
+   ]
+  },
+  {
+   "name": "Интервал",
+   "fill": true,
+   "h": 22
+  },
+  {
+   "name": "text",
+   "text": "В вашем подборе",
+   "fill": true,
+   "color": 4279512355,
+   "style": 1
+  },
+  {
+   "name": "Rune / Outline / favorites / bookmark",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/2.svg"
+  },
+  {
+   "name": "Избранное / Переключатель",
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    13
+   ]
+  },
+  {
+   "name": "Рекомендация и избранное",
+   "fill": true,
+   "h": 44,
+   "row": true,
+   "gap": 2,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "children": [
+    12,
+    14
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Консультация\nпо бизнес-плану",
+   "fill": true,
+   "color": 4279575837,
+   "style": 3
+  },
+  {
+   "name": "text",
+   "text": "Помощь с финансовым планом",
+   "fill": true,
+   "color": 4282800205,
+   "style": 1
+  },
+  {
+   "name": "Интервал",
+   "fill": true,
+   "h": 2
+  },
+  {
+   "name": "Разделитель",
+   "fill": true,
+   "h": 1,
+   "color": 4292400368
+  },
+  {
+   "name": "Rune / check / pine / 16",
+   "w": 16,
+   "h": 16,
+   "icon": "assets/icons/3.svg"
+  },
+  {
+   "name": "text",
+   "text": "Для ИП · ИнвестРБ",
+   "fill": true,
+   "color": 4279512355,
+   "style": 1
+  },
+  {
+   "name": "Причина рекомендации",
+   "fill": true,
+   "row": true,
+   "gap": 5,
+   "children": [
+    20,
+    21
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Меры поддержки",
+   "fill": true,
+   "color": 4279512355,
+   "style": 4
+  },
+  {
+   "name": "Rune / arrow / pine / 19",
+   "w": 19,
+   "h": 19,
+   "icon": "assets/icons/4.svg"
+  },
+  {
+   "name": "Перейти в раздел поддержки",
+   "to": 2,
+   "fill": true,
+   "h": 48,
+   "row": true,
+   "gap": 4,
+   "cross": "CENTER",
+   "children": [
+    23,
+    24
+   ]
+  },
+  {
+   "name": "Поддержка · Персональный акцент",
+   "to": 17,
+   "fill": true,
+   "color": 4293848316,
+   "radius": 16,
+   "gap": 5,
+   "pad": [
+    16,
+    0,
+    16,
+    14
+   ],
+   "children": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    22,
+    25
+   ]
+  },
+  {
+   "name": "Rune / house / pine / 22",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/5.svg"
+  },
+  {
+   "name": "text",
+   "text": "Аренда",
+   "color": 4279512355,
+   "style": 1
+  },
+  {
+   "name": "Главная / Переключатель задачи",
+   "to": 1,
+   "w": 76,
+   "h": 65,
+   "radius": 11,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    4,
+    0,
+    4,
+    0
+   ],
+   "children": [
+    27,
+    28
+   ]
+  },
+  {
+   "name": "Rune / land / pine / 22",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/6.svg"
+  },
+  {
+   "name": "text",
+   "text": "Земля",
+   "color": 4279512355,
+   "style": 1
+  },
+  {
+   "name": "Главная / Переключатель задачи",
+   "to": 3,
+   "w": 76,
+   "h": 65,
+   "radius": 11,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    4,
+    0,
+    4,
+    0
+   ],
+   "children": [
+    30,
+    31
+   ]
+  },
+  {
+   "name": "Rune / wallet / pine / 22",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/7.svg"
+  },
+  {
+   "name": "text",
+   "text": "Поддержка",
+   "color": 4279512355,
+   "style": 1
+  },
+  {
+   "name": "Главная / Переключатель задачи",
+   "to": 2,
+   "w": 76,
+   "h": 65,
+   "color": 4292736901,
+   "radius": 11,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    4,
+    0,
+    4,
+    0
+   ],
+   "children": [
+    33,
+    34
+   ]
+  },
+  {
+   "name": "Задачи",
+   "w": 76,
+   "h": 227,
+   "gap": 16,
+   "children": [
+    29,
+    32,
+    35
+   ]
+  },
+  {
+   "name": "Задача и главная рекомендация",
+   "fill": true,
+   "row": true,
+   "gap": 12,
+   "children": [
+    26,
+    36
+   ]
+  },
+  {
+   "name": "Интервал",
+   "fill": true,
+   "h": 24
+  },
+  {
+   "name": "text",
+   "text": "Также в подборке",
+   "fill": true,
+   "color": 4279512355,
+   "style": 5
+  },
+  {
+   "name": "Rune / tune / pine / 18",
+   "w": 18,
+   "h": 18,
+   "icon": "assets/icons/8.svg"
+  },
+  {
+   "name": "text",
+   "text": "ИП · Уфа",
+   "color": 4279512355,
+   "style": 1
+  },
+  {
+   "name": "Настройки подбора",
+   "to": 21,
+   "h": 48,
+   "row": true,
+   "gap": 6,
+   "cross": "CENTER",
+   "children": [
+    40,
+    41
+   ]
+  },
+  {
+   "name": "Подборка и настройки профиля",
+   "fill": true,
+   "row": true,
+   "gap": 8,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "children": [
+    39,
+    42
+   ]
+  },
+  {
+   "name": "Интервал",
+   "fill": true,
+   "h": 8
+  },
+  {
+   "name": "Разделитель",
+   "fill": true,
+   "h": 1,
+   "color": 4292140757
+  },
+  {
+   "name": "Rune / house / pine / 22",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/9.svg"
+  },
+  {
+   "name": "Иконка предложения",
+   "w": 40,
+   "h": 42,
+   "color": 4293259495,
+   "radius": 11,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    46
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Нежилое помещение",
+   "fill": true,
+   "color": 4279575837,
+   "style": 6
+  },
+  {
+   "name": "text",
+   "text": "120 000 ₽ / год · 24 м² · ГИС Торги",
+   "fill": true,
+   "color": 4282800205,
+   "style": 1
+  },
+  {
+   "name": "Условия предложения",
+   "fill": true,
+   "gap": 2,
+   "children": [
+    48,
+    49
+   ]
+  },
+  {
+   "name": "Rune / Outline / bookmark / bookmark",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/10.svg"
+  },
+  {
+   "name": "Избранное / Переключатель",
+   "w": 48,
+   "h": 48,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    51
+   ]
+  },
+  {
+   "name": "Главная / Краткое предложение",
+   "to": 15,
+   "fill": true,
+   "h": 63,
+   "row": true,
+   "gap": 9,
+   "cross": "CENTER",
+   "pad": [
+    0,
+    6,
+    0,
+    6
+   ],
+   "children": [
+    47,
+    50,
+    52
+   ]
+  },
+  {
+   "name": "Интервал",
+   "fill": true,
+   "h": 14
+  },
+  {
+   "name": "Rune / alert / bronze / 19",
+   "w": 19,
+   "h": 19,
+   "icon": "assets/icons/11.svg"
+  },
+  {
+   "name": "text",
+   "text": "Требует уточнения",
+   "fill": true,
+   "color": 4285811732,
+   "style": 4
+  },
+  {
+   "name": "text",
+   "text": "Участок · не указан вид использования",
+   "fill": true,
+   "color": 4279575837,
+   "style": 1
+  },
+  {
+   "name": "Причина уточнения",
+   "fill": true,
+   "gap": 2,
+   "children": [
+    56,
+    57
+   ]
+  },
+  {
+   "name": "Rune / chevron / pine / 17",
+   "w": 17,
+   "h": 17,
+   "icon": "assets/icons/12.svg"
+  },
+  {
+   "name": "Участок · требуется уточнение",
+   "to": 16,
+   "fill": true,
+   "h": 58,
+   "row": true,
+   "gap": 9,
+   "cross": "CENTER",
+   "children": [
+    55,
+    58,
+    59
+   ]
+  },
+  {
+   "name": "Интервал",
+   "fill": true,
+   "h": 10
+  },
+  {
+   "name": "text",
+   "text": "Смотреть все предложения",
+   "color": 4279512355,
+   "style": 4
+  },
+  {
+   "name": "Rune / arrow / pine / 19",
+   "w": 19,
+   "h": 19,
+   "icon": "assets/icons/13.svg"
+  },
+  {
+   "name": "Действие · Все предложения",
+   "to": 1,
+   "fill": true,
+   "h": 48,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    62,
+    63
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Демонстрационные предложения",
+   "fill": true,
+   "color": 4282800205,
+   "style": 7
+  },
+  {
+   "name": "Редакционная главная",
+   "fill": true,
+   "pad": [
+    24,
+    20,
+    24,
+    10
+   ],
+   "children": [
+    10,
+    11,
+    37,
+    38,
+    43,
+    44,
+    45,
+    53,
+    45,
+    54,
+    60,
+    61,
+    64,
+    65
+   ]
+  },
+  {
+   "name": "Главная · Прокручиваемая область",
+   "fill": true,
+   "children": [
+    66
+   ]
+  },
+  {
+   "name": "Rune / Fill / home / homeOn",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/14.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "color": 4293259495,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    68
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Главная",
+   "color": 4279512355,
+   "style": 8
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 0,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    69,
+    70
+   ]
+  },
+  {
+   "name": "Rune / Outline / catalog / catOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/15.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    72
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Каталог",
+   "color": 4282800205,
+   "style": 8
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 1,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    73,
+    74
+   ]
+  },
+  {
+   "name": "Rune / Outline / favorites / savedOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/16.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    76
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Избранное",
+   "color": 4282800205,
+   "style": 8
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 19,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    77,
+    78
+   ]
+  },
+  {
+   "name": "Rune / Outline / profile / profileOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/17.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    80
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Профиль",
+   "color": 4282800205,
+   "style": 8
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 20,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    81,
+    82
+   ]
+  },
+  {
+   "name": "Разделы",
+   "fill": true,
+   "row": true,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    3,
+    12,
+    3
+   ],
+   "children": [
+    71,
+    75,
+    79,
+    83
+   ]
+  },
+  {
+   "name": "Индикатор жестов Android",
+   "w": 92,
+   "h": 4,
+   "color": 4279512355,
+   "radius": 2
+  },
+  {
+   "name": "Системная область жестов",
+   "fill": true,
+   "h": 20,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    85
+   ]
+  },
+  {
+   "name": "Нижняя навигация",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    45,
+    84,
+    86
+   ]
+  },
+  {
+   "name": "Главная · Фокус на задаче",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    8,
+    67,
+    87
+   ]
+  },
+  {
+   "name": "Точка",
+   "w": 7,
+   "h": 7,
+   "icon": "assets/icons/0.svg"
+  },
+  {
+   "name": "Точка словесного знака",
+   "pad": [
+    0,
+    0,
+    0,
+    6
+   ],
+   "children": [
+    89
+   ]
+  },
+  {
+   "name": "Словесный знак «Торга»",
+   "row": true,
+   "gap": 2,
+   "cross": "MAX",
+   "children": [
+    0,
+    90
+   ]
+  },
+  {
+   "name": "Rune / Outline / location / place",
+   "w": 17,
+   "h": 17,
+   "icon": "assets/icons/18.svg"
+  },
+  {
+   "name": "text",
+   "text": "Башкортостан",
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "Регион",
+   "h": 48,
+   "row": true,
+   "gap": 4,
+   "cross": "CENTER",
+   "children": [
+    92,
+    93
+   ]
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    24,
+    0,
+    24,
+    0
+   ],
+   "children": [
+    91,
+    94
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    95
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Каталог",
+   "fill": true,
+   "color": 4279512355,
+   "style": 2
+  },
+  {
+   "name": "Интервал",
+   "fill": true,
+   "h": 18
+  },
+  {
+   "name": "Rune / Outline / search / search",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/19.svg"
+  },
+  {
+   "name": "text",
+   "text": "Название или описание",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Поиск / Состояния",
+   "to": 4,
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    99,
+    100
+   ]
+  },
+  {
+   "name": "Rune / Outline / tune / tune",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/20.svg"
+  },
+  {
+   "name": "Фильтры",
+   "to": 8,
+   "w": 52,
+   "h": 52,
+   "color": 4293848316,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    102
+   ]
+  },
+  {
+   "name": "Поиск и фильтры",
+   "fill": true,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    101,
+    103
+   ]
+  },
+  {
+   "name": "Интервал",
+   "fill": true,
+   "h": 12
+  },
+  {
+   "name": "text",
+   "text": "Имущество",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Имущество",
+   "fill": true,
+   "h": 48,
+   "color": 4293848316,
+   "radius": 10,
+   "row": true,
+   "gap": 5,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    8,
+    0,
+    8,
+    0
+   ],
+   "children": [
+    106
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Поддержка",
+   "color": 4282800205,
+   "style": 11
+  },
+  {
+   "name": "Поддержка",
+   "to": 2,
+   "fill": true,
+   "h": 48,
+   "radius": 10,
+   "row": true,
+   "gap": 5,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    8,
+    0,
+    8,
+    0
+   ],
+   "children": [
+    108
+   ]
+  },
+  {
+   "name": "Имущество или поддержка",
+   "fill": true,
+   "color": 4294506993,
+   "radius": 12,
+   "row": true,
+   "gap": 4,
+   "cross": "CENTER",
+   "pad": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "children": [
+    107,
+    109
+   ]
+  },
+  {
+   "name": "Интервал",
+   "fill": true,
+   "h": 6
+  },
+  {
+   "name": "text",
+   "text": "2 предложения",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "text",
+   "text": "Сначала новые",
+   "color": 4279512355,
+   "style": 9
+  },
+  {
+   "name": "Rune / Outline / sort / sort",
+   "w": 18,
+   "h": 18,
+   "icon": "assets/icons/21.svg"
+  },
+  {
+   "name": "Сортировка",
+   "to": 13,
+   "h": 48,
+   "row": true,
+   "gap": 5,
+   "cross": "CENTER",
+   "children": [
+    113,
+    114
+   ]
+  },
+  {
+   "name": "Заголовок выдачи",
+   "fill": true,
+   "h": 48,
+   "row": true,
+   "gap": 6,
+   "cross": "CENTER",
+   "children": [
+    112,
+    115
+   ]
+  },
+  {
+   "name": "Интервал",
+   "fill": true,
+   "h": 4
+  },
+  {
+   "name": "Rune / Outline / homeOutline / house",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/22.svg"
+  },
+  {
+   "name": "Тип предложения",
+   "w": 40,
+   "h": 42,
+   "color": 4293259495,
+   "radius": 11,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    118
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Аренда · Уфа · ГИС Торги",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "text",
+   "text": "Нежилое помещение",
+   "fill": true,
+   "color": 4279575837,
+   "style": 12
+  },
+  {
+   "name": "Название и тип",
+   "fill": true,
+   "gap": 3,
+   "children": [
+    120,
+    121
+   ]
+  },
+  {
+   "name": "Rune / Outline / favorites / bookmark",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/23.svg"
+  },
+  {
+   "name": "Избранное / Переключатель",
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    123
+   ]
+  },
+  {
+   "name": "Содержание и избранное",
+   "fill": true,
+   "h": 56,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    119,
+    122,
+    124
+   ]
+  },
+  {
+   "name": "text",
+   "text": "120 000 ₽ / год",
+   "fill": true,
+   "color": 4279512355,
+   "style": 13
+  },
+  {
+   "name": "text",
+   "text": "24 м²",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Цена и площадь",
+   "fill": true,
+   "row": true,
+   "gap": 8,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "children": [
+    126,
+    127
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Начальная цена · с НДС",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "Нежилое помещение",
+   "to": 15,
+   "fill": true,
+   "gap": 4,
+   "pad": [
+    0,
+    6,
+    0,
+    12
+   ],
+   "children": [
+    125,
+    128,
+    129
+   ]
+  },
+  {
+   "name": "Rune / Outline / land / land",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/24.svg"
+  },
+  {
+   "name": "Тип предложения",
+   "w": 40,
+   "h": 42,
+   "color": 4293259495,
+   "radius": 11,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    131
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Земельный участок",
+   "fill": true,
+   "color": 4279575837,
+   "style": 12
+  },
+  {
+   "name": "Название и тип",
+   "fill": true,
+   "gap": 3,
+   "children": [
+    120,
+    133
+   ]
+  },
+  {
+   "name": "Содержание и избранное",
+   "fill": true,
+   "h": 56,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    132,
+    134,
+    124
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Цена не указана",
+   "fill": true,
+   "color": 4279512355,
+   "style": 13
+  },
+  {
+   "name": "text",
+   "text": "",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Цена и площадь",
+   "fill": true,
+   "row": true,
+   "gap": 8,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "children": [
+    136,
+    137
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Вид использования уточняется",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "Земельный участок",
+   "to": 16,
+   "fill": true,
+   "gap": 4,
+   "pad": [
+    0,
+    6,
+    0,
+    12
+   ],
+   "children": [
+    135,
+    138,
+    139
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    16,
+    24,
+    20
+   ],
+   "children": [
+    97,
+    98,
+    104,
+    105,
+    110,
+    111,
+    116,
+    45,
+    117,
+    130,
+    45,
+    117,
+    140,
+    45,
+    105,
+    65
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    141
+   ]
+  },
+  {
+   "name": "Rune / Outline / homeOutline / homeOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/25.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    143
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Главная",
+   "color": 4282800205,
+   "style": 8
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 0,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    144,
+    145
+   ]
+  },
+  {
+   "name": "Rune / Fill / catalogFill / catOn",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/26.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "color": 4293259495,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    147
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Каталог",
+   "color": 4279512355,
+   "style": 8
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 1,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    148,
+    149
+   ]
+  },
+  {
+   "name": "Rune / Outline / favorites / savedOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/27.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    151
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 19,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    152,
+    78
+   ]
+  },
+  {
+   "name": "Rune / Outline / profile / profileOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/28.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    154
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 20,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    155,
+    82
+   ]
+  },
+  {
+   "name": "Разделы",
+   "fill": true,
+   "row": true,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    3,
+    12,
+    3
+   ],
+   "children": [
+    146,
+    150,
+    153,
+    156
+   ]
+  },
+  {
+   "name": "Нижняя навигация",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    45,
+    157,
+    86
+   ]
+  },
+  {
+   "name": "Каталог · Имущество",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    96,
+    142,
+    158
+   ]
+  },
+  {
+   "name": "Rune / Outline / location / place",
+   "w": 17,
+   "h": 17,
+   "icon": "assets/icons/29.svg"
+  },
+  {
+   "name": "Регион",
+   "h": 48,
+   "row": true,
+   "gap": 4,
+   "cross": "CENTER",
+   "children": [
+    160,
+    93
+   ]
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    24,
+    0,
+    24,
+    0
+   ],
+   "children": [
+    91,
+    161
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    162
+   ]
+  },
+  {
+   "name": "Поиск / Состояния",
+   "to": 6,
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    99,
+    100
+   ]
+  },
+  {
+   "name": "Rune / Outline / tune / tune",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/30.svg"
+  },
+  {
+   "name": "Фильтры",
+   "to": 9,
+   "w": 52,
+   "h": 52,
+   "color": 4293848316,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    165
+   ]
+  },
+  {
+   "name": "Поиск и фильтры",
+   "fill": true,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    164,
+    166
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Имущество",
+   "color": 4282800205,
+   "style": 11
+  },
+  {
+   "name": "Имущество",
+   "to": 1,
+   "fill": true,
+   "h": 48,
+   "radius": 10,
+   "row": true,
+   "gap": 5,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    8,
+    0,
+    8,
+    0
+   ],
+   "children": [
+    168
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Поддержка",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Поддержка",
+   "fill": true,
+   "h": 48,
+   "color": 4293848316,
+   "radius": 10,
+   "row": true,
+   "gap": 5,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    8,
+    0,
+    8,
+    0
+   ],
+   "children": [
+    170
+   ]
+  },
+  {
+   "name": "Имущество или поддержка",
+   "fill": true,
+   "color": 4294506993,
+   "radius": 12,
+   "row": true,
+   "gap": 4,
+   "cross": "CENTER",
+   "pad": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "children": [
+    169,
+    171
+   ]
+  },
+  {
+   "name": "Сортировка",
+   "to": 14,
+   "h": 48,
+   "row": true,
+   "gap": 5,
+   "cross": "CENTER",
+   "children": [
+    113,
+    114
+   ]
+  },
+  {
+   "name": "Заголовок выдачи",
+   "fill": true,
+   "h": 48,
+   "row": true,
+   "gap": 6,
+   "cross": "CENTER",
+   "children": [
+    112,
+    173
+   ]
+  },
+  {
+   "name": "Rune / Outline / support / wallet",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/31.svg"
+  },
+  {
+   "name": "Тип предложения",
+   "w": 40,
+   "h": 42,
+   "color": 4293848316,
+   "radius": 11,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    175
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Консультация · ИнвестРБ",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "text",
+   "text": "Консультация по бизнес-плану",
+   "fill": true,
+   "color": 4279575837,
+   "style": 12
+  },
+  {
+   "name": "Название и тип",
+   "fill": true,
+   "gap": 3,
+   "children": [
+    177,
+    178
+   ]
+  },
+  {
+   "name": "Rune / Outline / favorites / bookmark",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/32.svg"
+  },
+  {
+   "name": "Избранное / Переключатель",
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    180
+   ]
+  },
+  {
+   "name": "Содержание и избранное",
+   "fill": true,
+   "h": 56,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    176,
+    179,
+    181
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Для ИП · помощь с финансовым планом",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "Консультация по бизнес-плану",
+   "to": 17,
+   "fill": true,
+   "gap": 4,
+   "pad": [
+    0,
+    6,
+    0,
+    12
+   ],
+   "children": [
+    182,
+    183
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Консультация для нового бизнеса",
+   "fill": true,
+   "color": 4279575837,
+   "style": 12
+  },
+  {
+   "name": "Название и тип",
+   "fill": true,
+   "gap": 3,
+   "children": [
+    177,
+    185
+   ]
+  },
+  {
+   "name": "Содержание и избранное",
+   "fill": true,
+   "h": 56,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    176,
+    186,
+    181
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Требования к получателю уточняются",
+   "fill": true,
+   "color": 4285811732,
+   "style": 9
+  },
+  {
+   "name": "Консультация для нового бизнеса",
+   "to": 18,
+   "fill": true,
+   "gap": 4,
+   "pad": [
+    0,
+    6,
+    0,
+    12
+   ],
+   "children": [
+    187,
+    188
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    16,
+    24,
+    20
+   ],
+   "children": [
+    97,
+    98,
+    167,
+    105,
+    172,
+    111,
+    174,
+    45,
+    117,
+    184,
+    45,
+    117,
+    189,
+    45,
+    105,
+    65
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    190
+   ]
+  },
+  {
+   "name": "Rune / Outline / homeOutline / homeOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/33.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    192
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 0,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    193,
+    145
+   ]
+  },
+  {
+   "name": "Rune / Fill / catalogFill / catOn",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/34.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "color": 4293259495,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    195
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 1,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    196,
+    149
+   ]
+  },
+  {
+   "name": "Rune / Outline / favorites / savedOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/35.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    198
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 19,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    199,
+    78
+   ]
+  },
+  {
+   "name": "Rune / Outline / profile / profileOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/36.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    201
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 20,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    202,
+    82
+   ]
+  },
+  {
+   "name": "Разделы",
+   "fill": true,
+   "row": true,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    3,
+    12,
+    3
+   ],
+   "children": [
+    194,
+    197,
+    200,
+    203
+   ]
+  },
+  {
+   "name": "Нижняя навигация",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    45,
+    204,
+    86
+   ]
+  },
+  {
+   "name": "Каталог · Поддержка",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    163,
+    191,
+    205
+   ]
+  },
+  {
+   "name": "Rune / Outline / location / place",
+   "w": 17,
+   "h": 17,
+   "icon": "assets/icons/37.svg"
+  },
+  {
+   "name": "Регион",
+   "h": 48,
+   "row": true,
+   "gap": 4,
+   "cross": "CENTER",
+   "children": [
+    207,
+    93
+   ]
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    24,
+    0,
+    24,
+    0
+   ],
+   "children": [
+    91,
+    208
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    209
+   ]
+  },
+  {
+   "name": "Rune / Outline / search / search",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/38.svg"
+  },
+  {
+   "name": "Поиск / Состояния",
+   "to": 4,
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    211,
+    100
+   ]
+  },
+  {
+   "name": "Rune / Outline / tune / tune",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/39.svg"
+  },
+  {
+   "name": "Фильтры",
+   "to": 8,
+   "w": 52,
+   "h": 52,
+   "color": 4293848316,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    213
+   ]
+  },
+  {
+   "name": "Поиск и фильтры",
+   "fill": true,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    212,
+    214
+   ]
+  },
+  {
+   "name": "Имущество",
+   "to": 1,
+   "fill": true,
+   "h": 48,
+   "color": 4293848316,
+   "radius": 10,
+   "row": true,
+   "gap": 5,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    8,
+    0,
+    8,
+    0
+   ],
+   "children": [
+    106
+   ]
+  },
+  {
+   "name": "Имущество или поддержка",
+   "fill": true,
+   "color": 4294506993,
+   "radius": 12,
+   "row": true,
+   "gap": 4,
+   "cross": "CENTER",
+   "pad": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "children": [
+    216,
+    109
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Земельные участки",
+   "fill": true,
+   "color": 4279512355,
+   "style": 9
+  },
+  {
+   "name": "text",
+   "text": "1 предложение",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "Заголовок выдачи",
+   "fill": true,
+   "h": 48,
+   "row": true,
+   "gap": 6,
+   "cross": "CENTER",
+   "children": [
+    219,
+    115
+   ]
+  },
+  {
+   "name": "Rune / Outline / land / land",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/40.svg"
+  },
+  {
+   "name": "Тип предложения",
+   "w": 40,
+   "h": 42,
+   "color": 4293259495,
+   "radius": 11,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    221
+   ]
+  },
+  {
+   "name": "Rune / Outline / favorites / bookmark",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/41.svg"
+  },
+  {
+   "name": "Избранное / Переключатель",
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    223
+   ]
+  },
+  {
+   "name": "Содержание и избранное",
+   "fill": true,
+   "h": 56,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    222,
+    134,
+    224
+   ]
+  },
+  {
+   "name": "Земельный участок",
+   "to": 16,
+   "fill": true,
+   "gap": 4,
+   "pad": [
+    0,
+    6,
+    0,
+    12
+   ],
+   "children": [
+    225,
+    138,
+    139
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    16,
+    24,
+    20
+   ],
+   "children": [
+    97,
+    98,
+    215,
+    105,
+    217,
+    44,
+    218,
+    111,
+    220,
+    45,
+    117,
+    226,
+    45,
+    105,
+    65
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    227
+   ]
+  },
+  {
+   "name": "Rune / Outline / homeOutline / homeOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/42.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    229
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 0,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    230,
+    145
+   ]
+  },
+  {
+   "name": "Rune / Fill / catalogFill / catOn",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/43.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "color": 4293259495,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    232
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 1,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    233,
+    149
+   ]
+  },
+  {
+   "name": "Rune / Outline / favorites / savedOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/44.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    235
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 19,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    236,
+    78
+   ]
+  },
+  {
+   "name": "Rune / Outline / profile / profileOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/45.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    238
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 20,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    239,
+    82
+   ]
+  },
+  {
+   "name": "Разделы",
+   "fill": true,
+   "row": true,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    3,
+    12,
+    3
+   ],
+   "children": [
+    231,
+    234,
+    237,
+    240
+   ]
+  },
+  {
+   "name": "Нижняя навигация",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    45,
+    241,
+    86
+   ]
+  },
+  {
+   "name": "Каталог · Земельные участки",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    210,
+    228,
+    242
+   ]
+  },
+  {
+   "name": "Rune / Outline / back / back",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/46.svg"
+  },
+  {
+   "name": "Назад",
+   "to": 1,
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    244
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Поиск",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Равновесие шапки",
+   "w": 48,
+   "h": 48,
+   "row": true,
+   "cross": "CENTER"
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    245,
+    246,
+    247
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    248
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Поиск",
+   "fill": true,
+   "color": 4279512355,
+   "style": 2
+  },
+  {
+   "name": "Rune / Outline / search / search",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/47.svg"
+  },
+  {
+   "name": "Поиск / Состояния",
+   "to": 5,
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4279512355,
+   "radius": 12,
+   "stroke": 2,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    251,
+    100
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Поиск по названию и описанию. Можно начать с части слова.",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "text",
+   "text": "Пример запроса",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "text",
+   "text": "Помещение",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Rune / Outline / arrow / arrow",
+   "w": 19,
+   "h": 19,
+   "icon": "assets/icons/48.svg"
+  },
+  {
+   "name": "Помещение",
+   "to": 5,
+   "h": 48,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    255,
+    256
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    16,
+    24,
+    20
+   ],
+   "children": [
+    250,
+    98,
+    252,
+    105,
+    253,
+    38,
+    254,
+    257
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    258
+   ]
+  },
+  {
+   "name": "Нижняя область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    86
+   ]
+  },
+  {
+   "name": "Поиск · Ввод",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    249,
+    259,
+    260
+   ]
+  },
+  {
+   "name": "text",
+   "text": "помещение",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Rune / Outline / close / close",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/49.svg"
+  },
+  {
+   "name": "Поиск / Состояния",
+   "to": 4,
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    251,
+    262,
+    263
+   ]
+  },
+  {
+   "name": "Rune / Outline / homeOutline / house",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/50.svg"
+  },
+  {
+   "name": "Тип предложения",
+   "w": 40,
+   "h": 42,
+   "color": 4293259495,
+   "radius": 11,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    265
+   ]
+  },
+  {
+   "name": "Rune / Outline / favorites / bookmark",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/51.svg"
+  },
+  {
+   "name": "Избранное / Переключатель",
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    267
+   ]
+  },
+  {
+   "name": "Содержание и избранное",
+   "fill": true,
+   "h": 56,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    266,
+    122,
+    268
+   ]
+  },
+  {
+   "name": "Нежилое помещение",
+   "to": 15,
+   "fill": true,
+   "gap": 4,
+   "pad": [
+    0,
+    6,
+    0,
+    12
+   ],
+   "children": [
+    269,
+    128,
+    129
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    16,
+    24,
+    20
+   ],
+   "children": [
+    250,
+    98,
+    264,
+    105,
+    220,
+    45,
+    44,
+    270,
+    45,
+    105,
+    65
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    271
+   ]
+  },
+  {
+   "name": "Поиск · Результат",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    249,
+    272,
+    260
+   ]
+  },
+  {
+   "name": "Rune / Outline / back / back",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/52.svg"
+  },
+  {
+   "name": "Назад",
+   "to": 2,
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    274
+   ]
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    275,
+    246,
+    247
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    276
+   ]
+  },
+  {
+   "name": "Rune / Outline / search / search",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/53.svg"
+  },
+  {
+   "name": "Поиск / Состояния",
+   "to": 7,
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4279512355,
+   "radius": 12,
+   "stroke": 2,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    278,
+    100
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Консультация",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Rune / Outline / arrow / arrow",
+   "w": 19,
+   "h": 19,
+   "icon": "assets/icons/54.svg"
+  },
+  {
+   "name": "Консультация",
+   "to": 7,
+   "h": 48,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    280,
+    281
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    16,
+    24,
+    20
+   ],
+   "children": [
+    250,
+    98,
+    279,
+    105,
+    253,
+    38,
+    254,
+    282
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    283
+   ]
+  },
+  {
+   "name": "Поиск · Поддержка",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    277,
+    284,
+    260
+   ]
+  },
+  {
+   "name": "Rune / Outline / back / back",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/55.svg"
+  },
+  {
+   "name": "Назад",
+   "to": 2,
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    286
+   ]
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    287,
+    246,
+    247
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    288
+   ]
+  },
+  {
+   "name": "Rune / Outline / search / search",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/56.svg"
+  },
+  {
+   "name": "text",
+   "text": "консультация",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Rune / Outline / close / close",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/57.svg"
+  },
+  {
+   "name": "Поиск / Состояния",
+   "to": 6,
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    290,
+    291,
+    292
+   ]
+  },
+  {
+   "name": "Rune / Outline / support / wallet",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/58.svg"
+  },
+  {
+   "name": "Тип предложения",
+   "w": 40,
+   "h": 42,
+   "color": 4293848316,
+   "radius": 11,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    294
+   ]
+  },
+  {
+   "name": "Rune / Outline / favorites / bookmark",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/59.svg"
+  },
+  {
+   "name": "Избранное / Переключатель",
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    296
+   ]
+  },
+  {
+   "name": "Содержание и избранное",
+   "fill": true,
+   "h": 56,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    295,
+    179,
+    297
+   ]
+  },
+  {
+   "name": "Консультация по бизнес-плану",
+   "to": 17,
+   "fill": true,
+   "gap": 4,
+   "pad": [
+    0,
+    6,
+    0,
+    12
+   ],
+   "children": [
+    298,
+    183
+   ]
+  },
+  {
+   "name": "Содержание и избранное",
+   "fill": true,
+   "h": 56,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    295,
+    186,
+    297
+   ]
+  },
+  {
+   "name": "Консультация для нового бизнеса",
+   "to": 18,
+   "fill": true,
+   "gap": 4,
+   "pad": [
+    0,
+    6,
+    0,
+    12
+   ],
+   "children": [
+    300,
+    188
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    16,
+    24,
+    20
+   ],
+   "children": [
+    250,
+    98,
+    293,
+    105,
+    174,
+    45,
+    44,
+    299,
+    45,
+    301,
+    45,
+    105,
+    65
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    302
+   ]
+  },
+  {
+   "name": "Поиск · Результат · Поддержка",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    289,
+    303,
+    260
+   ]
+  },
+  {
+   "name": "Закрыть",
+   "to": 1,
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    292
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Фильтры",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    305,
+    306,
+    247
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    307
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Фильтры",
+   "fill": true,
+   "color": 4279512355,
+   "style": 2
+  },
+  {
+   "name": "text",
+   "text": "Имущественные предложения",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Интервал",
+   "fill": true,
+   "h": 20
+  },
+  {
+   "name": "text",
+   "text": "Категория",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "text",
+   "text": "Нежилые помещения",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Rune / Outline / down / down",
+   "w": 18,
+   "h": 18,
+   "icon": "assets/icons/60.svg"
+  },
+  {
+   "name": "Контур поля",
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    313,
+    314
+   ]
+  },
+  {
+   "name": "Категория",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    312,
+    315
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Город",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "text",
+   "text": "Уфа",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Контур поля",
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    318,
+    314
+   ]
+  },
+  {
+   "name": "Город",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    317,
+    319
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Тип сделки",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Интервал",
+   "fill": true,
+   "h": 7
+  },
+  {
+   "name": "text",
+   "text": "Любой",
+   "color": 4279512355,
+   "style": 9
+  },
+  {
+   "name": "Любой",
+   "fill": true,
+   "h": 48,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 4,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    6,
+    0,
+    6,
+    0
+   ],
+   "children": [
+    323
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Аренда",
+   "color": 4279512355,
+   "style": 9
+  },
+  {
+   "name": "Аренда",
+   "fill": true,
+   "h": 48,
+   "color": 4293848316,
+   "radius": 12,
+   "row": true,
+   "gap": 4,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    6,
+    0,
+    6,
+    0
+   ],
+   "children": [
+    325
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Покупка",
+   "color": 4279512355,
+   "style": 9
+  },
+  {
+   "name": "Покупка",
+   "to": 10,
+   "fill": true,
+   "h": 48,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 4,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    6,
+    0,
+    6,
+    0
+   ],
+   "children": [
+    327
+   ]
+  },
+  {
+   "name": "Вид сделки",
+   "fill": true,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    324,
+    326,
+    328
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Бюджет аренды, ₽ / мес.",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "text",
+   "text": "До 40 000",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Контур поля",
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    331
+   ]
+  },
+  {
+   "name": "Бюджет аренды, ₽ / мес.",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    330,
+    332
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Площадь от, м²",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "text",
+   "text": "8",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Контур поля",
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    335
+   ]
+  },
+  {
+   "name": "Площадь от, м²",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    334,
+    336
+   ]
+  },
+  {
+   "name": "Площадь от, м²",
+   "fill": true,
+   "children": [
+    337
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Площадь до, м²",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "text",
+   "text": "30",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Контур поля",
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    340
+   ]
+  },
+  {
+   "name": "Площадь до, м²",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    339,
+    341
+   ]
+  },
+  {
+   "name": "Площадь до, м²",
+   "fill": true,
+   "children": [
+    342
+   ]
+  },
+  {
+   "name": "Диапазон площади",
+   "fill": true,
+   "row": true,
+   "gap": 12,
+   "cross": "CENTER",
+   "children": [
+    338,
+    343
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Статус",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "text",
+   "text": "Все доступные",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Контур поля",
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    346,
+    314
+   ]
+  },
+  {
+   "name": "Статус",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    345,
+    347
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    12,
+    24,
+    20
+   ],
+   "children": [
+    309,
+    111,
+    310,
+    311,
+    316,
+    54,
+    320,
+    54,
+    321,
+    322,
+    329,
+    54,
+    333,
+    54,
+    344,
+    54,
+    348
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    349
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Сбросить",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Сбросить",
+   "to": 11,
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    16,
+    0,
+    16,
+    0
+   ],
+   "children": [
+    351
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Показать",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Показать",
+   "to": 1,
+   "fill": true,
+   "h": 52,
+   "color": 4292736901,
+   "radius": 12,
+   "row": true,
+   "gap": 8,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    16,
+    0,
+    16,
+    0
+   ],
+   "children": [
+    353
+   ]
+  },
+  {
+   "name": "Сброс и применение",
+   "fill": true,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    352,
+    354
+   ]
+  },
+  {
+   "name": "Действия",
+   "fill": true,
+   "gap": 6,
+   "pad": [
+    24,
+    12,
+    24,
+    6
+   ],
+   "children": [
+    355
+   ]
+  },
+  {
+   "name": "Нижняя область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    45,
+    356,
+    86
+   ]
+  },
+  {
+   "name": "Фильтры · Имущество",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    308,
+    350,
+    357
+   ]
+  },
+  {
+   "name": "Rune / Outline / close / close",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/61.svg"
+  },
+  {
+   "name": "Закрыть",
+   "to": 2,
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    359
+   ]
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    360,
+    306,
+    247
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    361
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Меры поддержки",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "text",
+   "text": "Консультации",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Контур поля",
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    364,
+    314
+   ]
+  },
+  {
+   "name": "Категория",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    312,
+    365
+   ]
+  },
+  {
+   "name": "Интервал",
+   "fill": true,
+   "h": 15
+  },
+  {
+   "name": "Rune / Outline / info / info",
+   "w": 21,
+   "h": 21,
+   "icon": "assets/icons/62.svg"
+  },
+  {
+   "name": "text",
+   "text": "Статус приёма может уточняться",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "text",
+   "text": "Если источник не подтвердил приём, статус будет указан отдельно.",
+   "fill": true,
+   "color": 4279575837,
+   "style": 9
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "gap": 3,
+   "children": [
+    369,
+    370
+   ]
+  },
+  {
+   "name": "Сообщение / Типы",
+   "fill": true,
+   "h": 62,
+   "color": 4293848316,
+   "radius": 12,
+   "row": true,
+   "gap": 10,
+   "pad": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "children": [
+    368,
+    371
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    12,
+    24,
+    20
+   ],
+   "children": [
+    309,
+    111,
+    363,
+    311,
+    366,
+    54,
+    320,
+    54,
+    348,
+    367,
+    372
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    373
+   ]
+  },
+  {
+   "name": "Сбросить",
+   "to": 12,
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    16,
+    0,
+    16,
+    0
+   ],
+   "children": [
+    351
+   ]
+  },
+  {
+   "name": "Показать",
+   "to": 2,
+   "fill": true,
+   "h": 52,
+   "color": 4292736901,
+   "radius": 12,
+   "row": true,
+   "gap": 8,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    16,
+    0,
+    16,
+    0
+   ],
+   "children": [
+    353
+   ]
+  },
+  {
+   "name": "Сброс и применение",
+   "fill": true,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    375,
+    376
+   ]
+  },
+  {
+   "name": "Действия",
+   "fill": true,
+   "gap": 6,
+   "pad": [
+    24,
+    12,
+    24,
+    6
+   ],
+   "children": [
+    377
+   ]
+  },
+  {
+   "name": "Нижняя область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    45,
+    378,
+    86
+   ]
+  },
+  {
+   "name": "Фильтры · Поддержка",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    362,
+    374,
+    379
+   ]
+  },
+  {
+   "name": "Аренда",
+   "to": 8,
+   "fill": true,
+   "h": 48,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 4,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    6,
+    0,
+    6,
+    0
+   ],
+   "children": [
+    325
+   ]
+  },
+  {
+   "name": "Покупка",
+   "fill": true,
+   "h": 48,
+   "color": 4293848316,
+   "radius": 12,
+   "row": true,
+   "gap": 4,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    6,
+    0,
+    6,
+    0
+   ],
+   "children": [
+    327
+   ]
+  },
+  {
+   "name": "Вид сделки",
+   "fill": true,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    324,
+    381,
+    382
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Бюджет покупки, ₽",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "text",
+   "text": "Без ограничения",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Контур поля",
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    385
+   ]
+  },
+  {
+   "name": "Бюджет покупки, ₽",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    384,
+    386
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    12,
+    24,
+    20
+   ],
+   "children": [
+    309,
+    111,
+    310,
+    311,
+    316,
+    54,
+    320,
+    54,
+    321,
+    322,
+    383,
+    54,
+    387,
+    54,
+    344,
+    54,
+    348
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    388
+   ]
+  },
+  {
+   "name": "Фильтры · Покупка",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    308,
+    389,
+    357
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Все предложения выбранного раздела.",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "text",
+   "text": "Все категории",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Контур поля",
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    392,
+    314
+   ]
+  },
+  {
+   "name": "Категория",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    312,
+    393
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Весь Башкортостан",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Контур поля",
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    395,
+    314
+   ]
+  },
+  {
+   "name": "Город",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    317,
+    396
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Любой",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Контур поля",
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    398,
+    314
+   ]
+  },
+  {
+   "name": "Тип сделки",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    321,
+    399
+   ]
+  },
+  {
+   "name": "Бюджет аренды, ₽ / мес.",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    330,
+    386
+   ]
+  },
+  {
+   "name": "text",
+   "text": "—",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Контур поля",
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    402
+   ]
+  },
+  {
+   "name": "Площадь от, м²",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    334,
+    403
+   ]
+  },
+  {
+   "name": "Площадь от, м²",
+   "fill": true,
+   "children": [
+    404
+   ]
+  },
+  {
+   "name": "Площадь до, м²",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    339,
+    403
+   ]
+  },
+  {
+   "name": "Площадь до, м²",
+   "fill": true,
+   "children": [
+    406
+   ]
+  },
+  {
+   "name": "Площадь",
+   "fill": true,
+   "row": true,
+   "gap": 12,
+   "cross": "CENTER",
+   "children": [
+    405,
+    407
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    16,
+    24,
+    20
+   ],
+   "children": [
+    309,
+    61,
+    391,
+    311,
+    394,
+    54,
+    397,
+    54,
+    400,
+    54,
+    401,
+    54,
+    408,
+    54,
+    348
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    409
+   ]
+  },
+  {
+   "name": "Действия",
+   "fill": true,
+   "gap": 6,
+   "pad": [
+    24,
+    12,
+    24,
+    6
+   ],
+   "children": [
+    354
+   ]
+  },
+  {
+   "name": "Нижняя область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    45,
+    411,
+    86
+   ]
+  },
+  {
+   "name": "Фильтры · Сброшены",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    308,
+    410,
+    412
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    16,
+    24,
+    20
+   ],
+   "children": [
+    309,
+    61,
+    391,
+    311,
+    394,
+    54,
+    397,
+    54,
+    348
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    414
+   ]
+  },
+  {
+   "name": "Действия",
+   "fill": true,
+   "gap": 6,
+   "pad": [
+    24,
+    12,
+    24,
+    6
+   ],
+   "children": [
+    376
+   ]
+  },
+  {
+   "name": "Нижняя область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    45,
+    416,
+    86
+   ]
+  },
+  {
+   "name": "Фильтры · Сброшены · Поддержка",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    362,
+    415,
+    417
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Сортировка",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    305,
+    419,
+    247
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    420
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Сортировка",
+   "fill": true,
+   "color": 4279512355,
+   "style": 2
+  },
+  {
+   "name": "text",
+   "text": "Сначала новые",
+   "fill": true,
+   "color": 4279512355,
+   "style": 12
+  },
+  {
+   "name": "Rune / Outline / check / check",
+   "w": 16,
+   "h": 16,
+   "icon": "assets/icons/63.svg"
+  },
+  {
+   "name": "Сначала новые",
+   "to": 1,
+   "fill": true,
+   "h": 56,
+   "color": 4293848316,
+   "radius": 12,
+   "row": true,
+   "gap": 10,
+   "cross": "CENTER",
+   "pad": [
+    10,
+    0,
+    10,
+    0
+   ],
+   "children": [
+    423,
+    424
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Ближайший срок",
+   "fill": true,
+   "color": 4279512355,
+   "style": 12
+  },
+  {
+   "name": "Ближайший срок",
+   "to": 1,
+   "fill": true,
+   "h": 56,
+   "radius": 12,
+   "row": true,
+   "gap": 10,
+   "cross": "CENTER",
+   "pad": [
+    10,
+    0,
+    10,
+    0
+   ],
+   "children": [
+    426
+   ]
+  },
+  {
+   "name": "text",
+   "text": "По возрастанию цены",
+   "fill": true,
+   "color": 4279512355,
+   "style": 12
+  },
+  {
+   "name": "По возрастанию цены",
+   "to": 1,
+   "fill": true,
+   "h": 56,
+   "radius": 12,
+   "row": true,
+   "gap": 10,
+   "cross": "CENTER",
+   "pad": [
+    10,
+    0,
+    10,
+    0
+   ],
+   "children": [
+    428
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    16,
+    24,
+    20
+   ],
+   "children": [
+    422,
+    54,
+    425,
+    45,
+    427,
+    45,
+    429,
+    45
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    430
+   ]
+  },
+  {
+   "name": "Сортировка · Имущество",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    421,
+    431,
+    260
+   ]
+  },
+  {
+   "name": "Закрыть",
+   "to": 2,
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    292
+   ]
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    433,
+    419,
+    247
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    434
+   ]
+  },
+  {
+   "name": "Rune / Outline / check / check",
+   "w": 16,
+   "h": 16,
+   "icon": "assets/icons/64.svg"
+  },
+  {
+   "name": "Сначала новые",
+   "to": 2,
+   "fill": true,
+   "h": 56,
+   "color": 4293848316,
+   "radius": 12,
+   "row": true,
+   "gap": 10,
+   "cross": "CENTER",
+   "pad": [
+    10,
+    0,
+    10,
+    0
+   ],
+   "children": [
+    423,
+    436
+   ]
+  },
+  {
+   "name": "Ближайший срок",
+   "to": 2,
+   "fill": true,
+   "h": 56,
+   "radius": 12,
+   "row": true,
+   "gap": 10,
+   "cross": "CENTER",
+   "pad": [
+    10,
+    0,
+    10,
+    0
+   ],
+   "children": [
+    426
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    16,
+    24,
+    20
+   ],
+   "children": [
+    422,
+    54,
+    437,
+    45,
+    438,
+    45
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    439
+   ]
+  },
+  {
+   "name": "Сортировка · Поддержка",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    435,
+    440,
+    260
+   ]
+  },
+  {
+   "name": "Rune / Outline / back / back",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/65.svg"
+  },
+  {
+   "name": "Назад",
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    442
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Недвижимость",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Rune / Outline / favorites / bookmark",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/66.svg"
+  },
+  {
+   "name": "Избранное / Переключатель",
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    445
+   ]
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    443,
+    444,
+    446
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    447
+   ]
+  },
+  {
+   "name": "text",
+   "text": "ГИС Торги · Аренда · Демо",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "text",
+   "text": "Нежилое помещение",
+   "fill": true,
+   "color": 4279512355,
+   "style": 14
+  },
+  {
+   "name": "text",
+   "text": "120 000 ₽",
+   "fill": true,
+   "color": 4279512355,
+   "style": 15
+  },
+  {
+   "name": "text",
+   "text": "Начальная цена в год · с НДС",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "Начальная цена",
+   "fill": true,
+   "gap": 1,
+   "children": [
+    451,
+    452
+   ]
+  },
+  {
+   "name": "text",
+   "text": "24 м²",
+   "color": 4279512355,
+   "style": 16
+  },
+  {
+   "name": "text",
+   "text": "Площадь",
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "Площадь",
+   "gap": 3,
+   "cross": "MAX",
+   "children": [
+    454,
+    455
+   ]
+  },
+  {
+   "name": "Цена и метраж",
+   "fill": true,
+   "row": true,
+   "gap": 12,
+   "children": [
+    453,
+    456
+   ]
+  },
+  {
+   "name": "Rune / Outline / check / check",
+   "w": 16,
+   "h": 16,
+   "icon": "assets/icons/67.svg"
+  },
+  {
+   "name": "text",
+   "text": "В выбранном городе",
+   "fill": true,
+   "color": 4279512355,
+   "style": 9
+  },
+  {
+   "name": "Почему в подборке",
+   "fill": true,
+   "row": true,
+   "gap": 6,
+   "children": [
+    458,
+    459
+   ]
+  },
+  {
+   "name": "Цена и параметры",
+   "fill": true,
+   "color": 4293848316,
+   "radius": 16,
+   "gap": 5,
+   "pad": [
+    16,
+    15,
+    16,
+    16
+   ],
+   "children": [
+    457,
+    19,
+    460
+   ]
+  },
+  {
+   "name": "Rune / Outline / image / image",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/68.svg"
+  },
+  {
+   "name": "text",
+   "text": "Фотографии отсутствуют",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "Фото объекта",
+   "fill": true,
+   "h": 52,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    462,
+    463
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Адрес",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "text",
+   "text": "Уфа · точный адрес уточняется",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Параметр",
+   "fill": true,
+   "gap": 3,
+   "children": [
+    465,
+    466
+   ]
+  },
+  {
+   "name": "Rune / Outline / location / place",
+   "w": 17,
+   "h": 17,
+   "icon": "assets/icons/69.svg"
+  },
+  {
+   "name": "Параметр · Адрес",
+   "fill": true,
+   "h": 49,
+   "row": true,
+   "gap": 12,
+   "pad": [
+    0,
+    8,
+    0,
+    8
+   ],
+   "children": [
+    467,
+    468
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Статус",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "text",
+   "text": "Опубликовано · приём не подтверждён",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Параметр",
+   "fill": true,
+   "gap": 3,
+   "children": [
+    470,
+    471
+   ]
+  },
+  {
+   "name": "Параметр · Статус",
+   "fill": true,
+   "h": 49,
+   "row": true,
+   "gap": 12,
+   "pad": [
+    0,
+    8,
+    0,
+    8
+   ],
+   "children": [
+    472
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Срок подачи",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "text",
+   "text": "Срок не указан",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Параметр",
+   "fill": true,
+   "gap": 3,
+   "children": [
+    474,
+    475
+   ]
+  },
+  {
+   "name": "Параметр · Срок подачи",
+   "fill": true,
+   "h": 49,
+   "row": true,
+   "gap": 12,
+   "pad": [
+    0,
+    8,
+    0,
+    8
+   ],
+   "children": [
+    476
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Назначение",
+   "fill": true,
+   "color": 4279512355,
+   "style": 5
+  },
+  {
+   "name": "text",
+   "text": "Нежилое помещение. Допустимые виды деятельности указаны в документации торга.",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "text",
+   "text": "Ограничения",
+   "fill": true,
+   "color": 4279512355,
+   "style": 5
+  },
+  {
+   "name": "text",
+   "text": "Уточните обязательные требования и порядок участия в первоисточнике.",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    12,
+    24,
+    20
+   ],
+   "children": [
+    449,
+    44,
+    450,
+    54,
+    461,
+    367,
+    464,
+    45,
+    61,
+    469,
+    45,
+    473,
+    45,
+    477,
+    45,
+    98,
+    478,
+    111,
+    479,
+    98,
+    480,
+    111,
+    481
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    482
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Открыть на ГИС Торги",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Открыть на ГИС Торги",
+   "fill": true,
+   "h": 52,
+   "color": 4292736901,
+   "radius": 12,
+   "row": true,
+   "gap": 8,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    16,
+    0,
+    16,
+    0
+   ],
+   "children": [
+    484
+   ]
+  },
+  {
+   "name": "Действия",
+   "fill": true,
+   "gap": 6,
+   "pad": [
+    24,
+    12,
+    24,
+    6
+   ],
+   "children": [
+    485
+   ]
+  },
+  {
+   "name": "Нижняя область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    45,
+    486,
+    86
+   ]
+  },
+  {
+   "name": "Карточка · Недвижимость",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    448,
+    483,
+    487
+   ]
+  },
+  {
+   "name": "Rune / Outline / back / back",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/70.svg"
+  },
+  {
+   "name": "Назад",
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    489
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Участок",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Rune / Outline / favorites / bookmark",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/71.svg"
+  },
+  {
+   "name": "Избранное / Переключатель",
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    492
+   ]
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    490,
+    491,
+    493
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    494
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Земельный участок",
+   "fill": true,
+   "color": 4279512355,
+   "style": 14
+  },
+  {
+   "name": "text",
+   "text": "Цена не указана",
+   "fill": true,
+   "color": 4279512355,
+   "style": 16
+  },
+  {
+   "name": "text",
+   "text": "Уточните на ГИС Торги",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "Начальная цена",
+   "fill": true,
+   "gap": 1,
+   "children": [
+    497,
+    498
+   ]
+  },
+  {
+   "name": "Цена и метраж",
+   "fill": true,
+   "row": true,
+   "gap": 12,
+   "children": [
+    499
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Вид использования уточняется",
+   "fill": true,
+   "color": 4285811732,
+   "style": 9
+  },
+  {
+   "name": "Цена и параметры",
+   "fill": true,
+   "color": 4293848316,
+   "radius": 16,
+   "gap": 5,
+   "pad": [
+    16,
+    15,
+    16,
+    16
+   ],
+   "children": [
+    500,
+    19,
+    501
+   ]
+  },
+  {
+   "name": "Rune / Outline / location / place",
+   "w": 17,
+   "h": 17,
+   "icon": "assets/icons/72.svg"
+  },
+  {
+   "name": "Параметр · Адрес",
+   "fill": true,
+   "h": 49,
+   "row": true,
+   "gap": 12,
+   "pad": [
+    0,
+    8,
+    0,
+    8
+   ],
+   "children": [
+    467,
+    503
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Статус приёма уточняется",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Параметр",
+   "fill": true,
+   "gap": 3,
+   "children": [
+    470,
+    505
+   ]
+  },
+  {
+   "name": "Параметр · Статус",
+   "fill": true,
+   "h": 49,
+   "row": true,
+   "gap": 12,
+   "pad": [
+    0,
+    8,
+    0,
+    8
+   ],
+   "children": [
+    506
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Вид разрешённого использования не указан.",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    12,
+    24,
+    20
+   ],
+   "children": [
+    449,
+    44,
+    496,
+    54,
+    502,
+    367,
+    464,
+    45,
+    61,
+    504,
+    45,
+    507,
+    45,
+    477,
+    45,
+    98,
+    478,
+    111,
+    508,
+    98,
+    480,
+    111,
+    481
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    509
+   ]
+  },
+  {
+   "name": "Карточка · Земельный участок",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    495,
+    510,
+    487
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Поддержка",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    490,
+    512,
+    493
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    513
+   ]
+  },
+  {
+   "name": "text",
+   "text": "ИнвестРБ · Консультация · Демо",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "text",
+   "text": "Консультация по бизнес-плану",
+   "fill": true,
+   "color": 4279512355,
+   "style": 14
+  },
+  {
+   "name": "text",
+   "text": "Помощь в подготовке финансового плана и оценке расходов.",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Интервал",
+   "fill": true,
+   "h": 17
+  },
+  {
+   "name": "text",
+   "text": "Подходит по профилю",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Rune / Outline / check / check",
+   "w": 16,
+   "h": 16,
+   "icon": "assets/icons/73.svg"
+  },
+  {
+   "name": "text",
+   "text": "В источнике указаны индивидуальные предприниматели.",
+   "fill": true,
+   "color": 4279512355,
+   "style": 9
+  },
+  {
+   "name": "Почему в подборке",
+   "fill": true,
+   "row": true,
+   "gap": 6,
+   "children": [
+    520,
+    521
+   ]
+  },
+  {
+   "name": "Почему в вашей подборке",
+   "fill": true,
+   "color": 4293848316,
+   "radius": 16,
+   "gap": 8,
+   "pad": [
+    16,
+    14,
+    16,
+    14
+   ],
+   "children": [
+    519,
+    522
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Кому доступно",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "text",
+   "text": "Индивидуальным предпринимателям",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Параметр",
+   "fill": true,
+   "gap": 3,
+   "children": [
+    524,
+    525
+   ]
+  },
+  {
+   "name": "Параметр · Кому доступно",
+   "fill": true,
+   "h": 49,
+   "row": true,
+   "gap": 12,
+   "pad": [
+    0,
+    8,
+    0,
+    8
+   ],
+   "children": [
+    526
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Статус приёма",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "Параметр",
+   "fill": true,
+   "gap": 3,
+   "children": [
+    528,
+    471
+   ]
+  },
+  {
+   "name": "Параметр · Статус приёма",
+   "fill": true,
+   "h": 49,
+   "row": true,
+   "gap": 12,
+   "pad": [
+    0,
+    8,
+    0,
+    8
+   ],
+   "children": [
+    529
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Условия",
+   "fill": true,
+   "color": 4279512355,
+   "style": 5
+  },
+  {
+   "name": "text",
+   "text": "Подготовьте описание проекта и исходные данные для финансового плана.",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "text",
+   "text": "Документы",
+   "fill": true,
+   "color": 4279512355,
+   "style": 5
+  },
+  {
+   "name": "text",
+   "text": "Описание проекта и данные по расходам. Точный перечень проверьте у оператора.",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "text",
+   "text": "Как обратиться",
+   "fill": true,
+   "color": 4279512355,
+   "style": 5
+  },
+  {
+   "name": "text",
+   "text": "Откройте страницу меры поддержки и проверьте порядок обращения.",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "text",
+   "text": "Оператор",
+   "fill": true,
+   "color": 4279512355,
+   "style": 5
+  },
+  {
+   "name": "text",
+   "text": "Контакты оператора уточняются на ИнвестРБ.",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    12,
+    24,
+    20
+   ],
+   "children": [
+    515,
+    44,
+    516,
+    105,
+    517,
+    518,
+    523,
+    54,
+    527,
+    45,
+    530,
+    45,
+    98,
+    531,
+    111,
+    532,
+    98,
+    533,
+    111,
+    534,
+    98,
+    535,
+    111,
+    536,
+    98,
+    537,
+    111,
+    538
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    539
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Открыть на ИнвестРБ",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Открыть на ИнвестРБ",
+   "fill": true,
+   "h": 52,
+   "color": 4292736901,
+   "radius": 12,
+   "row": true,
+   "gap": 8,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    16,
+    0,
+    16,
+    0
+   ],
+   "children": [
+    541
+   ]
+  },
+  {
+   "name": "Действия",
+   "fill": true,
+   "gap": 6,
+   "pad": [
+    24,
+    12,
+    24,
+    6
+   ],
+   "children": [
+    542
+   ]
+  },
+  {
+   "name": "Нижняя область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    45,
+    543,
+    86
+   ]
+  },
+  {
+   "name": "Карточка · Мера поддержки",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    514,
+    540,
+    544
+   ]
+  },
+  {
+   "name": "Rune / Outline / back / back",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/74.svg"
+  },
+  {
+   "name": "Назад",
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    546
+   ]
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    547,
+    512,
+    268
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    548
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Консультация для нового бизнеса",
+   "fill": true,
+   "color": 4279512355,
+   "style": 14
+  },
+  {
+   "name": "text",
+   "text": "Помощь на старте бизнеса. Подробности приёма и требования нужно уточнить.",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Rune / Outline / alert / alert",
+   "w": 20,
+   "h": 20,
+   "icon": "assets/icons/75.svg"
+  },
+  {
+   "name": "text",
+   "text": "Требует уточнения",
+   "fill": true,
+   "color": 4285811732,
+   "style": 11
+  },
+  {
+   "name": "text",
+   "text": "Источник не указал требования к получателю. Уточните их у оператора.",
+   "fill": true,
+   "color": 4279575837,
+   "style": 9
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "gap": 3,
+   "children": [
+    553,
+    554
+   ]
+  },
+  {
+   "name": "Сообщение / Типы",
+   "fill": true,
+   "h": 62,
+   "color": 4294307032,
+   "radius": 12,
+   "row": true,
+   "gap": 10,
+   "pad": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "children": [
+    552,
+    555
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Получатели не указаны",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Параметр",
+   "fill": true,
+   "gap": 3,
+   "children": [
+    524,
+    557
+   ]
+  },
+  {
+   "name": "Параметр · Кому доступно",
+   "fill": true,
+   "h": 49,
+   "row": true,
+   "gap": 12,
+   "pad": [
+    0,
+    8,
+    0,
+    8
+   ],
+   "children": [
+    558
+   ]
+  },
+  {
+   "name": "Параметр",
+   "fill": true,
+   "gap": 3,
+   "children": [
+    528,
+    505
+   ]
+  },
+  {
+   "name": "Параметр · Статус приёма",
+   "fill": true,
+   "h": 49,
+   "row": true,
+   "gap": 12,
+   "pad": [
+    0,
+    8,
+    0,
+    8
+   ],
+   "children": [
+    560
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Критерии участия и сроки уточняются в первоисточнике.",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "text",
+   "text": "Перечень документов не указан.",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    12,
+    24,
+    20
+   ],
+   "children": [
+    515,
+    44,
+    550,
+    105,
+    551,
+    518,
+    556,
+    54,
+    559,
+    45,
+    561,
+    45,
+    98,
+    531,
+    111,
+    562,
+    98,
+    533,
+    111,
+    563,
+    98,
+    535,
+    111,
+    536,
+    98,
+    537,
+    111,
+    538
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    564
+   ]
+  },
+  {
+   "name": "Карточка · Условия уточняются",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    549,
+    565,
+    544
+   ]
+  },
+  {
+   "name": "Rune / Outline / location / place",
+   "w": 17,
+   "h": 17,
+   "icon": "assets/icons/76.svg"
+  },
+  {
+   "name": "Регион",
+   "h": 48,
+   "row": true,
+   "gap": 4,
+   "cross": "CENTER",
+   "children": [
+    567,
+    93
+   ]
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    24,
+    0,
+    24,
+    0
+   ],
+   "children": [
+    91,
+    568
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    569
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Избранное",
+   "fill": true,
+   "color": 4279512355,
+   "style": 2
+  },
+  {
+   "name": "text",
+   "text": "3 сохранённых предложения",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "Rune / Outline / homeOutline / house",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/77.svg"
+  },
+  {
+   "name": "Тип предложения",
+   "w": 40,
+   "h": 42,
+   "color": 4293259495,
+   "radius": 11,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    573
+   ]
+  },
+  {
+   "name": "Rune / Fill / favoriteFill / bookmarkOn",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/78.svg"
+  },
+  {
+   "name": "Избранное / Переключатель",
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    575
+   ]
+  },
+  {
+   "name": "Содержание и избранное",
+   "fill": true,
+   "h": 56,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    574,
+    122,
+    576
+   ]
+  },
+  {
+   "name": "Нежилое помещение",
+   "to": 15,
+   "fill": true,
+   "gap": 4,
+   "pad": [
+    0,
+    6,
+    0,
+    12
+   ],
+   "children": [
+    577,
+    128,
+    129
+   ]
+  },
+  {
+   "name": "Rune / Outline / support / wallet",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/79.svg"
+  },
+  {
+   "name": "Тип предложения",
+   "w": 40,
+   "h": 42,
+   "color": 4293848316,
+   "radius": 11,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    579
+   ]
+  },
+  {
+   "name": "Содержание и избранное",
+   "fill": true,
+   "h": 56,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    580,
+    179,
+    576
+   ]
+  },
+  {
+   "name": "Консультация по бизнес-плану",
+   "to": 17,
+   "fill": true,
+   "gap": 4,
+   "pad": [
+    0,
+    6,
+    0,
+    12
+   ],
+   "children": [
+    581,
+    183
+   ]
+  },
+  {
+   "name": "Тип предложения",
+   "w": 40,
+   "h": 42,
+   "color": 4293848316,
+   "radius": 11,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    573
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Аренда · ГИС Торги",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "text",
+   "text": "Помещение под мастерскую",
+   "fill": true,
+   "color": 4279575837,
+   "style": 12
+  },
+  {
+   "name": "Название и тип",
+   "fill": true,
+   "gap": 3,
+   "children": [
+    584,
+    585
+   ]
+  },
+  {
+   "name": "Содержание и избранное",
+   "fill": true,
+   "h": 56,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    583,
+    586,
+    576
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Закрыто · приём заявок завершён",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "Помещение под мастерскую",
+   "fill": true,
+   "gap": 4,
+   "pad": [
+    0,
+    6,
+    0,
+    12
+   ],
+   "children": [
+    587,
+    588
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    16,
+    24,
+    20
+   ],
+   "children": [
+    571,
+    54,
+    572,
+    61,
+    45,
+    44,
+    578,
+    45,
+    44,
+    582,
+    45,
+    44,
+    589,
+    45,
+    54,
+    65
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    590
+   ]
+  },
+  {
+   "name": "Rune / Outline / homeOutline / homeOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/80.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    592
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 0,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    593,
+    145
+   ]
+  },
+  {
+   "name": "Rune / Outline / catalog / catOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/81.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    595
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 1,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    596,
+    74
+   ]
+  },
+  {
+   "name": "Rune / Fill / favoriteFill / savedOn",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/82.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "color": 4293259495,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    598
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Избранное",
+   "color": 4279512355,
+   "style": 8
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 19,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    599,
+    600
+   ]
+  },
+  {
+   "name": "Rune / Outline / profile / profileOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/83.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    602
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 20,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    603,
+    82
+   ]
+  },
+  {
+   "name": "Разделы",
+   "fill": true,
+   "row": true,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    3,
+    12,
+    3
+   ],
+   "children": [
+    594,
+    597,
+    601,
+    604
+   ]
+  },
+  {
+   "name": "Нижняя навигация",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    45,
+    605,
+    86
+   ]
+  },
+  {
+   "name": "Избранное",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    570,
+    591,
+    606
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Профиль",
+   "fill": true,
+   "color": 4279512355,
+   "style": 2
+  },
+  {
+   "name": "text",
+   "text": "ИП в Уфе",
+   "fill": true,
+   "color": 4279512355,
+   "style": 16
+  },
+  {
+   "name": "text",
+   "text": "Регион · Башкортостан",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "Бизнес и город",
+   "fill": true,
+   "gap": 4,
+   "children": [
+    609,
+    610
+   ]
+  },
+  {
+   "name": "Rune / Fill / profileFill / profileOn",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/84.svg"
+  },
+  {
+   "name": "Профиль бизнеса",
+   "fill": true,
+   "color": 4293848316,
+   "radius": 16,
+   "row": true,
+   "gap": 15,
+   "cross": "CENTER",
+   "pad": [
+    16,
+    14,
+    16,
+    14
+   ],
+   "children": [
+    611,
+    612
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Ваш бизнес",
+   "fill": true,
+   "color": 4279512355,
+   "style": 5
+  },
+  {
+   "name": "text",
+   "text": "Отрасль",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "text",
+   "text": "Торговля и услуги",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Параметр",
+   "fill": true,
+   "gap": 3,
+   "children": [
+    615,
+    616
+   ]
+  },
+  {
+   "name": "Параметр · Отрасль",
+   "fill": true,
+   "h": 49,
+   "row": true,
+   "gap": 12,
+   "pad": [
+    0,
+    8,
+    0,
+    8
+   ],
+   "children": [
+    617
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Стадия",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "text",
+   "text": "Запуск бизнеса",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Параметр",
+   "fill": true,
+   "gap": 3,
+   "children": [
+    619,
+    620
+   ]
+  },
+  {
+   "name": "Параметр · Стадия",
+   "fill": true,
+   "h": 49,
+   "row": true,
+   "gap": 12,
+   "pad": [
+    0,
+    8,
+    0,
+    8
+   ],
+   "children": [
+    621
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Цели",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "text",
+   "text": "Аренда помещения, финансовая поддержка",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Параметр",
+   "fill": true,
+   "gap": 3,
+   "children": [
+    623,
+    624
+   ]
+  },
+  {
+   "name": "Параметр · Цели",
+   "fill": true,
+   "h": 49,
+   "row": true,
+   "gap": 12,
+   "pad": [
+    0,
+    8,
+    0,
+    8
+   ],
+   "children": [
+    625
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Предпочтения",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "text",
+   "text": "Аренда · до 40 000 ₽ / мес. · 8–30 м²",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Параметр",
+   "fill": true,
+   "gap": 3,
+   "children": [
+    627,
+    628
+   ]
+  },
+  {
+   "name": "Параметр · Предпочтения",
+   "fill": true,
+   "h": 49,
+   "row": true,
+   "gap": 12,
+   "pad": [
+    0,
+    8,
+    0,
+    8
+   ],
+   "children": [
+    629
+   ]
+  },
+  {
+   "name": "Интервал",
+   "fill": true,
+   "h": 16
+  },
+  {
+   "name": "text",
+   "text": "Изменить профиль",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Изменить профиль",
+   "to": 21,
+   "fill": true,
+   "h": 52,
+   "color": 4292736901,
+   "radius": 12,
+   "row": true,
+   "gap": 8,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    16,
+    0,
+    16,
+    0
+   ],
+   "children": [
+    632
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Выйти из аккаунта",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Rune / Outline / logout / logout",
+   "w": 20,
+   "h": 20,
+   "icon": "assets/icons/85.svg"
+  },
+  {
+   "name": "Выйти из аккаунта",
+   "to": 33,
+   "h": 48,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    634,
+    635
+   ]
+  },
+  {
+   "name": "text",
+   "text": "О проекте",
+   "fill": true,
+   "color": 4279512355,
+   "style": 5
+  },
+  {
+   "name": "text",
+   "text": "«Торга» собирает предложения ГИС Торги и ИнвестРБ для предпринимателей Башкортостана.",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "О проекте",
+   "fill": true,
+   "gap": 6,
+   "pad": [
+    0,
+    16,
+    0,
+    0
+   ],
+   "children": [
+    637,
+    638
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    16,
+    24,
+    20
+   ],
+   "children": [
+    608,
+    98,
+    613,
+    98,
+    614,
+    111,
+    618,
+    45,
+    622,
+    45,
+    626,
+    45,
+    630,
+    45,
+    631,
+    633,
+    44,
+    636,
+    639
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    640
+   ]
+  },
+  {
+   "name": "Rune / Outline / favorites / savedOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/86.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    642
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 19,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    643,
+    78
+   ]
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "color": 4293259495,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    612
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Профиль",
+   "color": 4279512355,
+   "style": 8
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 20,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    645,
+    646
+   ]
+  },
+  {
+   "name": "Разделы",
+   "fill": true,
+   "row": true,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    3,
+    12,
+    3
+   ],
+   "children": [
+    594,
+    597,
+    644,
+    647
+   ]
+  },
+  {
+   "name": "Нижняя навигация",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    45,
+    648,
+    86
+   ]
+  },
+  {
+   "name": "Профиль предпринимателя",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    570,
+    641,
+    649
+   ]
+  },
+  {
+   "name": "Rune / Outline / back / back",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/87.svg"
+  },
+  {
+   "name": "Назад",
+   "to": 20,
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    651
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Профиль",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    652,
+    653,
+    247
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    654
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Параметры бизнеса",
+   "fill": true,
+   "color": 4279512355,
+   "style": 14
+  },
+  {
+   "name": "text",
+   "text": "По этим данным «Торга» подбирает предложения.",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "text",
+   "text": "Форма бизнеса",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "text",
+   "text": "Индивидуальный предприниматель",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Контур поля",
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    659,
+    314
+   ]
+  },
+  {
+   "name": "Форма бизнеса",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    658,
+    660
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Отрасль",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "text",
+   "text": "Торговля и услуги",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Контур поля",
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    663,
+    314
+   ]
+  },
+  {
+   "name": "Отрасль",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    662,
+    664
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Стадия",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "text",
+   "text": "Запуск бизнеса",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Контур поля",
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    667,
+    314
+   ]
+  },
+  {
+   "name": "Стадия",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    666,
+    668
+   ]
+  },
+  {
+   "name": "Интервал",
+   "fill": true,
+   "h": 26
+  },
+  {
+   "name": "text",
+   "text": "Город и цели",
+   "fill": true,
+   "color": 4279512355,
+   "style": 5
+  },
+  {
+   "name": "text",
+   "text": "Что вы ищете?",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "text",
+   "text": "Аренда помещения",
+   "color": 4279512355,
+   "style": 9
+  },
+  {
+   "name": "Аренда помещения",
+   "fill": true,
+   "h": 48,
+   "color": 4293848316,
+   "radius": 12,
+   "row": true,
+   "gap": 4,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    6,
+    0,
+    6,
+    0
+   ],
+   "children": [
+    673
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Земельный участок",
+   "color": 4279512355,
+   "style": 9
+  },
+  {
+   "name": "Земельный участок",
+   "fill": true,
+   "h": 48,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 4,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    6,
+    0,
+    6,
+    0
+   ],
+   "children": [
+    675
+   ]
+  },
+  {
+   "name": "Цели бизнеса",
+   "fill": true,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    674,
+    676
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Финансовая поддержка",
+   "color": 4279512355,
+   "style": 9
+  },
+  {
+   "name": "Финансовая поддержка",
+   "fill": true,
+   "h": 48,
+   "color": 4293848316,
+   "radius": 12,
+   "row": true,
+   "gap": 4,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    6,
+    0,
+    6,
+    0
+   ],
+   "children": [
+    678
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Консультации",
+   "color": 4279512355,
+   "style": 9
+  },
+  {
+   "name": "Консультации",
+   "fill": true,
+   "h": 48,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 4,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    6,
+    0,
+    6,
+    0
+   ],
+   "children": [
+    680
+   ]
+  },
+  {
+   "name": "Цели бизнеса",
+   "fill": true,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    679,
+    681
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Предпочтения",
+   "fill": true,
+   "color": 4279512355,
+   "style": 5
+  },
+  {
+   "name": "text",
+   "text": "Эти параметры можно пропустить.",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "text",
+   "text": "Предпочтительный тип сделки",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Покупка",
+   "fill": true,
+   "h": 48,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 4,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    6,
+    0,
+    6,
+    0
+   ],
+   "children": [
+    327
+   ]
+  },
+  {
+   "name": "Тип сделки",
+   "fill": true,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    324,
+    326,
+    686
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    16,
+    24,
+    20
+   ],
+   "children": [
+    656,
+    44,
+    657,
+    11,
+    661,
+    54,
+    665,
+    54,
+    669,
+    670,
+    671,
+    54,
+    320,
+    98,
+    672,
+    44,
+    677,
+    44,
+    682,
+    44,
+    311,
+    683,
+    44,
+    684,
+    54,
+    685,
+    44,
+    687,
+    54,
+    333,
+    54,
+    344
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    688
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Сохранить профиль",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Сохранить профиль",
+   "to": 20,
+   "fill": true,
+   "h": 52,
+   "color": 4292736901,
+   "radius": 12,
+   "row": true,
+   "gap": 8,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    16,
+    0,
+    16,
+    0
+   ],
+   "children": [
+    690
+   ]
+  },
+  {
+   "name": "Действия",
+   "fill": true,
+   "gap": 6,
+   "pad": [
+    24,
+    12,
+    24,
+    6
+   ],
+   "children": [
+    691
+   ]
+  },
+  {
+   "name": "Нижняя область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    45,
+    692,
+    86
+   ]
+  },
+  {
+   "name": "Профиль · Редактирование",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    655,
+    689,
+    693
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "h": 52,
+   "color": 4294967295
+  },
+  {
+   "name": "Интервал",
+   "fill": true,
+   "h": 27
+  },
+  {
+   "name": "text",
+   "text": "Войдите в Торгу",
+   "fill": true,
+   "color": 4279512355,
+   "style": 17
+  },
+  {
+   "name": "text",
+   "text": "Продолжите работу со своей подборкой и избранным.",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "text",
+   "text": "Электронная почта",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "text",
+   "text": "name@example.ru",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Контур поля",
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    700
+   ]
+  },
+  {
+   "name": "Электронная почта",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    699,
+    701
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Пароль",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "text",
+   "text": "Введите пароль",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Rune / Outline / eye / eye",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/88.svg"
+  },
+  {
+   "name": "Контур поля",
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    704,
+    705
+   ]
+  },
+  {
+   "name": "Пароль",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    703,
+    706
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Войти",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Войти",
+   "to": 0,
+   "fill": true,
+   "h": 52,
+   "color": 4292736901,
+   "radius": 12,
+   "row": true,
+   "gap": 8,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    16,
+    0,
+    16,
+    0
+   ],
+   "children": [
+    708
+   ]
+  },
+  {
+   "name": "Интервал",
+   "fill": true,
+   "h": 9
+  },
+  {
+   "name": "text",
+   "text": "Создать аккаунт",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Rune / Outline / arrow / arrow",
+   "w": 19,
+   "h": 19,
+   "icon": "assets/icons/89.svg"
+  },
+  {
+   "name": "Создать аккаунт",
+   "to": 23,
+   "h": 48,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    711,
+    712
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Открыть каталог",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Открыть каталог",
+   "to": 1,
+   "h": 48,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    714
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    38,
+    24,
+    20
+   ],
+   "children": [
+    91,
+    696,
+    697,
+    105,
+    698,
+    670,
+    702,
+    631,
+    707,
+    38,
+    709,
+    710,
+    713,
+    715
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    716
+   ]
+  },
+  {
+   "name": "Вход",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    695,
+    717,
+    260
+   ]
+  },
+  {
+   "name": "Назад",
+   "to": 22,
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    489
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Регистрация",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    719,
+    720,
+    247
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    721
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Создайте аккаунт",
+   "fill": true,
+   "color": 4279512355,
+   "style": 17
+  },
+  {
+   "name": "text",
+   "text": "Сохраняйте предложения и получайте подборку для бизнеса.",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "text",
+   "text": "Повторите пароль",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "text",
+   "text": "Введите пароль ещё раз",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Контур поля",
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    726,
+    705
+   ]
+  },
+  {
+   "name": "Повторите пароль",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    725,
+    727
+   ]
+  },
+  {
+   "name": "Rune / Outline / file / file",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/90.svg"
+  },
+  {
+   "name": "text",
+   "text": "Условия использования",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Условия использования",
+   "fill": true,
+   "h": 48,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    729,
+    730
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Зарегистрироваться",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Зарегистрироваться",
+   "to": 24,
+   "fill": true,
+   "h": 52,
+   "color": 4292736901,
+   "radius": 12,
+   "row": true,
+   "gap": 8,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    16,
+    0,
+    16,
+    0
+   ],
+   "children": [
+    732
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Уже есть аккаунт? Войти",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Уже есть аккаунт? Войти",
+   "to": 22,
+   "h": 48,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    734,
+    712
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    14,
+    24,
+    20
+   ],
+   "children": [
+    723,
+    105,
+    724,
+    670,
+    702,
+    631,
+    707,
+    631,
+    728,
+    54,
+    731,
+    38,
+    733,
+    710,
+    735
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    736
+   ]
+  },
+  {
+   "name": "Регистрация",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    722,
+    737,
+    260
+   ]
+  },
+  {
+   "name": "Назад",
+   "to": 23,
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    489
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Бизнес-профиль",
+   "fill": true,
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    739,
+    740,
+    247
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    741
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Шаг 1 из 3",
+   "fill": true,
+   "color": 4282800205,
+   "style": 11
+  },
+  {
+   "name": "Шаг 1",
+   "fill": true,
+   "h": 5,
+   "color": 4292736901,
+   "radius": 2
+  },
+  {
+   "name": "Шаг 2",
+   "fill": true,
+   "h": 5,
+   "color": 4292140757,
+   "radius": 2
+  },
+  {
+   "name": "Шаг 3",
+   "fill": true,
+   "h": 5,
+   "color": 4292140757,
+   "radius": 2
+  },
+  {
+   "name": "Прогресс",
+   "fill": true,
+   "row": true,
+   "gap": 6,
+   "cross": "CENTER",
+   "children": [
+    744,
+    745,
+    746
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Расскажите о бизнесе",
+   "fill": true,
+   "color": 4279512355,
+   "style": 17
+  },
+  {
+   "name": "text",
+   "text": "Форма, отрасль и стадия помогают подобрать предложения.",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Интервал",
+   "fill": true,
+   "h": 25
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    12,
+    24,
+    20
+   ],
+   "children": [
+    743,
+    44,
+    747,
+    38,
+    748,
+    61,
+    749,
+    750,
+    661,
+    54,
+    665,
+    54,
+    669
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    751
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Продолжить",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Продолжить",
+   "to": 25,
+   "fill": true,
+   "h": 52,
+   "color": 4292736901,
+   "radius": 12,
+   "row": true,
+   "gap": 8,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    16,
+    0,
+    16,
+    0
+   ],
+   "children": [
+    753
+   ]
+  },
+  {
+   "name": "Действия",
+   "fill": true,
+   "gap": 6,
+   "pad": [
+    24,
+    12,
+    24,
+    6
+   ],
+   "children": [
+    754
+   ]
+  },
+  {
+   "name": "Нижняя область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    45,
+    755,
+    86
+   ]
+  },
+  {
+   "name": "Онбординг · 1 из 3",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    742,
+    752,
+    756
+   ]
+  },
+  {
+   "name": "Rune / Outline / back / back",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/91.svg"
+  },
+  {
+   "name": "Назад",
+   "to": 24,
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    758
+   ]
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    759,
+    740,
+    247
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    760
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Шаг 2 из 3",
+   "fill": true,
+   "color": 4282800205,
+   "style": 11
+  },
+  {
+   "name": "Шаг 2",
+   "fill": true,
+   "h": 5,
+   "color": 4292736901,
+   "radius": 2
+  },
+  {
+   "name": "Прогресс",
+   "fill": true,
+   "row": true,
+   "gap": 6,
+   "cross": "CENTER",
+   "children": [
+    744,
+    763,
+    746
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Определите цели",
+   "fill": true,
+   "color": 4279512355,
+   "style": 17
+  },
+  {
+   "name": "text",
+   "text": "Выберите город и задачи, которые хотите решить.",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    12,
+    24,
+    20
+   ],
+   "children": [
+    762,
+    44,
+    764,
+    38,
+    765,
+    61,
+    766,
+    750,
+    320,
+    98,
+    672,
+    44,
+    677,
+    44,
+    682,
+    44
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    767
+   ]
+  },
+  {
+   "name": "Продолжить",
+   "to": 26,
+   "fill": true,
+   "h": 52,
+   "color": 4292736901,
+   "radius": 12,
+   "row": true,
+   "gap": 8,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    16,
+    0,
+    16,
+    0
+   ],
+   "children": [
+    753
+   ]
+  },
+  {
+   "name": "Действия",
+   "fill": true,
+   "gap": 6,
+   "pad": [
+    24,
+    12,
+    24,
+    6
+   ],
+   "children": [
+    769
+   ]
+  },
+  {
+   "name": "Нижняя область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    45,
+    770,
+    86
+   ]
+  },
+  {
+   "name": "Онбординг · 2 из 3",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    761,
+    768,
+    771
+   ]
+  },
+  {
+   "name": "Назад",
+   "to": 25,
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    758
+   ]
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    773,
+    740,
+    247
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    774
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Шаг 3 из 3",
+   "fill": true,
+   "color": 4282800205,
+   "style": 11
+  },
+  {
+   "name": "Шаг 3",
+   "fill": true,
+   "h": 5,
+   "color": 4292736901,
+   "radius": 2
+  },
+  {
+   "name": "Прогресс",
+   "fill": true,
+   "row": true,
+   "gap": 6,
+   "cross": "CENTER",
+   "children": [
+    744,
+    763,
+    777
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Уточните параметры",
+   "fill": true,
+   "color": 4279512355,
+   "style": 17
+  },
+  {
+   "name": "text",
+   "text": "Бюджет и площадь помогают сузить подборку. Эти поля можно пропустить.",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    12,
+    24,
+    20
+   ],
+   "children": [
+    776,
+    44,
+    778,
+    38,
+    779,
+    61,
+    780,
+    750,
+    685,
+    44,
+    687,
+    54,
+    333,
+    54,
+    344
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    781
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Готово",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Готово",
+   "to": 0,
+   "fill": true,
+   "h": 52,
+   "color": 4292736901,
+   "radius": 12,
+   "row": true,
+   "gap": 8,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    16,
+    0,
+    16,
+    0
+   ],
+   "children": [
+    783
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Пропустить",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Пропустить",
+   "to": 0,
+   "fill": true,
+   "h": 52,
+   "radius": 12,
+   "row": true,
+   "gap": 8,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    16,
+    0,
+    16,
+    0
+   ],
+   "children": [
+    785
+   ]
+  },
+  {
+   "name": "Действия",
+   "fill": true,
+   "gap": 6,
+   "pad": [
+    24,
+    12,
+    24,
+    6
+   ],
+   "children": [
+    784,
+    786
+   ]
+  },
+  {
+   "name": "Нижняя область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    45,
+    787,
+    86
+   ]
+  },
+  {
+   "name": "Онбординг · 3 из 3",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    775,
+    782,
+    788
+   ]
+  },
+  {
+   "name": "Rune / Outline / location / place",
+   "w": 17,
+   "h": 17,
+   "icon": "assets/icons/92.svg"
+  },
+  {
+   "name": "Регион",
+   "h": 48,
+   "row": true,
+   "gap": 4,
+   "cross": "CENTER",
+   "children": [
+    790,
+    93
+   ]
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    24,
+    0,
+    24,
+    0
+   ],
+   "children": [
+    91,
+    791
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    792
+   ]
+  },
+  {
+   "name": "Rune / Outline / search / search",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/93.svg"
+  },
+  {
+   "name": "Поиск / Состояния",
+   "to": 4,
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    794,
+    100
+   ]
+  },
+  {
+   "name": "Rune / Outline / tune / tune",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/94.svg"
+  },
+  {
+   "name": "Фильтры",
+   "to": 8,
+   "w": 52,
+   "h": 52,
+   "color": 4293848316,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    796
+   ]
+  },
+  {
+   "name": "Поиск и фильтры",
+   "fill": true,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    795,
+    797
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Загружаем предложения",
+   "fill": true,
+   "color": 4282800205,
+   "style": 9
+  },
+  {
+   "name": "Иконка",
+   "w": 40,
+   "h": 40,
+   "color": 4293389542,
+   "radius": 11
+  },
+  {
+   "name": "Название",
+   "w": 130,
+   "h": 17,
+   "color": 4293389542,
+   "radius": 5
+  },
+  {
+   "name": "Детали",
+   "w": 100,
+   "h": 11,
+   "color": 4293389542,
+   "radius": 4
+  },
+  {
+   "name": "Поля строки",
+   "fill": true,
+   "gap": 7,
+   "children": [
+    801,
+    802
+   ]
+  },
+  {
+   "name": "Избранное",
+   "w": 27,
+   "h": 27,
+   "color": 4293389542,
+   "radius": 6
+  },
+  {
+   "name": "Загрузка строки",
+   "fill": true,
+   "row": true,
+   "gap": 12,
+   "cross": "CENTER",
+   "pad": [
+    0,
+    14,
+    0,
+    14
+   ],
+   "children": [
+    800,
+    803,
+    804
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    16,
+    24,
+    20
+   ],
+   "children": [
+    97,
+    98,
+    798,
+    105,
+    217,
+    750,
+    799,
+    111,
+    805,
+    45,
+    805,
+    45,
+    805,
+    45,
+    805,
+    45
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    806
+   ]
+  },
+  {
+   "name": "Rune / Outline / homeOutline / homeOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/95.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    808
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 0,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    809,
+    145
+   ]
+  },
+  {
+   "name": "Rune / Fill / catalogFill / catOn",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/96.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "color": 4293259495,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    811
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 1,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    812,
+    149
+   ]
+  },
+  {
+   "name": "Rune / Outline / favorites / savedOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/97.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    814
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 19,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    815,
+    78
+   ]
+  },
+  {
+   "name": "Rune / Outline / profile / profileOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/98.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    817
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 20,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    818,
+    82
+   ]
+  },
+  {
+   "name": "Разделы",
+   "fill": true,
+   "row": true,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    3,
+    12,
+    3
+   ],
+   "children": [
+    810,
+    813,
+    816,
+    819
+   ]
+  },
+  {
+   "name": "Нижняя навигация",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    45,
+    820,
+    86
+   ]
+  },
+  {
+   "name": "Каталог · Загрузка",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    793,
+    807,
+    821
+   ]
+  },
+  {
+   "name": "Rune / Outline / location / place",
+   "w": 17,
+   "h": 17,
+   "icon": "assets/icons/99.svg"
+  },
+  {
+   "name": "Регион",
+   "h": 48,
+   "row": true,
+   "gap": 4,
+   "cross": "CENTER",
+   "children": [
+    823,
+    93
+   ]
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    24,
+    0,
+    24,
+    0
+   ],
+   "children": [
+    91,
+    824
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    825
+   ]
+  },
+  {
+   "name": "Rune / Outline / search / search",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/100.svg"
+  },
+  {
+   "name": "Поиск / Состояния",
+   "to": 4,
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    827,
+    100
+   ]
+  },
+  {
+   "name": "Rune / Outline / tune / tune",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/101.svg"
+  },
+  {
+   "name": "Фильтры",
+   "to": 8,
+   "w": 52,
+   "h": 52,
+   "color": 4293848316,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    829
+   ]
+  },
+  {
+   "name": "Поиск и фильтры",
+   "fill": true,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    828,
+    830
+   ]
+  },
+  {
+   "name": "Rune / Outline / alert / alertError",
+   "w": 25,
+   "h": 25,
+   "icon": "assets/icons/102.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 52,
+   "h": 52,
+   "color": 4294700266,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    832
+   ]
+  },
+  {
+   "name": "Состояние / Пиктограмма",
+   "fill": true,
+   "row": true,
+   "gap": 4,
+   "cross": "CENTER",
+   "children": [
+    833
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Каталог не загрузился",
+   "fill": true,
+   "color": 4279512355,
+   "style": 5
+  },
+  {
+   "name": "text",
+   "text": "Повторите попытку. Запрос и фильтры сохранятся.",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "text",
+   "text": "Повторить",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Повторить",
+   "to": 1,
+   "fill": true,
+   "h": 52,
+   "color": 4292736901,
+   "radius": 12,
+   "row": true,
+   "gap": 8,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    16,
+    0,
+    16,
+    0
+   ],
+   "children": [
+    837
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    16,
+    24,
+    20
+   ],
+   "children": [
+    97,
+    98,
+    831,
+    105,
+    217,
+    750,
+    834,
+    311,
+    835,
+    44,
+    836,
+    11,
+    838
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    839
+   ]
+  },
+  {
+   "name": "Rune / Outline / homeOutline / homeOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/103.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    841
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 0,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    842,
+    145
+   ]
+  },
+  {
+   "name": "Rune / Fill / catalogFill / catOn",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/104.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "color": 4293259495,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    844
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 1,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    845,
+    149
+   ]
+  },
+  {
+   "name": "Rune / Outline / favorites / savedOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/105.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    847
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 19,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    848,
+    78
+   ]
+  },
+  {
+   "name": "Rune / Outline / profile / profileOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/106.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    850
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 20,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    851,
+    82
+   ]
+  },
+  {
+   "name": "Разделы",
+   "fill": true,
+   "row": true,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    3,
+    12,
+    3
+   ],
+   "children": [
+    843,
+    846,
+    849,
+    852
+   ]
+  },
+  {
+   "name": "Нижняя навигация",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    45,
+    853,
+    86
+   ]
+  },
+  {
+   "name": "Каталог · Ошибка",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    826,
+    840,
+    854
+   ]
+  },
+  {
+   "name": "Rune / Outline / wifiOff / offline",
+   "w": 26,
+   "h": 26,
+   "icon": "assets/icons/107.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 52,
+   "h": 52,
+   "color": 4293848316,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    856
+   ]
+  },
+  {
+   "name": "Состояние / Пиктограмма",
+   "fill": true,
+   "row": true,
+   "gap": 4,
+   "cross": "CENTER",
+   "children": [
+    857
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Нет подключения",
+   "fill": true,
+   "color": 4279512355,
+   "style": 5
+  },
+  {
+   "name": "text",
+   "text": "Проверьте интернет и попробуйте загрузить каталог снова.",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    16,
+    24,
+    20
+   ],
+   "children": [
+    97,
+    98,
+    831,
+    105,
+    217,
+    750,
+    858,
+    311,
+    859,
+    44,
+    860,
+    11,
+    838
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    861
+   ]
+  },
+  {
+   "name": "Каталог · Офлайн",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    826,
+    862,
+    854
+   ]
+  },
+  {
+   "name": "Rune / Outline / back / back",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/108.svg"
+  },
+  {
+   "name": "Назад",
+   "to": 1,
+   "w": 48,
+   "h": 48,
+   "radius": 12,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    864
+   ]
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    865,
+    246,
+    247
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    866
+   ]
+  },
+  {
+   "name": "Rune / Outline / search / search",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/109.svg"
+  },
+  {
+   "name": "text",
+   "text": "офис на окраине",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Rune / Outline / close / close",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/110.svg"
+  },
+  {
+   "name": "Поиск / Состояния",
+   "to": 4,
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    868,
+    869,
+    870
+   ]
+  },
+  {
+   "name": "Интервал",
+   "fill": true,
+   "h": 32
+  },
+  {
+   "name": "Иконка",
+   "w": 52,
+   "h": 52,
+   "color": 4293848316,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    868
+   ]
+  },
+  {
+   "name": "Состояние / Пиктограмма",
+   "fill": true,
+   "row": true,
+   "gap": 4,
+   "cross": "CENTER",
+   "children": [
+    873
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Ничего не найдено",
+   "fill": true,
+   "color": 4279512355,
+   "style": 5
+  },
+  {
+   "name": "text",
+   "text": "Попробуйте другой запрос или сбросьте фильтры.",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "text",
+   "text": "Изменить запрос",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Изменить запрос",
+   "to": 4,
+   "fill": true,
+   "h": 52,
+   "color": 4292736901,
+   "radius": 12,
+   "row": true,
+   "gap": 8,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    16,
+    0,
+    16,
+    0
+   ],
+   "children": [
+    877
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Сбросить фильтры",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Rune / Outline / arrow / arrow",
+   "w": 19,
+   "h": 19,
+   "icon": "assets/icons/111.svg"
+  },
+  {
+   "name": "Сбросить фильтры",
+   "to": 11,
+   "h": 48,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    879,
+    880
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    16,
+    24,
+    20
+   ],
+   "children": [
+    250,
+    98,
+    871,
+    872,
+    874,
+    311,
+    875,
+    44,
+    876,
+    11,
+    878,
+    44,
+    881
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    882
+   ]
+  },
+  {
+   "name": "Поиск · Нет результатов",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    867,
+    883,
+    260
+   ]
+  },
+  {
+   "name": "Rune / Outline / location / place",
+   "w": 17,
+   "h": 17,
+   "icon": "assets/icons/112.svg"
+  },
+  {
+   "name": "Регион",
+   "h": 48,
+   "row": true,
+   "gap": 4,
+   "cross": "CENTER",
+   "children": [
+    885,
+    93
+   ]
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    24,
+    0,
+    24,
+    0
+   ],
+   "children": [
+    91,
+    886
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    887
+   ]
+  },
+  {
+   "name": "Интервал",
+   "fill": true,
+   "h": 30
+  },
+  {
+   "name": "Rune / Outline / favorites / bookmark",
+   "w": 22,
+   "h": 22,
+   "icon": "assets/icons/113.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 52,
+   "h": 52,
+   "color": 4293848316,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    890
+   ]
+  },
+  {
+   "name": "Состояние / Пиктограмма",
+   "fill": true,
+   "row": true,
+   "gap": 4,
+   "cross": "CENTER",
+   "children": [
+    891
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Сохранённых предложений пока нет",
+   "fill": true,
+   "color": 4279512355,
+   "style": 5
+  },
+  {
+   "name": "text",
+   "text": "Нажмите на закладку в каталоге, чтобы вернуться к предложению позже.",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Открыть каталог",
+   "to": 1,
+   "fill": true,
+   "h": 52,
+   "color": 4292736901,
+   "radius": 12,
+   "row": true,
+   "gap": 8,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    16,
+    0,
+    16,
+    0
+   ],
+   "children": [
+    714
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    16,
+    24,
+    20
+   ],
+   "children": [
+    571,
+    889,
+    892,
+    311,
+    893,
+    44,
+    894,
+    11,
+    895
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    896
+   ]
+  },
+  {
+   "name": "Rune / Outline / homeOutline / homeOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/114.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    898
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 0,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    899,
+    145
+   ]
+  },
+  {
+   "name": "Rune / Outline / catalog / catOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/115.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    901
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 1,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    902,
+    74
+   ]
+  },
+  {
+   "name": "Rune / Fill / favoriteFill / savedOn",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/116.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "color": 4293259495,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    904
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 19,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    905,
+    600
+   ]
+  },
+  {
+   "name": "Rune / Outline / profile / profileOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/117.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    907
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 20,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    908,
+    82
+   ]
+  },
+  {
+   "name": "Разделы",
+   "fill": true,
+   "row": true,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    3,
+    12,
+    3
+   ],
+   "children": [
+    900,
+    903,
+    906,
+    909
+   ]
+  },
+  {
+   "name": "Нижняя навигация",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    45,
+    910,
+    86
+   ]
+  },
+  {
+   "name": "Избранное · Пусто",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    888,
+    897,
+    911
+   ]
+  },
+  {
+   "name": "Аренда",
+   "to": 1,
+   "fill": true,
+   "h": 48,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 4,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    6,
+    0,
+    6,
+    0
+   ],
+   "children": [
+    325
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Земля",
+   "color": 4279512355,
+   "style": 9
+  },
+  {
+   "name": "Земля",
+   "to": 3,
+   "fill": true,
+   "h": 48,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 4,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    6,
+    0,
+    6,
+    0
+   ],
+   "children": [
+    914
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Поддержка",
+   "color": 4279512355,
+   "style": 9
+  },
+  {
+   "name": "Поддержка",
+   "to": 2,
+   "fill": true,
+   "h": 48,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 4,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    6,
+    0,
+    6,
+    0
+   ],
+   "children": [
+    916
+   ]
+  },
+  {
+   "name": "Задачи",
+   "fill": true,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    913,
+    915,
+    917
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Подборка для бизнеса",
+   "fill": true,
+   "color": 4279512355,
+   "style": 16
+  },
+  {
+   "name": "text",
+   "text": "Расскажите о своём бизнесе, чтобы увидеть подходящие предложения.",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "text",
+   "text": "Заполнить профиль",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Заполнить профиль",
+   "to": 24,
+   "fill": true,
+   "h": 52,
+   "color": 4292736901,
+   "radius": 12,
+   "row": true,
+   "gap": 8,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    16,
+    0,
+    16,
+    0
+   ],
+   "children": [
+    921
+   ]
+  },
+  {
+   "name": "Подборка по профилю",
+   "fill": true,
+   "color": 4293848316,
+   "radius": 16,
+   "pad": [
+    16,
+    18,
+    16,
+    18
+   ],
+   "children": [
+    919,
+    44,
+    920,
+    98,
+    922
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Смотреть все предложения",
+   "color": 4279512355,
+   "style": 11
+  },
+  {
+   "name": "Rune / Outline / arrow / arrow",
+   "w": 19,
+   "h": 19,
+   "icon": "assets/icons/118.svg"
+  },
+  {
+   "name": "Смотреть все предложения",
+   "to": 1,
+   "h": 48,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    924,
+    925
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    16,
+    24,
+    20
+   ],
+   "children": [
+    9,
+    98,
+    918,
+    38,
+    923,
+    54,
+    926
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    927
+   ]
+  },
+  {
+   "name": "Rune / Fill / home / homeOn",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/119.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "color": 4293259495,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    929
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 0,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    930,
+    70
+   ]
+  },
+  {
+   "name": "Rune / Outline / favorites / savedOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/120.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    932
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 19,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    933,
+    78
+   ]
+  },
+  {
+   "name": "Разделы",
+   "fill": true,
+   "row": true,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    3,
+    12,
+    3
+   ],
+   "children": [
+    931,
+    903,
+    934,
+    909
+   ]
+  },
+  {
+   "name": "Нижняя навигация",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    45,
+    935,
+    86
+   ]
+  },
+  {
+   "name": "Главная · Неполный профиль",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    888,
+    928,
+    936
+   ]
+  },
+  {
+   "name": "Rune / Outline / location / place",
+   "w": 17,
+   "h": 17,
+   "icon": "assets/icons/121.svg"
+  },
+  {
+   "name": "Регион",
+   "h": 48,
+   "row": true,
+   "gap": 4,
+   "cross": "CENTER",
+   "children": [
+    938,
+    93
+   ]
+  },
+  {
+   "name": "Шапка Android",
+   "fill": true,
+   "h": 55,
+   "row": true,
+   "gap": 5,
+   "main": "SPACE_BETWEEN",
+   "cross": "CENTER",
+   "pad": [
+    24,
+    0,
+    24,
+    0
+   ],
+   "children": [
+    91,
+    939
+   ]
+  },
+  {
+   "name": "Системная область",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    940
+   ]
+  },
+  {
+   "name": "Rune / Fill / profileFill / profileOn",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/122.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 52,
+   "h": 52,
+   "color": 4293848316,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    942
+   ]
+  },
+  {
+   "name": "Состояние / Пиктограмма",
+   "fill": true,
+   "row": true,
+   "gap": 4,
+   "cross": "CENTER",
+   "children": [
+    943
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Войдите в Торгу",
+   "fill": true,
+   "color": 4279512355,
+   "style": 5
+  },
+  {
+   "name": "text",
+   "text": "Аккаунт нужен для персональной подборки и избранного.",
+   "fill": true,
+   "color": 4282800205,
+   "style": 10
+  },
+  {
+   "name": "Войти",
+   "to": 22,
+   "fill": true,
+   "h": 52,
+   "color": 4292736901,
+   "radius": 12,
+   "row": true,
+   "gap": 8,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "pad": [
+    16,
+    0,
+    16,
+    0
+   ],
+   "children": [
+    708
+   ]
+  },
+  {
+   "name": "Создать аккаунт",
+   "to": 23,
+   "h": 48,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    711,
+    880
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    16,
+    24,
+    20
+   ],
+   "children": [
+    608,
+    889,
+    944,
+    311,
+    945,
+    44,
+    946,
+    11,
+    947,
+    44,
+    948
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    949
+   ]
+  },
+  {
+   "name": "Rune / Outline / homeOutline / homeOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/123.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    951
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 0,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    952,
+    145
+   ]
+  },
+  {
+   "name": "Rune / Outline / catalog / catOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/124.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    954
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 1,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    955,
+    74
+   ]
+  },
+  {
+   "name": "Rune / Outline / favorites / savedOff",
+   "w": 23,
+   "h": 23,
+   "icon": "assets/icons/125.svg"
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    957
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 19,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    958,
+    78
+   ]
+  },
+  {
+   "name": "Иконка",
+   "w": 54,
+   "h": 29,
+   "color": 4293259495,
+   "radius": 16,
+   "row": true,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    942
+   ]
+  },
+  {
+   "name": "Навигация / Разделы",
+   "to": 20,
+   "fill": true,
+   "h": 58,
+   "gap": 3,
+   "main": "CENTER",
+   "cross": "CENTER",
+   "children": [
+    960,
+    646
+   ]
+  },
+  {
+   "name": "Разделы",
+   "fill": true,
+   "row": true,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    3,
+    12,
+    3
+   ],
+   "children": [
+    953,
+    956,
+    959,
+    961
+   ]
+  },
+  {
+   "name": "Нижняя навигация",
+   "fill": true,
+   "color": 4294967295,
+   "children": [
+    45,
+    962,
+    86
+   ]
+  },
+  {
+   "name": "Профиль · Выход из аккаунта",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    941,
+    950,
+    963
+   ]
+  },
+  {
+   "name": "text",
+   "text": "demo@example.test",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Контур поля",
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4292140757,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    965
+   ]
+  },
+  {
+   "name": "Электронная почта",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    699,
+    966
+   ]
+  },
+  {
+   "name": "text",
+   "text": "••••••••",
+   "fill": true,
+   "color": 4279575837,
+   "style": 10
+  },
+  {
+   "name": "Контур поля",
+   "fill": true,
+   "h": 52,
+   "color": 4294967295,
+   "border": 4287638825,
+   "radius": 12,
+   "stroke": 1,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "pad": [
+    12,
+    0,
+    12,
+    0
+   ],
+   "children": [
+    968
+   ]
+  },
+  {
+   "name": "text",
+   "text": "Проверьте почту и пароль.",
+   "fill": true,
+   "color": 4287638825,
+   "style": 9
+  },
+  {
+   "name": "Пароль",
+   "fill": true,
+   "gap": 6,
+   "children": [
+    703,
+    969,
+    970
+   ]
+  },
+  {
+   "name": "Создать аккаунт",
+   "to": 23,
+   "h": 48,
+   "row": true,
+   "gap": 8,
+   "cross": "CENTER",
+   "children": [
+    711,
+    925
+   ]
+  },
+  {
+   "name": "Содержание",
+   "fill": true,
+   "pad": [
+    24,
+    38,
+    24,
+    20
+   ],
+   "children": [
+    91,
+    696,
+    697,
+    105,
+    698,
+    670,
+    967,
+    631,
+    971,
+    38,
+    709,
+    710,
+    972,
+    715
+   ]
+  },
+  {
+   "name": "Прокручиваемая область",
+   "fill": true,
+   "children": [
+    973
+   ]
+  },
+  {
+   "name": "Вход · Ошибка",
+   "w": 393,
+   "h": 852,
+   "color": 4294967295,
+   "children": [
+    695,
+    974,
+    260
+   ]
+  }
+ ]
+}
