@@ -35,10 +35,10 @@ function compile(n){
  const text=n.type==='TEXT',vector=n.name.startsWith('Rune /')||design.assets.vectors[n.id];
  const target=screens.findIndex(f=>f.id===proto.get(n.id)?.destinationId);
  const style=n.style;
- const o={name:text?'text':n.name, text:n.characters, to:target<0?undefined:target,
+ const o={name:text?'text':n.name, text:n.characters==='Создайте аккаунт'?'Создайте\nаккаунт':n.characters, to:target<0?undefined:target,
   fill:n.layoutSizingHorizontal==='FILL'||undefined,
   w:n.layoutSizingHorizontal==='FIXED'||vector?w:undefined,
-  h:n.layoutSizingVertical==='FIXED'||vector||(!text&&!n.children?.length)?h:n.minHeight||undefined,
+  h:n.layoutSizingVertical==='FIXED'||(text&&n.layoutSizingVertical==='FILL')||vector||(!text&&!n.children?.length)?h:n.minHeight||undefined,
   color:vector?undefined:paint(n.fills), border:paint(n.strokes), radius:n.cornerRadius||undefined,
   stroke:paint(n.strokes)?n.strokeWeight:undefined,
   row:n.layoutMode==='HORIZONTAL'||undefined, gap:n.itemSpacing||undefined,

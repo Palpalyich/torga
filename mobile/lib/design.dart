@@ -1,6 +1,6 @@
 import 'dart:convert';
-import 'dart:ui' show FontVariation;
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -100,23 +100,28 @@ class Layout {
     Color? outline,
   }) {
     final d = p.data;
-    if (d['icon'] != null)
+    if (d['icon'] != null) {
       return SvgPicture.asset(
         d['icon'],
         width: p.numAt('w'),
         height: p.numAt('h'),
         excludeFromSemantics: true,
       );
-    if (p.text != null)
-      return Text(
-        value ?? p.text!,
-        style: p.style!.copyWith(color: foreground),
-        textAlign: switch (d['align']) {
-          'CENTER' => TextAlign.center,
-          'RIGHT' => TextAlign.right,
-          _ => TextAlign.left,
-        },
+    }
+    if (p.text != null) {
+      return ConstrainedBox(
+        constraints: BoxConstraints(minHeight: p.numAt('h') ?? 0),
+        child: Text(
+          value ?? p.text!,
+          style: p.style!.copyWith(color: foreground),
+          textAlign: switch (d['align']) {
+            'CENTER' => TextAlign.center,
+            'RIGHT' => TextAlign.right,
+            _ => TextAlign.left,
+          },
+        ),
       );
+    }
     final row = d['row'] == true;
     final List a = d['pad'] ?? [0, 0, 0, 0];
     final pad = EdgeInsets.fromLTRB(
@@ -211,8 +216,9 @@ class Layout {
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       child: build(body),
     );
-    if (refresh != null)
+    if (refresh != null) {
       scroll = RefreshIndicator(onRefresh: refresh, color: ink, child: scroll);
+    }
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -222,16 +228,18 @@ class Layout {
             Expanded(child: scroll),
             if (reference)
               build(foot)
-            else if (MediaQueryData.fromView(
-                  WidgetsBinding.instance.platformDispatcher.views.first,
-                ).viewInsets.bottom ==
-                0)
-              box(
-                foot,
-                content: [
-                  for (final c in foot.children)
-                    if (c.name != 'Системная область жестов') build(c),
-                ],
+            else
+              Builder(
+                builder: (context) =>
+                    MediaQuery.viewInsetsOf(context).bottom > 0
+                    ? const SizedBox.shrink()
+                    : box(
+                        foot,
+                        content: [
+                          for (final c in foot.children)
+                            if (c.name != 'Системная область жестов') build(c),
+                        ],
+                      ),
               ),
           ],
         ),
