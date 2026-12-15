@@ -39,7 +39,16 @@ extension Offers on BoundView {
         child: Stack(
           alignment: Alignment.center,
           children: [
-            box(template),
+            box(screens[1].find('Избранное / Переключатель')),
+            if (MediaQuery.disableAnimationsOf(context))
+              if (on) box(template) else const SizedBox.shrink()
+            else
+              AnimatedOpacity(
+                opacity: on ? 1 : 0,
+                duration: Motion.bookmark,
+                curve: Motion.out,
+                child: box(screens[19].find('Избранное / Переключатель')),
+              ),
             if (busy)
               const Positioned(
                 bottom: 5,

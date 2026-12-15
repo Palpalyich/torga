@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'motion.dart';
+import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:url_launcher/url_launcher.dart';
 import 'api.dart';
 import 'design.dart';
@@ -175,27 +176,72 @@ class BoundView extends Layout {
       if (r == 21 || r == 25 || r == 26) return businessForm(p);
     }
     if (p.text != null) return box(p, value: values[p]);
+    if (n == 'Заголовок выдачи' ||
+        n == 'Цена и метраж' ||
+        n == 'Цена и площадь') {
+      // Bind now: the same template is reused for different offers.
+      final normal = box(p);
+      final stacked = Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 4,
+        children: [for (final child in p.children) build(child)],
+      );
+      return LayoutBuilder(
+        builder: (ctx, constraints) {
+          final scale = MediaQuery.textScalerOf(ctx).scale(14) / 14;
+          return constraints.maxWidth < 238 * scale ? stacked : normal;
+        },
+      );
+    }
     if (n == 'Навигация / Разделы') {
+      final tab = const {
+        'Главная': 0,
+        'Каталог': 1,
+        'Избранное': 19,
+        'Профиль': 20,
+      }[p.label]!;
+      final icon = p.children.first;
+      final reduced = MediaQuery.disableAnimationsOf(context);
       return Semantics(
-        selected:
-            p.label ==
-            const {
-              0: 'Главная',
-              1: 'Каталог',
-              19: 'Избранное',
-              20: 'Профиль',
-            }[r],
+        selected: r == tab,
         child: tap(
           p,
-          () => m.go(
-            {
-              'Главная': 0,
-              'Каталог': 1,
-              'Избранное': 19,
-              'Профиль': 20,
-            }[p.label]!,
+          () {
+            if (m.route != tab) m.go(tab);
+          },
+          child: box(
+            p,
+            content: [
+              AnimatedContainer(
+                key: ValueKey(reduced),
+                duration: reduced ? Duration.zero : Motion.choice,
+                curve: Motion.standard,
+                decoration: BoxDecoration(
+                  color: icon.data['color'] == null
+                      ? Colors.transparent
+                      : Color(icon.data['color']),
+                  borderRadius: BorderRadius.circular(
+                    icon.numAt('radius') ?? 0,
+                  ),
+                ),
+                child: box(icon, background: Colors.transparent),
+              ),
+              build(p.children.last),
+            ],
           ),
         ),
+      );
+    }
+    if ((r == 25 || r == 26) &&
+        n == 'Шаг ${r - 23}' &&
+        m.history.length > 1 &&
+        m.history[m.history.length - 2] == r - 1 &&
+        !MediaQuery.disableAnimationsOf(context)) {
+      return TweenAnimationBuilder<Color?>(
+        tween: ColorTween(begin: Motion.track, end: Color(p.data['color'])),
+        duration: Motion.step,
+        curve: Motion.standard,
+        builder: (_, c, _) => box(p, background: c),
       );
     }
     if (n == 'Назад' || n == 'Закрыть') return tap(p, m.back, label: n);
@@ -296,7 +342,10 @@ class BoundView extends Layout {
         child: tap(
           p,
           () {
-            if (!selected) m.section(n == 'Поддержка');
+            if (m.support != (n == 'Поддержка')) {
+              m.section(n == 'Поддержка');
+              HapticFeedback.selectionClick();
+            }
           },
           child: StateOutline(
             active: selected,
@@ -347,7 +396,9 @@ class BoundView extends Layout {
       'Выйти из аккаунта' => m.logout,
       'Сохранить профиль' || 'Готово' => () => m.save(),
       'Пропустить' => () => m.save(skip: true),
-      'Продолжить' => m.step,
+      'Продолжить' => () {
+        if (m.route == index) m.step();
+      },
       'Сбросить' => m.resetFilters,
       'Показать' => m.apply,
       'Помещение' || 'Консультация' => () => m.query(n.toLowerCase()),

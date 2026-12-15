@@ -243,8 +243,14 @@ void main() {
     expect(memory.raw, isNull);
     expect(find.text('Войдите в Торгу'), findsOneWidget);
   });
-  for (final width in [320, 393, 430]) {
-    testWidgets('Bound views and long text at $width', (t) async {
+  for (final (width, scale) in [
+    (320, 1.0),
+    (393, 1.0),
+    (430, 1.35),
+    (320, 2.0),
+    (412, 2.0),
+  ]) {
+    testWidgets('Bound views and long text at $width x $scale', (t) async {
       t.view.devicePixelRatio = 1;
       t.view.physicalSize = Size(width.toDouble(), 740);
       addTearDown(t.view.reset);
@@ -290,7 +296,7 @@ void main() {
               data: MediaQueryData(
                 size: t.view.physicalSize,
                 viewInsets: EdgeInsets.only(bottom: r == 22 ? 260 : 0),
-                textScaler: TextScaler.linear(width == 430 ? 1.35 : 1),
+                textScaler: TextScaler.linear(scale),
               ),
               child: Builder(builder: (ctx) => BoundView(ctx, m).screen()),
             ),
