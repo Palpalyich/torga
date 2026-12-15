@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
-	"net"
 	"net/http"
 	"net/mail"
 	"regexp"
@@ -79,10 +78,7 @@ func (s *Server) Router() *gin.Engine {
 }
 func (s *Server) rateLimit(limit int, window time.Duration) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		ip, _, splitErr := net.SplitHostPort(c.Request.RemoteAddr)
-		if splitErr != nil {
-			ip = c.Request.RemoteAddr
-		}
+		ip := rateIP(c.Request)
 		key := ip + ":" + c.FullPath()
 		now := time.Now()
 		s.rateMu.Lock()
