@@ -23,6 +23,7 @@ flutter:
     - assets/design.json
     - assets/icons/
     - assets/fonts/OFL.txt
+    - assets/licenses/
   fonts:
     - family: Manrope
       fonts:

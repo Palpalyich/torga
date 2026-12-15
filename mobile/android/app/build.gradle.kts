@@ -4,6 +4,12 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+val releaseKey = listOf("STORE_FILE", "STORE_PASSWORD", "KEY_ALIAS", "KEY_PASSWORD")
+    .map { providers.environmentVariable("TORGA_$it").orNull }
+require(releaseKey.all { it == null } || releaseKey.all { !it.isNullOrBlank() }) {
+    "Incomplete TORGA signing configuration. See mobile/README.md"
+}
+
 android {
     namespace = "ru.torga.torga"
     compileSdk = flutter.compileSdkVersion
@@ -29,11 +35,20 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (releaseKey.first() != null) {
+            create("production") {
+                storeFile = file(releaseKey[0]!!)
+                storePassword = releaseKey[1]
+                keyAlias = releaseKey[2]
+                keyPassword = releaseKey[3]
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("production")
         }
     }
 }

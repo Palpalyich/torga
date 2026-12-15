@@ -58,6 +58,6 @@ const roots=screens.map((n,i)=>{
 });
 fs.mkdirSync(out,{recursive:true});
 fs.writeFileSync(path.join(out,'refs.json'),JSON.stringify(refs));
-icons.forEach((s,i)=>fs.writeFileSync('assets/icons/'+i+'.svg',JSON.parse(s)));
+icons.forEach((s,i)=>fs.writeFileSync('assets/icons/'+i+'.svg',JSON.parse(s).replace('<svg ', '<svg data-export="Torga: Figma layers recomposed; Rune Icons Apache-2.0 where applicable" ')));
 fs.writeFileSync('assets/design.json',JSON.stringify({roots,styles:styles.map(JSON.parse),nodes:nodes.map(JSON.parse)},null,1));
 console.log(nodes.length,'nodes',styles.length,'styles',icons.length,'icons');
