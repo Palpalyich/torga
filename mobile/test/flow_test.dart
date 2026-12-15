@@ -38,6 +38,38 @@ Json sample(int i) => {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadDesign);
+  for (final variant in [27, 28, 29]) {
+    testWidgets('Support selector survives catalog state $variant', (t) async {
+      t.view.devicePixelRatio = 1;
+      t.view.physicalSize = const Size(393, 852);
+      addTearDown(t.view.reset);
+      final m = Mobile(Api(Memory()), (_) {})
+        ..loading = false
+        ..support = true;
+      m.history.add(1);
+      m.catalog.busy = variant == 27;
+      if (!m.catalog.busy) {
+        m.catalog.error = Problem('Ошибка', offline: variant == 29);
+      }
+      late BoundView view;
+      await t.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (ctx) {
+              view = BoundView(ctx, m);
+              return view.screen();
+            },
+          ),
+        ),
+      );
+      expect(t.takeException(), isNull);
+      expect(view.index, variant);
+      expect(find.text('Поддержка'), findsOneWidget);
+      expect(find.text('Имущество'), findsOneWidget);
+      await t.pumpWidget(const SizedBox.shrink());
+      m.dispose();
+    });
+  }
   test('Source URI rejects fixtures and unsafe schemes', () {
     final data = sample(0);
     final offer = Offer(data);

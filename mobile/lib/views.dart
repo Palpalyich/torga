@@ -259,7 +259,8 @@ class BoundView extends Layout {
     if (n == 'Имущество или поддержка' &&
         [27, 28, 29].contains(index) &&
         m.support) {
-      return build(screens[2].find(n));
+      // Render the support variant once, then bind its children normally.
+      return box(screens[2].find(n));
     }
     if (n == 'Фильтры') return tap(p, m.filters, label: n);
     if (n == 'Сортировка') {
