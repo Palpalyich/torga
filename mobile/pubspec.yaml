@@ -22,6 +22,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/design.json
+    - assets/brand/torga.svg
     - assets/icons/
     - assets/fonts/OFL.txt
     - assets/licenses/
