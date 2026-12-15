@@ -23,8 +23,16 @@ function icon(n){
   if(!file)return c.children?.forEach(add);
   const b=c.absoluteRenderBounds||c.absoluteBoundingBox;
   const raw=fs.readFileSync(path.join(src,file.path),'utf8');
-  const x=Math.floor(b.x-box.x+0.001),y=Math.floor(b.y-box.y+0.001);
-  svg+='<g transform="translate('+x+' '+y+')">'+raw.slice(raw.indexOf('>')+1,raw.lastIndexOf('</svg>')).replace(/ id="[^"]+"/g,'')+'</g>';
+  // Preserve subpixel offsets between independently exported Rune paths.
+  // Rune wifi-low is bottom-aligned in the signal family. In the
+  // standalone offline badge center its visible bounds, preserving its paths.
+  const x=Number((b.x-box.x).toFixed(4));
+  const dy=n.name==='Rune / Outline / wifiOff / offline' ? (box.height-b.height)/2 : b.y-box.y;
+  const y=Number(dy.toFixed(4));
+  // The land component embeds a 22-unit master in a 23-unit frame.
+  const scale=n.name==='Rune / Outline / land / land' && box.width===23 &&
+    Math.abs(b.width-18.3333)<0.01 ? 'scale(1.0454545455) ' : '';
+  svg+='<g transform="'+scale+'translate('+x+' '+y+')">'+raw.slice(raw.indexOf('>')+1,raw.lastIndexOf('</svg>')).replace(/ id="[^"]+"/g,'')+'</g>';
  }
  add(n);
  const i=intern(icons,svg+'</svg>');

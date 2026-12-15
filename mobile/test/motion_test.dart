@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -36,6 +37,29 @@ Future<void> mount(WidgetTester t, Mobile m, {bool reduced = false}) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadDesign);
+  test('Every pin has concentric Rune paths at both logical sizes', () {
+    final pins = {
+      for (final page in screens)
+        for (final p in page.tree)
+          if (p.name.contains('location /')) p.data['icon'] as String: p,
+    };
+    expect(pins.length, 11);
+    for (final entry in pins.entries) {
+      final svg = File(entry.key).readAsStringSync();
+      final size = entry.value.numAt('w')!;
+      final offsets = RegExp(r'translate\(([\d.]+) ([\d.]+)\)')
+          .allMatches(svg)
+          .map((m) => Offset(double.parse(m[1]!), double.parse(m[2]!)))
+          .toList();
+      expect(offsets, hasLength(2));
+      // In Rune's 24-unit grid the outer radius including stroke is 9,
+      // and the small circle has a 4-unit radius including stroke.
+      final outer = offsets.first + Offset(size * 9 / 24, size * 9 / 24);
+      final inner = offsets.last + Offset(size * 4 / 24, size * 4 / 24);
+      expect(outer.dx, closeTo(size / 2, .001), reason: entry.key);
+      expect((outer - inner).distance, lessThan(.001), reason: entry.key);
+    }
+  });
   testWidgets(
     'A2 invalid credentials show one working 48 dp eye, never sample bullets',
     (t) async {
