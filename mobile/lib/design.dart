@@ -1,11 +1,12 @@
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
+import 'motion.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 typedef Json = Map<String, dynamic>;
-const ink = Color(0xff142d23),
+const ink = Motion.accent,
     pine = Color(0xff102f25),
     lime = Color(0xffdef886),
     muted = Color(0xff46584d);
@@ -81,15 +82,12 @@ Widget action(Widget child, VoidCallback? onTap, String label) => onTap == null
     : Semantics(
         button: true,
         label: label.isEmpty ? 'Открыть' : null,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onTap,
-          child: child,
-        ),
+        child: PressSurface(onTap: onTap, child: child),
       );
 
 class Layout {
-  const Layout();
+  const Layout({this.referenceGeometry = false});
+  final bool referenceGeometry;
   Widget build(Part p) => box(p);
   Widget box(
     Part p, {
@@ -98,6 +96,7 @@ class Layout {
     Color? background,
     Color? foreground,
     Color? outline,
+    EdgeInsets? padding,
   }) {
     final d = p.data;
     if (d['icon'] != null) {
@@ -143,7 +142,9 @@ class Layout {
         } else if (row && c.numAt('w') == null && !hasFill) {
           item = Flexible(child: item);
         }
-        if (p.name == 'Рекомендация и избранное' &&
+        // Preserve the exported 44 dp row only in the unbound reference.
+        if (referenceGeometry &&
+            p.name == 'Рекомендация и избранное' &&
             c.name == 'Избранное / Переключатель') {
           item = SizedBox(
             width: 48,
@@ -163,7 +164,7 @@ class Layout {
     return Container(
       width: p.fill ? double.infinity : fixed,
       constraints: BoxConstraints(minHeight: minH),
-      padding: pad,
+      padding: padding ?? pad,
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(p.numAt('radius') ?? 0),

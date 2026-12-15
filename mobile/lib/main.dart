@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'motion.dart';
 
 import 'api.dart';
 import 'design.dart';
@@ -32,6 +34,9 @@ class _TorgaState extends State<Torga> {
             content: Text(msg, style: manrope(14, color: Colors.white)),
             backgroundColor: ink,
           ),
+          snackBarAnimationStyle: messenger.currentContext == null
+              ? null
+              : Motion.style(messenger.currentContext!),
         );
     });
     state.start();
@@ -74,9 +79,7 @@ class _TorgaState extends State<Torga> {
             child: Stack(
               children: [
                 if (state.loading && state.route == 22)
-                  const Scaffold(
-                    body: Center(child: CircularProgressIndicator()),
-                  )
+                  const LaunchSurface()
                 else
                   BoundView(context, state).screen(),
                 if (state.working || state.opening)
@@ -84,7 +87,7 @@ class _TorgaState extends State<Torga> {
                     child: AbsorbPointer(
                       child: ColoredBox(
                         color: Color(0x66ffffff),
-                        child: Center(child: CircularProgressIndicator()),
+                        child: Center(child: BusyIndicator()),
                       ),
                     ),
                   ),
@@ -92,6 +95,27 @@ class _TorgaState extends State<Torga> {
             ),
           );
         },
+      ),
+    ),
+  );
+}
+
+/// The system displays the same geometry before the first Flutter frame.
+/// Session restoration is the only gate. No minimum splash duration.
+class LaunchSurface extends StatelessWidget {
+  const LaunchSurface({super.key});
+  @override
+  Widget build(BuildContext context) => ColoredBox(
+    color: ink,
+    child: Center(
+      child: Semantics(
+        label: 'Торга. Загрузка…',
+        child: SvgPicture.asset(
+          'assets/brand/torga.svg',
+          width: 288,
+          height: 288,
+          excludeFromSemantics: true,
+        ),
       ),
     ),
   );

@@ -24,12 +24,32 @@ extension Offers on BoundView {
   Widget bookmark(Offer item) {
     final on = m.favorite(item);
     final template = screens[on ? 19 : 1].find('Избранное / Переключатель');
+    final busy = m.pending.contains(item.id);
     return Semantics(
+      key: ValueKey('bookmark-${item.id}'),
+      container: true,
       toggled: on,
+      enabled: !busy,
+      liveRegion: true,
+      value: busy ? (on ? 'Сохраняем…' : 'Удаляем…') : null,
       child: tap(
         template,
         () => m.toggle(item),
         label: on ? 'Убрать из избранного' : 'В избранное',
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            box(template),
+            if (busy)
+              const Positioned(
+                bottom: 5,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(shape: BoxShape.circle, color: ink),
+                  child: SizedBox.square(dimension: 4),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

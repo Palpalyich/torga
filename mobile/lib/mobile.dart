@@ -347,6 +347,7 @@ class Mobile extends ChangeNotifier {
   }
 
   Future<void> open(Offer item) async {
+    if (opening || route == 15) return;
     final stamp = ++detailRequest;
     opening = true;
     detail = item;
@@ -389,7 +390,7 @@ class Mobile extends ChangeNotifier {
         message('Не удалось изменить избранное.');
       }
     } finally {
-      pending.remove(id);
+      if (owner == saved) pending.remove(id);
       notifyListeners();
     }
   }

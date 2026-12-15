@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'motion.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'api.dart';
 import 'design.dart';
@@ -114,7 +115,7 @@ class BoundView extends Layout {
   );
   Widget get spinner => const Padding(
     padding: EdgeInsets.all(24),
-    child: Center(child: CircularProgressIndicator()),
+    child: Center(child: BusyIndicator()),
   );
   void setText(Part p, List<String> data) {
     final texts = p.tree.where((c) => c.text != null).toList();
@@ -289,7 +290,22 @@ class BoundView extends Layout {
       }
     }
     if (n == 'Имущество' || n == 'Поддержка') {
-      return tap(p, () => m.section(n == 'Поддержка'));
+      final selected = m.support == (n == 'Поддержка');
+      return Semantics(
+        selected: selected,
+        child: tap(
+          p,
+          () {
+            if (!selected) m.section(n == 'Поддержка');
+          },
+          child: StateOutline(
+            active: selected,
+            radius: 10,
+            color: Motion.outline,
+            child: box(p),
+          ),
+        ),
+      );
     }
     if (inputs.containsKey(n) &&
         p.children.any((c) => c.name == 'Контур поля')) {
@@ -308,6 +324,7 @@ class BoundView extends Layout {
         p,
         () => showModalBottomSheet<void>(
           context: context,
+          sheetAnimationStyle: Motion.style(context),
           builder: (_) => SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(24),

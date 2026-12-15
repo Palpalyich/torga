@@ -8,6 +8,7 @@ extension Forms on BoundView {
   ) async {
     final result = await showModalBottomSheet<String>(
       context: context,
+      sheetAnimationStyle: Motion.style(context),
       useSafeArea: true,
       backgroundColor: Colors.white,
       builder: (ctx) => SafeArea(
@@ -75,28 +76,43 @@ extension Forms on BoundView {
     );
   }
 
-  Widget search(Part p) => box(
-    p,
-    content: [
-      action(
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          child: build(p.children.first),
+  Widget search(Part p) => FieldOutline(
+    child: box(
+      p,
+      padding: EdgeInsets.only(right: p.children.length > 2 ? 0 : 12),
+      content: [
+        action(
+          Semantics(
+            container: true,
+            label: 'Искать',
+            child: SizedBox.square(
+              dimension: 48,
+              child: Center(child: build(p.children.first)),
+            ),
+          ),
+          m.query,
+          'Искать',
         ),
-        m.query,
-        'Искать',
-      ),
-      Expanded(
-        child: input(
-          'search',
-          p.children[1],
-          'Название или описание',
-          query: true,
+        Expanded(
+          child: input(
+            'search',
+            p.children[1],
+            'Название или описание',
+            query: true,
+          ),
         ),
-      ),
-      if (p.children.length > 2)
-        tap(p.children.last, () => m.query(''), label: 'Очистить'),
-    ],
+        if (p.children.length > 2)
+          tap(
+            p.children.last,
+            () => m.query(''),
+            label: 'Очистить',
+            child: SizedBox.square(
+              dimension: 48,
+              child: Center(child: build(p.children.last)),
+            ),
+          ),
+      ],
+    ),
   );
   Widget formField(Part p) {
     final key = inputs[p.name]!;
@@ -134,28 +150,37 @@ extension Forms on BoundView {
         'area_min' || 'area_max' => '—',
         _ => 'Без ограничения',
       };
-      value = box(
-        contour,
-        content: [
-          Expanded(
-            child: Semantics(label: p.name, child: input(key, t, hint)),
-          ),
-          if (secret)
-            Semantics(
-              label: m.visible.contains(key)
-                  ? 'Скрыть пароль'
-                  : 'Показать пароль',
-              button: true,
-              child: action(
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  child: build(contour.children.last),
-                ),
-                () => m.toggleVisibility(key),
-                'Пароль',
-              ),
+      value = FieldOutline(
+        error: m.authError && key == 'password',
+        child: box(
+          contour,
+          padding: secret ? const EdgeInsets.only(left: 12) : null,
+          content: [
+            Expanded(
+              child: Semantics(label: p.name, child: input(key, t, hint)),
             ),
-        ],
+            if (secret)
+              Semantics(
+                container: true,
+                label: m.visible.contains(key)
+                    ? 'Скрыть пароль'
+                    : 'Показать пароль',
+                button: true,
+                child: action(
+                  SizedBox.square(
+                    dimension: 48,
+                    child: Center(
+                      child: build(
+                        screens[22].find('Rune / Outline / eye / eye'),
+                      ),
+                    ),
+                  ),
+                  () => m.toggleVisibility(key),
+                  'Пароль',
+                ),
+              ),
+          ],
+        ),
       );
     }
     return box(
@@ -186,10 +211,14 @@ extension Forms on BoundView {
             m.change('preferred_transaction', key);
           }
         },
-        child: box(
-          p,
-          background: selected ? const Color(0xffeeecfc) : Colors.white,
-          outline: selected ? Colors.transparent : const Color(0xffd4ded5),
+        child: StateOutline(
+          active: selected,
+          color: Motion.outline,
+          child: box(
+            p,
+            background: selected ? Motion.selected : Colors.white,
+            outline: selected ? Colors.transparent : Motion.track,
+          ),
         ),
       ),
     );
@@ -220,6 +249,7 @@ extension Forms on BoundView {
               ),
               () => showModalBottomSheet<void>(
                 context: context,
+                sheetAnimationStyle: Motion.style(context),
                 builder: (ctx) => StatefulBuilder(
                   builder: (ctx, update) => SafeArea(
                     child: Column(

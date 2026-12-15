@@ -34,7 +34,9 @@ void main() {
               ),
               child: RepaintBoundary(
                 key: key,
-                child: const Layout().page(i, reference: true),
+                child: const Layout(
+                  referenceGeometry: true,
+                ).page(i, reference: true),
               ),
             ),
           ),
