@@ -15,14 +15,14 @@ type Profile struct {
 }
 
 type Offer struct {
-	Kind, Status, Region, City, Transaction string
-	IntendedUse, Restrictions               string
-	Recipients, Industry, SupportType       string
-	Category                                string
-	Industries, BusinessStages              []string
-	Price, MonthlyPrice, Area               *float64
-	Deadline                                *time.Time
-	VATStatus                               string
+	Kind, Status, Region, City, Transaction   string
+	IntendedUse, Restrictions                 string
+	Recipients, Industry, SupportType         string
+	Category                                  string
+	Industries, BusinessStages, CategoryCodes []string
+	Price, MonthlyPrice, Area                 *float64
+	Deadline                                  *time.Time
+	VATStatus, Currency                       string
 }
 
 type Reason struct {
@@ -138,7 +138,7 @@ func legalFormTerms(form string) []string {
 	case "ip", "ип", "индивидуальный предприниматель":
 		return []string{"ип", "индивидуальный предприниматель"}
 	case "company", "ооо", "организация", "юридическое лицо":
-		return []string{"ооо", "ао", "юридическое лицо", "организац", "коммерческ организация"}
+		return []string{"ооо", "ао", "юридическое лицо", "юридические лица"}
 	case "self employed", "самозанятый":
 		return []string{"самозанят"}
 	case "nko", "нко", "некоммерческая организация":
@@ -164,6 +164,13 @@ func recipientState(form, recipients string) (string, string) {
 		return "unknown", "Условия для этой формы бизнеса требуют проверки"
 	}
 	r := normalize(recipients)
+	// Resolve explicit exclusive forms before generic token matching.
+	if state, reason, ok := exclusiveRecipient(form, r); ok {
+		return state, reason
+	}
+	if containsAny(r, "некоммерческ", "социально ориентирован", "за исключением", "кроме ") || hasToken(r, "нко") {
+		return "unknown", "Состав получателей и исключения требуют проверки"
+	}
 	for _, term := range terms {
 		matched := false
 		if !strings.Contains(term, " ") && len([]rune(term)) <= 3 {
@@ -199,16 +206,17 @@ func supportGoalMatches(goals []string, offer Offer) (bool, bool) {
 	if len(goals) == 0 {
 		return true, false
 	}
-	text := normalize(offer.SupportType + " " + offer.Category)
-	knownOfferType := containsAny(text,
-		"grant", "субсид", "грант", "subsidy", "loan", "microloan",
+	text := normalize(offer.SupportType + " " + offer.Category + " " + strings.Join(offer.CategoryCodes, " "))
+	finance := containsAny(text, "grant", "субсид", "грант", "subsidy", "loan", "microloan",
 		"льготн заем", "микрозаем", "налогов льгот", "tax benefit", "financial support",
-		"финансов", "export", "экспорт", "consulting", "консультац", "консалт",
-		"training", "обучен", "образован", "семинар", "повышен квалификац")
+		"финансов", "credit guarantee", "leasing", "rent benefit", "лизинг")
+	knownOfferType := containsAny(text,
+		"export", "экспорт", "consulting", "консультац", "консалт", "certification",
+		"training", "обучен", "образован", "семинар", "повышен квалификац") || finance
 	for _, goal := range goals {
 		switch normalize(goal) {
 		case "financial support":
-			if containsAny(text, "grant", "субсид", "грант", "subsidy", "loan", "microloan", "льготн заем", "микрозаем", "налогов льгот", "tax benefit", "financial support", "финансов") {
+			if finance {
 				return true, true
 			}
 		case "export":
@@ -323,6 +331,27 @@ func Evaluate(p Profile, o Offer, now time.Time) Match {
 	}
 
 	if o.Kind == "property" {
+		use := o.IntendedUse + " " + o.Restrictions
+		nkoOnly := containsAny(use, "только для нко", "только социально ориентированных нко",
+			"только для социально ориентированных некоммерческих организаций",
+			"исключительно для некоммерческих организаций") ||
+			(containsAny(use, "уставная деятельность", "уставной деятельности") && containsAny(use, "нко", "некоммерческ"))
+		if nkoOnly {
+			weight := 0
+			if p.Industry != "" {
+				weight = 25
+			}
+			switch p.LegalForm {
+			case "":
+				add("recipient", "Помещение только для НКО, форма заявителя не указана", weight, "unknown")
+			case "nko":
+				if containsAny(use, "социально ориентирован") {
+					add("recipient", "Социальную ориентированность НКО нужно подтвердить", weight, "unknown")
+				}
+			default:
+				add("recipient", "Имущество предназначено только для НКО", weight, "mismatched")
+			}
+		}
 		if ok, applicable := propertyGoalMatches(p.Goals, o); applicable {
 			if !ok {
 				add("goal", "Тип недвижимости не соответствует выбранной цели бизнеса", 0, "mismatched")
@@ -354,12 +383,9 @@ func Evaluate(p Profile, o Offer, now time.Time) Match {
 			}
 		}
 
-		if p.Industry != "" {
+		if p.Industry != "" && (!nkoOnly || p.LegalForm == "nko") {
 			if strings.TrimSpace(o.IntendedUse) == "" && strings.TrimSpace(o.Restrictions) == "" {
 				add("intended_use", "Назначение и ограничения имущества не указаны", 25, "unknown")
-			} else if (containsAny(o.IntendedUse+" "+o.Restrictions, "только для нко", "только социально ориентированных нко") ||
-				(containsAny(o.IntendedUse+" "+o.Restrictions, "уставной деятельности") && containsAny(o.IntendedUse+" "+o.Restrictions, "нко"))) && p.LegalForm != "nko" {
-				add("intended_use", "Имущество предназначено только для НКО", 25, "mismatched")
 			} else if industryMatches(p.Industry, o.IntendedUse, nil) {
 				add("intended_use", "Назначение имущества соответствует отрасли бизнеса", 25, "matched")
 			} else {
@@ -383,12 +409,16 @@ func Evaluate(p Profile, o Offer, now time.Time) Match {
 			budget, price = p.PurchaseBudget, o.Price
 		}
 		if budget != nil {
-			if price == nil {
+			if o.Currency != "" && o.Currency != "RUB" {
+				add("budget", "Валюта цены отличается от валюты бюджета", 20, "unknown")
+			} else if price == nil {
 				add("budget", "Цена не указана или период оплаты неизвестен", 20, "unknown")
 			} else if *price <= 0 {
 				add("budget", "Указана нулевая или неподтверждённая цена; требуется уточнение", 20, "unknown")
 			} else if *price <= *budget {
-				if o.VATStatus == "" || o.VATStatus == "unknown" {
+				if o.VATStatus == "excluded" {
+					add("budget", "Начальная цена в пределах бюджета без НДС; полная стоимость требует уточнения", 20, "unknown")
+				} else if o.VATStatus == "" || o.VATStatus == "unknown" {
 					add("budget", "Начальная цена в пределах бюджета, НДС требует уточнения", 20, "unknown")
 				} else {
 					add("budget", "Начальная цена в пределах бюджета", 20, "matched")
@@ -416,7 +446,7 @@ func Evaluate(p Profile, o Offer, now time.Time) Match {
 			}
 		}
 
-		if p.LegalForm != "" {
+		if p.LegalForm != "" || strings.TrimSpace(o.Recipients) != "" {
 			state, text := recipientState(p.LegalForm, o.Recipients)
 			add("recipient", text, 30, state)
 		}
@@ -473,4 +503,34 @@ func Evaluate(p Profile, o Offer, now time.Time) Match {
 		eligibility = "eligible"
 	}
 	return Match{Score: score, Coverage: coverage, Eligibility: eligibility, Reasons: reasons}
+}
+
+// A legal entity can also be a nonprofit. A profile has no social-status field.
+func exclusiveRecipient(form, text string) (string, string, bool) {
+	f := normalize(form)
+	if f != "ip" && f != "company" && f != "nko" && f != "self employed" && f != "individual" {
+		return "", "", false
+	}
+	allowed := false
+	switch text {
+	case "только нко", "только некоммерческие организации", "исключительно некоммерческие организации", "только для нко", "только для некоммерческих организаций":
+		allowed = f == "nko"
+	case "только социально ориентированные нко", "только социально ориентированные некоммерческие организации", "только для социально ориентированных нко":
+		if f == "nko" {
+			return "unknown", "Социальную ориентированность НКО нужно подтвердить", true
+		}
+	case "только юридические лица", "исключительно юридические лица", "только для юридических лиц":
+		allowed = f == "company" || f == "nko"
+	case "только ип", "только индивидуальные предприниматели":
+		if f == "self employed" {
+			return "unknown", "Статус ИП нужно подтвердить отдельно", true
+		}
+		allowed = f == "ip"
+	default:
+		return "", "", false
+	}
+	if allowed {
+		return "matched", "Форма бизнеса указана среди получателей поддержки", true
+	}
+	return "mismatched", "Получатели ограничены другой организационной формой", true
 }

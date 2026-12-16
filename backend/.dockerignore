@@ -1,4 +1,20 @@
-.env
+.env*
+**/.env*
 *.dump
+*.backup
+*.bak
+*.key
+*.pem
+*.pfx
+*.tmp
+*.log
+*.exe
+coverage.out
+.local
+bin
+dist
 .git
 **/*_test.go
+
+# Local demo SQL and fixtures are never needed by API or sync.
+testdata

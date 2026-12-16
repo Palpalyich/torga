@@ -1,0 +1,4 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/torga_ink" />
+    <item android:gravity="center" android:drawable="@drawable/torga_splash" />
+</layer-list>

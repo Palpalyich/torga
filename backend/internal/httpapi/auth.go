@@ -20,19 +20,23 @@ type claims struct {
 	Issued  int64  `json:"iat"`
 }
 
+var accessHeader = base64.RawURLEncoding.EncodeToString([]byte(`{"alg":"HS256","typ":"JWT"}`))
+
 func signAccess(userID, secret string, ttl time.Duration) (string, error) {
 	now := time.Now()
-	header := base64.RawURLEncoding.EncodeToString([]byte(`{"alg":"HS256","typ":"JWT"}`))
 	b, _ := json.Marshal(claims{UserID: userID, Issued: now.Unix(), Expires: now.Add(ttl).Unix()})
 	payload := base64.RawURLEncoding.EncodeToString(b)
-	unsigned := header + "." + payload
+	unsigned := accessHeader + "." + payload
 	mac := hmac.New(sha256.New, []byte(secret))
 	_, _ = mac.Write([]byte(unsigned))
 	return unsigned + "." + base64.RawURLEncoding.EncodeToString(mac.Sum(nil)), nil
 }
 func verifyAccess(token, secret string) (string, error) {
+	if len(token) > 1024 || len(secret) < 32 {
+		return "", errors.New("invalid token")
+	}
 	p := strings.Split(token, ".")
-	if len(p) != 3 {
+	if len(p) != 3 || p[0] != accessHeader {
 		return "", errors.New("invalid token")
 	}
 	mac := hmac.New(sha256.New, []byte(secret))
@@ -46,7 +50,9 @@ func verifyAccess(token, secret string) (string, error) {
 		return "", e
 	}
 	var c claims
-	if json.Unmarshal(raw, &c) != nil || c.UserID == "" || time.Now().Unix() >= c.Expires {
+	now := time.Now().Unix()
+	if json.Unmarshal(raw, &c) != nil || c.UserID == "" || now >= c.Expires || c.Issued <= 0 ||
+		c.Issued > now+30 || c.Expires <= c.Issued {
 		return "", errors.New("expired token")
 	}
 	if _, e = uuid.Parse(c.UserID); e != nil {

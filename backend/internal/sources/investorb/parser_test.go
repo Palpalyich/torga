@@ -82,8 +82,8 @@ func TestToCatalogOpportunity(t *testing.T) {
 		t.Errorf("Неверный SourceID: %d", result.SourceID)
 	}
 
-	if result.CategoryID != UnknownSupportCategoryID {
-		t.Errorf("Неверный CategoryID: %d", result.CategoryID)
+	if result.CategoryCode != "other_support" {
+		t.Errorf("Неверный CategoryCode: %s", result.CategoryCode)
 	}
 
 	if result.LastSeenAt.IsZero() || result.UpdatedAt.IsZero() {
@@ -204,5 +204,18 @@ func TestExtractTextPreservesParagraphsAndLists(t *testing.T) {
 
 	if result != expected {
 		t.Errorf("ожидалось:\n%s\nполучено:\n%s", expected, result)
+	}
+}
+
+func TestMeasureRequiresExplicitTotalLimit(t *testing.T) {
+	const heading = `<h1>Субсидия</h1><div id="sf-support-measures-SHORT_DESCRIPTION">`
+	recognized, err := ParseMeasureDetails(heading + `<p>Размер субсидии&nbsp;не может превышать
+	20 млн. рублей на одного получателя субсидии.</p><p>Лизинговый платёж — не более 5 млн. рублей.</p></div>`)
+	if err != nil || recognized.AmountMax == nil || *recognized.AmountMax != 20000000 || recognized.ApplicationStatus != "" {
+		t.Fatalf("explicit subsidy cap: %+v %v", recognized, err)
+	}
+	unknown, err := ParseMeasureDetails(heading + `<p>Лизинговый платёж — не более 5 млн. рублей.</p></div>`)
+	if err != nil || unknown.AmountMax != nil {
+		t.Fatalf("component amount should not become total: %+v %v", unknown, err)
 	}
 }

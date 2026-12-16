@@ -5,213 +5,358 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"math"
+	"net/url"
+	"regexp"
+	"strconv"
 	"strings"
 	"time"
 )
 
-type CatalogResponse struct {
-	TotalElements int      `json:"totalElements"`
-	Content       []LotRaw `json:"content"`
+type catalogResponse struct {
+	TotalElements *int              `json:"totalElements"`
+	Number        *int              `json:"number"`
+	TotalPages    *int              `json:"totalPages"`
+	Last          bool              `json:"last"`
+	Content       []json.RawMessage `json:"content"`
 }
 
-type LotRaw struct {
-	ID                                string          `json:"id"`
-	LotName                           string          `json:"lotName"`
-	LotDescription                    string          `json:"lotDescription"`
-	SubjectRFCode                     string          `json:"subjectRFCode"`
-	LotStatus                         string          `json:"lotStatus"`
-	NoticeFirstVersionPublicationDate string          `json:"noticeFirstVersionPublicationDate"`
-	BiddEndTime                       string          `json:"biddEndTime"`
-	PriceMinExact                     json.RawMessage `json:"priceMinExact"`
-	CurrencyCode                      string          `json:"currencyCode"`
-	TypeTransaction                   string          `json:"typeTransaction"`
-	IsStopped                         bool            `json:"isStopped"`
-	IsAnnulled                        bool            `json:"isAnnulled"`
+type lotRaw struct {
+	ID                                string                `json:"id"`
+	LotName                           string                `json:"lotName"`
+	LotDescription                    string                `json:"lotDescription"`
+	SubjectRFCode                     string                `json:"subjectRFCode"`
+	LotStatus                         string                `json:"lotStatus"`
+	NoticeFirstVersionPublicationDate string                `json:"noticeFirstVersionPublicationDate"`
+	BiddEndTime                       string                `json:"biddEndTime"`
+	PriceMinExact                     json.RawMessage       `json:"priceMinExact"`
+	PriceMin                          json.RawMessage       `json:"priceMin"`
+	CurrencyCode                      string                `json:"currencyCode"`
+	TypeTransaction                   string                `json:"typeTransaction"`
+	IsStopped                         bool                  `json:"isStopped"`
+	IsAnnulled                        bool                  `json:"isAnnulled"`
+	Category                          struct{ Code string } `json:"category"`
+	LotVAT                            struct{ Code string } `json:"lotVat"`
+	Characteristics                   []attribute           `json:"characteristics"`
+	Attributes                        []attribute           `json:"attributes"`
+	NoticeAttributes                  []attribute           `json:"noticeAttributes"`
+	LotObjects                        []struct {
+		EstateAddress   string
+		Characteristics []attribute
+	} `json:"lotObjects"`
+	LotImages []json.RawMessage `json:"lotImages"`
+	Address   string            `json:"address"`
+	City      string            `json:"city"`
+}
+
+type attribute struct {
+	Code                string
+	Unit                struct{ Code string }
+	Value               json.RawMessage
+	CharacteristicValue json.RawMessage
 }
 
 type Lot struct {
-	ExternalID      string
-	Title           string
-	Description     string
-	RegionCode      string
-	Status          string
-	SourceStatus    string
-	PublishedAt     *time.Time
-	DeadlineAt      *time.Time
-	Price           *float64
-	Currency        string
-	TransactionType string
-	IsStopped       bool
-	IsAnnulled      bool
-	RawData         json.RawMessage
+	ExternalID, Title, Description, RegionCode, City              string
+	Status, SourceStatus, Currency, TransactionType, CategoryCode string
+	PublishedAt, DeadlineAt                                       *time.Time
+	Price                                                         *float64
+	IsStopped, IsAnnulled                                         bool
+	RawData                                                       json.RawMessage
+	Property                                                      propertyDetails
+}
+
+type propertyDetails struct {
+	PricePeriod, PaymentFrequency, VAT, Address, CadastralNumber, IntendedUse, Restrictions string
+	Area                                                                                    *float64
+	Images                                                                                  []string
+	Characteristics                                                                         json.RawMessage
 }
 
 func ParseCatalog(data []byte) ([]Lot, error) {
-	decoder := json.NewDecoder(bytes.NewReader(data))
-
-	var response CatalogResponse
-	if err := decoder.Decode(&response); err != nil {
-		return nil, fmt.Errorf("не удалось разобрать JSON каталога: %w", err)
+	response, err := decodeCatalog(data)
+	if err != nil {
+		return nil, err
 	}
-
-	var extra any
-	if err := decoder.Decode(&extra); err != io.EOF {
-		return nil, fmt.Errorf("после JSON каталога обнаружены лишние данные")
-	}
-
-	if response.Content == nil {
-		return nil, fmt.Errorf("в ответе отсутствует список content")
-	}
-
 	lots := make([]Lot, 0, len(response.Content))
-
-	for index, raw := range response.Content {
-		lot, err := mapLot(raw)
+	for i, raw := range response.Content {
+		lot, err := parseLot(raw)
 		if err != nil {
-			return nil, fmt.Errorf("ошибка обработки лота с индексом %d: %w", index, err)
+			return nil, fmt.Errorf("лот %d: %w", i, err)
 		}
-
 		lots = append(lots, lot)
 	}
-
 	return lots, nil
 }
 
-func mapLot(raw LotRaw) (Lot, error) {
-	if strings.TrimSpace(raw.ID) == "" {
-		return Lot{}, fmt.Errorf("у лота отсутствует ID")
+func decodeCatalog(data []byte) (catalogResponse, error) {
+	var response catalogResponse
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	if err := decoder.Decode(&response); err != nil {
+		return response, fmt.Errorf("некорректный JSON каталога")
 	}
+	var extra any
+	if err := decoder.Decode(&extra); err != io.EOF {
+		return response, fmt.Errorf("лишние данные после ответа каталога")
+	}
+	if response.Content == nil {
+		return response, fmt.Errorf("в ответе отсутствует список content")
+	}
+	return response, nil
+}
 
+func parseLot(data json.RawMessage) (Lot, error) {
+	var raw lotRaw
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return Lot{}, fmt.Errorf("некорректный формат полей лота")
+	}
+	id := strings.TrimSpace(raw.ID)
 	title := strings.TrimSpace(raw.LotName)
-	if title == "" {
-		return Lot{}, fmt.Errorf("у лота %s отсутствует название", raw.ID)
+	if id == "" || title == "" {
+		return Lot{}, fmt.Errorf("отсутствует ID или название лота")
 	}
 
 	lot := Lot{
-		ExternalID:      raw.ID,
-		Title:           title,
-		Description:     strings.TrimSpace(raw.LotDescription),
-		RegionCode:      normalizeRegionCode(raw.SubjectRFCode),
-		Status:          mapStatus(raw.LotStatus, raw.IsStopped, raw.IsAnnulled),
-		SourceStatus:    raw.LotStatus,
-		Currency:        mapCurrency(raw.CurrencyCode),
-		TransactionType: strings.TrimSpace(raw.TypeTransaction),
-		IsStopped:       raw.IsStopped,
-		IsAnnulled:      raw.IsAnnulled,
+		ExternalID: id, Title: title, Description: strings.TrimSpace(raw.LotDescription),
+		RegionCode: strings.TrimSpace(raw.SubjectRFCode), City: strings.TrimSpace(raw.City),
+		Status: mapStatus(raw.LotStatus, raw.IsStopped, raw.IsAnnulled), SourceStatus: raw.LotStatus,
+		CategoryCode: mapCategory(raw.Category.Code), RawData: data,
+		IsStopped: raw.IsStopped, IsAnnulled: raw.IsAnnulled,
 	}
-
+	if lot.RegionCode == "2" {
+		lot.RegionCode = "02"
+	}
+	switch raw.CurrencyCode {
+	case "643", "RUB":
+		lot.Currency = "RUB"
+	case "840", "USD":
+		lot.Currency = "USD"
+	case "978", "EUR":
+		lot.Currency = "EUR"
+	}
+	switch raw.TypeTransaction {
+	case "rent", "sale", "trustManagement":
+		lot.TransactionType = raw.TypeTransaction
+	}
 	var err error
-
-	lot.PublishedAt, err = parseOptionalDate(raw.NoticeFirstVersionPublicationDate)
-	if err != nil {
-		return Lot{}, fmt.Errorf("ошибка даты публикации лота %s: %w", raw.ID, err)
+	if lot.PublishedAt, err = parseDate(raw.NoticeFirstVersionPublicationDate); err != nil {
+		return Lot{}, fmt.Errorf("некорректная дата публикации")
 	}
-
-	lot.DeadlineAt, err = parseOptionalDate(raw.BiddEndTime)
-	if err != nil {
-		return Lot{}, fmt.Errorf("ошибка срока подачи заявок лота %s: %w", raw.ID, err)
+	if lot.DeadlineAt, err = parseDate(raw.BiddEndTime); err != nil {
+		return Lot{}, fmt.Errorf("некорректный срок подачи заявок")
 	}
-
-	lot.Price, err = parsePrice(raw.PriceMinExact)
-	if err != nil {
-		return Lot{}, fmt.Errorf("ошибка цены лота %s: %w", raw.ID, err)
+	priceValue := raw.PriceMinExact
+	if len(priceValue) == 0 || bytes.Equal(priceValue, []byte("null")) {
+		priceValue = raw.PriceMin
 	}
-
-	rawJSON, err := json.Marshal(raw)
-	if err != nil {
-		return Lot{}, fmt.Errorf("не удалось сохранить исходные данные лота %s: %w", raw.ID, err)
+	if price := scalar(priceValue); price != "" {
+		lot.Price = number(price, 1e12)
+		if lot.Price == nil {
+			return Lot{}, fmt.Errorf("некорректная цена")
+		}
+	} else if value := string(priceValue); value != "" && value != "null" &&
+		!strings.HasPrefix(value, "\"") {
+		return Lot{}, fmt.Errorf("некорректный формат цены")
 	}
-	lot.RawData = rawJSON
-
+	lot.Property = mapProperty(raw, lot)
+	if lot.City == "" {
+		if match := cityPattern.FindStringSubmatch(lot.Property.Address); match != nil {
+			lot.City = strings.TrimSpace(match[1])
+		}
+	}
 	return lot, nil
 }
 
-func normalizeRegionCode(code string) string {
-	code = strings.TrimSpace(code)
-	if code == "" {
-		return ""
+func mapCategory(code string) string {
+	switch code {
+	case "11":
+		return "nonresidential"
+	case "301", "302", "303", "304", "305", "306", "307", "308", "309":
+		return "land"
+	default:
+		return "other_property"
 	}
-
-	if code == "2" {
-		return "02"
-	}
-
-	return code
 }
 
-func mapStatus(sourceStatus string, stopped bool, annulled bool) string {
-	if annulled {
+func mapStatus(status string, stopped, annulled bool) string {
+	switch {
+	case annulled || status == "CANCELLED":
 		return "cancelled"
-	}
-
-	if stopped {
+	case stopped:
 		return "unavailable"
 	}
-
-	switch sourceStatus {
+	switch status {
 	case "PUBLISHED":
 		return "published"
 	case "APPLICATIONS_SUBMISSION":
 		return "open"
+	case "APPLICATIONS_REVIEW", "DETERMINING_WINNER", "COMPLETED", "FAILED":
+		return "closed"
 	default:
 		return "unknown"
 	}
 }
 
-func mapCurrency(code string) string {
-	switch code {
-	case "643":
-		return "RUB"
-	default:
-		return ""
-	}
-}
-
-func parseOptionalDate(value string) (*time.Time, error) {
+func parseDate(value string) (*time.Time, error) {
 	value = strings.TrimSpace(value)
 	if value == "" {
 		return nil, nil
 	}
-
 	parsed, err := time.Parse(time.RFC3339, value)
 	if err != nil {
 		return nil, err
 	}
-
-	parsed = parsed.UTC()
-	return &parsed, nil
+	utc := parsed.UTC()
+	return &utc, nil
 }
 
-func parsePrice(value json.RawMessage) (*float64, error) {
-	if len(value) == 0 || string(value) == "null" {
-		return nil, nil
+func scalar(raw json.RawMessage) string {
+	var s string
+	if json.Unmarshal(raw, &s) == nil {
+		return strings.TrimSpace(s)
 	}
+	var n json.Number
+	if json.Unmarshal(raw, &n) == nil {
+		return n.String()
+	}
+	return ""
+}
 
-	var priceString string
-	if err := json.Unmarshal(value, &priceString); err == nil {
-		priceString = strings.TrimSpace(priceString)
-		if priceString == "" {
-			return nil, nil
+func attributeText(raw json.RawMessage) string {
+	if s := scalar(raw); s != "" {
+		return s
+	}
+	var tagged struct{ Name string }
+	if json.Unmarshal(raw, &tagged) == nil {
+		return strings.TrimSpace(tagged.Name)
+	}
+	var flag bool
+	if json.Unmarshal(raw, &flag) == nil {
+		return strconv.FormatBool(flag)
+	}
+	var values []json.RawMessage
+	var parts []string
+	if json.Unmarshal(raw, &values) == nil {
+		for _, value := range values {
+			if s := attributeText(value); s != "" {
+				parts = append(parts, s)
+			}
 		}
+	}
+	return strings.Join(parts, "; ")
+}
 
-		var price float64
-		if _, err := fmt.Sscan(priceString, &price); err != nil {
-			return nil, err
+func number(s string, maxValue float64) *float64 {
+	n, err := strconv.ParseFloat(s, 64)
+	if err != nil || math.IsNaN(n) || n < 0 || n >= maxValue {
+		return nil
+	}
+	return &n
+}
+
+var (
+	addressPattern = regexp.MustCompile(`(?i)по адресу:\s*([^;\r\n]+)`)
+	cityPattern    = regexp.MustCompile(`(?i)(?:^|[,\s])(?:г\.|город\s+)\s*([\p{L}][\p{L} -]*)(?:[,.;]|$)`)
+)
+
+func mapProperty(raw lotRaw, lot Lot) propertyDetails {
+	values := make(map[string]string)
+	areas := make(map[string]*float64)
+	readCharacteristic := func(field attribute) {
+		values[field.Code] = attributeText(field.CharacteristicValue)
+		if field.Unit.Code == "055" || field.Unit.Code == "081" {
+			areas[field.Code] = number(scalar(field.CharacteristicValue), 1e10)
 		}
-		if price < 0 {
-			return nil, fmt.Errorf("цена не может быть отрицательной")
+	}
+	if len(raw.LotObjects) == 1 {
+		for _, field := range raw.LotObjects[0].Characteristics {
+			readCharacteristic(field)
 		}
-		return &price, nil
 	}
-
-	var price float64
-	if err := json.Unmarshal(value, &price); err != nil {
-		return nil, fmt.Errorf("неподдерживаемый формат цены: %s", string(value))
+	for _, field := range raw.Characteristics {
+		if attributeText(field.CharacteristicValue) != "" {
+			readCharacteristic(field)
+		}
 	}
-
-	if price < 0 {
-		return nil, fmt.Errorf("цена не может быть отрицательной")
+	for _, field := range raw.NoticeAttributes {
+		values[field.Code] = attributeText(field.Value)
 	}
-
-	return &price, nil
+	for _, field := range raw.Attributes {
+		if text := attributeText(field.Value); text != "" {
+			values[field.Code] = text
+		}
+	}
+	period := ""
+	switch lot.TransactionType {
+	case "sale":
+		period = "once"
+	case "rent":
+		switch strings.ToLower(strings.ReplaceAll(values["DA_priceMinFor_1_EA(147)"], "ё", "е")) {
+		case "арендный платеж за год":
+			period = "year"
+		case "арендный платеж за месяц":
+			period = "month"
+		}
+	}
+	area := areas["totalAreaRealty"]
+	if lot.CategoryCode == "land" {
+		area = areas["SquareZU"]
+		if area == nil {
+			area = areas["SquareZU_project"]
+		}
+	}
+	address := strings.TrimSpace(raw.Address)
+	if address == "" && len(raw.LotObjects) == 1 {
+		address = strings.TrimSpace(raw.LotObjects[0].EstateAddress)
+	}
+	if address == "" {
+		for _, field := range []string{lot.Title, lot.Description} {
+			if match := addressPattern.FindStringSubmatch(field); match != nil {
+				address = strings.TrimRight(strings.TrimSpace(match[1]), ".")
+				break
+			}
+		}
+	}
+	vat := map[string]string{"excludingVAT": "excluded", "includedVAT": "included", "notAssessedVAT": "not_applicable"}[raw.LotVAT.Code]
+	restrictions := make([]string, 0, 4)
+	for _, key := range []string{"DA_limitations_EA(147)", "DA_limitations_EA(178)", "restrictionsEncumbrances", "typeRestrictionsEncumbrances"} {
+		if value := values[key]; value != "" {
+			restrictions = append(restrictions, value)
+		}
+	}
+	smallBusiness := values["DA_forSmallBusiness_EA(147)"]
+	if strings.EqualFold(smallBusiness, "да") || smallBusiness == "true" {
+		restrictions = append(restrictions, "Только для субъектов МСП, плательщиков НПД или организаций инфраструктуры поддержки МСП")
+	}
+	// The snapshots have opaque image IDs. Only explicit HTTPS URLs on the source
+	// are usable here pending confirmation of the media endpoint.
+	images := []string{}
+	for _, rawImage := range raw.LotImages {
+		var ref struct{ URL string }
+		address := scalar(rawImage)
+		if address == "" && json.Unmarshal(rawImage, &ref) == nil {
+			address = ref.URL
+		}
+		u, err := url.Parse(address)
+		if err == nil && u.Scheme == "https" && u.Host == "torgi.gov.ru" && u.User == nil && u.Path != "" {
+			images = append(images, u.String())
+		}
+	}
+	first := func(keys ...string) string {
+		for _, key := range keys {
+			if values[key] != "" {
+				return values[key]
+			}
+		}
+		return ""
+	}
+	var sourceFields struct{ Characteristics json.RawMessage }
+	_ = json.Unmarshal(lot.RawData, &sourceFields)
+	return propertyDetails{
+		PricePeriod: period, PaymentFrequency: values["DA_termsConditionsPayment_3_EA(147)"],
+		VAT: vat, Address: address, Area: area, Images: images, Characteristics: sourceFields.Characteristics,
+		CadastralNumber: first("cadastralNumberRealty", "CadastralNumber"),
+		IntendedUse:     first("DA_intendedUse_EA(147)", "PermittedUse", "DA_PurposeProviding_IPS(ZK)", "typeNolivingQuarters"),
+		Restrictions:    strings.Join(restrictions, "\n"),
+	}
 }

@@ -50,6 +50,28 @@ func TestCommercialIPExcludedFromNKOOnlyPremises(t *testing.T) {
 	}
 }
 
+func TestNKORestrictionWithSparseProfile(t *testing.T) {
+	now := time.Now()
+	offer := Offer{
+		Kind: "property", Status: "open", Region: "02",
+		IntendedUse: "уставная деятельность социально ориентированной некоммерческой организации",
+	}
+	if match := Evaluate(Profile{LegalForm: "ip", Region: "02"}, offer, now); match.Eligibility != "ineligible" {
+		t.Fatalf("commercial profile: %+v", match)
+	}
+	if match := Evaluate(Profile{Region: "02"}, offer, now); match.Eligibility != "needs_review" {
+		t.Fatalf("missing legal form: %+v", match)
+	}
+}
+
+func TestBudgetWithVATExcludedRequiresReview(t *testing.T) {
+	offer := Offer{Kind: "property", Status: "open", Transaction: "rent", Currency: "RUB", VATStatus: "excluded", MonthlyPrice: f(9000)}
+	match := Evaluate(Profile{MonthlyBudget: f(10000)}, offer, time.Now())
+	if match.Eligibility != "needs_review" || match.Score != nil {
+		t.Fatalf("pre-tax price has unverified fit: %+v", match)
+	}
+}
+
 func TestSupportMatchesGoalIndustryStageAndRegion(t *testing.T) {
 	p := Profile{
 		LegalForm: "ip", Industry: "agriculture", Stage: "starting",
@@ -141,5 +163,28 @@ func TestRecipientMatchingDoesNotTreatIPInsideAnotherWordAsIP(t *testing.T) {
 	state, _ := recipientState("ip", "Тип получателя и иные условия программы")
 	if state != "unknown" {
 		t.Fatalf("substring inside another word must not match ИП, got %s", state)
+	}
+}
+
+func TestExclusiveForms(t *testing.T) {
+	for _, c := range []struct{ r, f, want string }{
+		{"только некоммерческие организации", "company", "ineligible"},
+		{"только некоммерческие организации", "ip", "ineligible"},
+		{"только некоммерческие организации", "nko", "eligible"},
+		{"только социально ориентированные НКО", "nko", "needs_review"},
+		{"только юридические лица", "ip", "ineligible"},
+		{"только юридические лица", "company", "eligible"},
+		{"только юридические лица", "nko", "eligible"},
+		{"только ИП", "nko", "ineligible"},
+		{"только НКО", "self_employed", "ineligible"},
+		{"только ИП", "self_employed", "needs_review"},
+		{"только НКО", "individual", "ineligible"},
+		{"только НКО", "", "needs_review"},
+		{"только для некоммерческих организаций региона", "company", "needs_review"},
+	} {
+		m := Evaluate(Profile{LegalForm: c.f, Region: "02"}, Offer{Kind: "support", Region: "02", Status: "open", Recipients: c.r}, time.Now())
+		if m.Eligibility != c.want {
+			t.Errorf("%+v got %s", c, m.Eligibility)
+		}
 	}
 }

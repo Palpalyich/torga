@@ -1,33 +1,23 @@
+//go:build integration
+
 package investrb
 
 import (
 	"context"
-	"os"
+
 	"testing"
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/joho/godotenv"
 
 	"torga/backend/internal/catalog"
-	"torga/backend/internal/database"
+	"torga/backend/internal/testdb"
 )
 
 func TestSaveWithDetailsToPostgres(t *testing.T) {
-	// Загружаем настройки из .env.
-	if err := godotenv.Load("../../../.env"); err != nil {
-		t.Skipf("Не удалось загрузить .env: %v", err)
-	}
-
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	defer cancel()
-
-	db, err := database.Connect(ctx)
-	if err != nil {
-		t.Fatalf("Не удалось подключиться к PostgreSQL: %v", err)
-	}
-	defer db.Close()
+	ctx := context.Background()
+	db := testdb.Open(t, "../../../migrations")
+	var err error
 
 	// Проверяем наличие источника ИнвестРБ.
 	var sourceID int16
@@ -41,16 +31,16 @@ func TestSaveWithDetailsToPostgres(t *testing.T) {
 
 	// Создаём тестовую карточку.
 	item := catalog.Opportunity{
-		ID:         uuid.NewString(),
-		SourceID:   sourceID,
-		CategoryID: CategoryIDForSupportType("692"),
-		ExternalID: "test-" + uuid.NewString(),
-		Kind:       "support",
-		Title:      "Тестовая мера поддержки",
-		Status:     "unknown",
-		SourceURL:  "https://investrb.ru/",
-		LastSeenAt: time.Now().UTC(),
-		UpdatedAt:  time.Now().UTC(),
+		ID:           uuid.NewString(),
+		SourceID:     sourceID,
+		CategoryCode: CategoryCodeForSupportType("692"),
+		ExternalID:   "test-" + uuid.NewString(),
+		Kind:         "support",
+		Title:        "Тестовая мера поддержки",
+		Status:       "unknown",
+		SourceURL:    "https://investrb.ru/",
+		LastSeenAt:   time.Now().UTC(),
+		UpdatedAt:    time.Now().UTC(),
 	}
 
 	supportType := "692"
@@ -93,6 +83,4 @@ func TestSaveWithDetailsToPostgres(t *testing.T) {
 		t.Errorf("Не удалось удалить тестовую запись: %v", err)
 	}
 
-	_ = os.Getenv("DB_HOST")
-	_ = (*pgxpool.Pool)(nil)
 }
