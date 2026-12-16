@@ -1,5 +1,7 @@
 # REST API v1
 
+[Публичный сервер](https://torga-api.vantaim.ru/api/v1/health) использует https://torga-api.vantaim.ru/api/v1. В каталоге demo60 заголовки помечены [ДЕМО]. При размере страницы 20 исходные 60 записей занимают три страницы. Каталог зависит от срока действия демонстрационных записей.
+
 Базовый путь — `/api/v1`. При локальном запуске адрес API — `http://127.0.0.1:8080/api/v1`. Тела запросов и ответов используют JSON UTF-8. UUID передаются строками, даты — в RFC 3339 со смещением часового пояса, деньги и площадь — десятичными строками. `null` означает неизвестное или неприменимое значение. [Машиночитаемый контракт OpenAPI](openapi.json).
 
 ## Маршруты
@@ -116,7 +118,7 @@ curl -fsS 'http://127.0.0.1:8080/api/v1/opportunities?kind=property&category=non
 
 После добавления в избранное список и подробности возвращают `is_favorite: true` для этого пользователя. Анонимные ответы содержат `false`. При отправленном, но недействительном токене каталог возвращает 401. Избранное может содержать закрытые предложения с актуальным статусом. Каталог по умолчанию скрывает закрытые, остановленные, отменённые, недоступные и явно просроченные предложения. Закрытые и другие завершённые состояния доступны по явному фильтру `status`.
 
-При `kind: support` поле `property` равно `null`; у `support` есть `support_type`, `amount_max`, `industries`, `recipients`, `category_codes` и `territory`. В подробной карточке добавляется `description`. Для имущества доступны `payment_frequency`, `address`, `cadastral_number`, `intended_use`, `restrictions`, `characteristics`; для поддержки — `business_stages`, `conditions`, `requirements`, `application_procedure`, `documents`, `legal_basis`, `operator`, `contacts`. `characteristics` и `contacts` передаются JSON-значениями. При пустых `images` покажите заглушку. `source_url` открывает первоисточник.
+При `kind: support` поле `property` равно `null`; у `support` есть `support_type`, `amount_max`, `industries`, `recipients`, `category_codes` и `territory`. В подробной карточке добавляется `description`. Для имущества доступны `payment_frequency`, `address`, `cadastral_number`, `intended_use`, `restrictions`, `characteristics`; для поддержки — `business_stages`, `conditions`, `requirements`, `application_procedure`, `documents`, `legal_basis`, `operator`, `contacts`. `characteristics` и `contacts` передаются JSON-значениями. При пустых `images` покажите заглушку. Для demo60 поле `source_url` содержит идентификатор URN и не открывает первоисточник.
 
 ## Рекомендации
 

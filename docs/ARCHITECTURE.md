@@ -6,14 +6,17 @@
 
 ```mermaid
 flowchart TD
-  M[Flutter Android] -->|HTTPS JSON| A[Go / Gin REST API]
+  M[Flutter Android] -->|HTTPS JSON| C[Caddy]
+  C --> A[Go / Gin REST API]
   A --> P[(PostgreSQL)]
-  S[Go cmd/sync] --> P
+  S[Go cmd/sync · отключён] -.-> P
   S --> T[ГИС Торги JSON]
   S --> I[ИнвестРБ HTML]
 ```
 
 ## Ответственность модулей
+
+- Flutter хранит состояние экранов и пагинации в mobile.dart и api.dart. Сессия привязана к адресу API и сохраняется через flutter_secure_storage. Общие компоненты используют локальный экспорт дизайна, Manrope и Rune.
 
 - `httpapi` обслуживает авторизацию, профиль, каталог, избранное и представление рекомендаций.
 - `catalog` хранит модели и общую запись предложений. Публичный API читает PostgreSQL.
@@ -39,6 +42,8 @@ torga/
 │   ├── .env.example
 │   ├── docker-compose.yml
 │   └── Dockerfile
+├── mobile/{lib,assets,android,test,tool}/
+├── deploy/examples/
 ├── docs/
 └── .gitignore
 ```
@@ -51,4 +56,4 @@ torga/
 
 ## Развёртывание
 
-Compose поднимает PostgreSQL с постоянным томом и API с проверкой готовности. Опциональный профиль `sync` запускает отдельный процесс из того же образа. Порты опубликованы на loopback, внешний трафик поступает через HTTPS reverse proxy. Конфигурация и команды описаны в [руководстве бэкенда](../backend/README.md).
+В [локальной конфигурации](LOCAL.md) порты опубликованы на loopback. В [серверном шаблоне](BACKEND-RELEASE.md) API доступен только внутри сетей Compose, PostgreSQL изолирован от прокси. Caddy перезаписывает X-Torga-Client-IP. API учитывает только один адрес от настроенного TCP-узла. Автоматический импорт выключен. Для демонстрации данные поступают из demo60.sql.

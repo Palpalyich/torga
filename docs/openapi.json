@@ -5,7 +5,7 @@
     "version": "1.0.0",
     "description": "Контракт MVP для мобильного клиента. Неизвестные значения возвращаются как null."
   },
-  "servers": [{"url":"/api/v1"},{"url":"http://localhost:8080/api/v1","description":"Локальный API"}],
+  "servers": [{"url":"https://torga-api.vantaim.ru/api/v1","description":"Демонстрационный каталог"},{"url":"/api/v1"},{"url":"http://localhost:8080/api/v1","description":"Локальный API"}],
   "paths": {
     "/health": {
       "get": {
