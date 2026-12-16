@@ -1,0 +1,63 @@
+name: torga
+x-log: &logs
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+services:
+  db:
+    image: ${PG_IMAGE:?}
+    restart: unless-stopped
+    logging: *logs
+    environment:
+      POSTGRES_USER: torga_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: torga_demo
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [internal]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "torga_admin", "-d", "torga_demo"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  api:
+    image: torga-backend:${RELEASE_SHA:?}
+    restart: unless-stopped
+    logging: *logs
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_USER: torga_app
+      DB_NAME: torga_demo
+      DB_PASSWORD: ${DB_PASSWORD:?}
+      DB_SSLMODE: disable
+      JWT_SECRET: ${JWT_SECRET:?}
+      MIGRATIONS_DIR: migrations
+      HTTP_ADDR: ":8080"
+      GIN_MODE: release
+      TORGA_TRUSTED_PROXY_IP: ${TORGA_TRUSTED_PROXY_IP:?}
+      SYNC_TORGI_ENABLED: "false"
+      SYNC_INVESTRB_ENABLED: "false"
+    networks:
+      internal: {}
+      proxy:
+        aliases: [torga-api]
+    stop_grace_period: 15s
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/api/v1/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 5s
+networks:
+  internal: {internal: true}
+  proxy: {internal: true}
+volumes:
+  pgdata: {}

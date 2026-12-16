@@ -1,0 +1,12 @@
+api.example.invalid {
+    handle /api/v1/* {
+        reverse_proxy torga-api:8080 {
+            header_up -Forwarded
+            header_up -X-Real-IP
+            header_up X-Torga-Client-IP {http.request.remote.host}
+        }
+    }
+    handle {
+        respond 404
+    }
+}

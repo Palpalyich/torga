@@ -18,3 +18,8 @@ coverage.out
 /backend/dist/
 /.idea/
 /.vscode/
+*.bundle
+*.tar.gz
+*.sql.gz
+*.env
+!**/.env.example

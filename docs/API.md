@@ -148,3 +148,5 @@ curl -fsS 'http://127.0.0.1:8080/api/v1/opportunities?kind=property&category=non
 - Android-эмулятор — `http://10.0.2.2:8080/api/v1`.
 - Устройство по USB — `adb reverse tcp:8080 tcp:8080`, затем `http://127.0.0.1:8080/api/v1`.
 - Рабочая сборка использует HTTPS reverse proxy. Локальный HTTP разрешайте только в отладочной конфигурации Android.
+
+В демонстрационном наборе demo60 поле source_url содержит urn:uuid. Переход на сайт допускается только для проверенных HTTP(S) адресов.

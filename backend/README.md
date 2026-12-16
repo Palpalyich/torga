@@ -60,3 +60,5 @@ TEST_DATABASE_URL='postgres://torga_test@127.0.0.1:55439/torga_test?sslmode=disa
 ## Подключение Flutter
 
 [Руководство по API](../docs/API.md) содержит контракт, JSON-примеры и порядок работы с токенами. [OpenAPI](../docs/openapi.json) описывает маршруты и схемы DTO. Эмулятор Android обращается к хосту по `http://10.0.2.2:8080/api/v1`. Для устройства по USB можно выполнить `adb reverse tcp:8080 tcp:8080` и указать `http://127.0.0.1:8080/api/v1` в отладочной конфигурации. Для боевой сборки используйте адрес HTTPS reverse proxy.
+
+Для защиты используйте [инструкцию кандидата](../docs/BACKEND-RELEASE.md) и demo60.sql вместо минимального seed.sql.

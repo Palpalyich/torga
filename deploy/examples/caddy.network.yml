@@ -1,0 +1,9 @@
+services:
+  caddy:
+    networks:
+      torga_proxy:
+        ipv4_address: ${TORGA_TRUSTED_PROXY_IP:?}
+networks:
+  torga_proxy:
+    external: true
+    name: torga_proxy
