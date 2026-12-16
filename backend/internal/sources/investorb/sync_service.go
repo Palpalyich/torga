@@ -8,6 +8,7 @@ import (
 	"slices"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+	"torga/backend/internal/sources"
 	"torga/backend/internal/syncer"
 )
 
@@ -40,17 +41,37 @@ func Import(db *pgxpool.Pool, client *http.Client, endpoint string) syncer.Impor
 }
 
 func importCatalog(ctx context.Context, endpoint string, fetch catalogPageFetcher, result *syncer.Result, save func(Opportunity) error) error {
-	items, loadErr := loadAllSupportItems(ctx, func(ctx context.Context, supportType string) ([]Opportunity, error) {
-		if supportType == "" {
-			return loadCatalogPagesFromURL(ctx, endpoint, fetch)
+	var items []Opportunity
+	var loadErr error
+	if sources.IsTrial(ctx) {
+		// One unfiltered page only. Do not infer category from the title.
+		html, err := fetch(ctx, endpoint)
+		if err != nil {
+			return err
 		}
-		return loadSupportType(ctx, endpoint, supportType, fetch)
-	}, result)
+		items, _, loadErr = parseCatalogPage(html, endpoint)
+	} else {
+		items, loadErr = loadAllSupportItems(ctx, func(ctx context.Context, supportType string) ([]Opportunity, error) {
+			if supportType == "" {
+				return loadCatalogPagesFromURL(ctx, endpoint, fetch)
+			}
+			return loadSupportType(ctx, endpoint, supportType, fetch)
+		}, result)
+	}
+	seen := map[string]bool{}
 	for _, item := range items {
+		if seen[item.ExternalID] {
+			result.Skipped++
+			continue
+		}
+		seen[item.ExternalID] = true
+		if !sources.TakeRecord(ctx) {
+			return errors.Join(loadErr, sources.ErrBudget)
+		}
 		if ctx.Err() != nil {
 			return errors.Join(loadErr, ctx.Err())
 		}
-		item.PartialCatalog = loadErr != nil
+		item.PartialCatalog = loadErr != nil || sources.IsTrial(ctx)
 		html, err := fetch(ctx, item.SourceURL)
 		if err != nil {
 			result.Record("загрузка подробностей")

@@ -84,6 +84,9 @@ func walk(ctx context.Context, client *http.Client, endpoint string, maxPages in
 				result.Skipped++
 				continue
 			}
+			if !sources.TakeRecord(ctx) {
+				return sources.ErrBudget
+			}
 			if err := visit(lot); err != nil {
 				result.Record("сохранение лота")
 			}
