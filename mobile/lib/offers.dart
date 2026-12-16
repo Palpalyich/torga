@@ -20,6 +20,23 @@ String printable(dynamic v) {
   return v?.toString().trim() ?? '';
 }
 
+extension OfferSource on Offer {
+  bool get isDemo =>
+      data['source']?['code'] == 'demo60' ||
+      title.startsWith('[ДЕМО] ') ||
+      title.startsWith('[ТЕСТ] ');
+
+  bool get usesPortal => isDemo && sourceUri == null;
+
+  Uri? get destination => usesPortal
+      ? Uri.parse(
+          support
+              ? 'https://investrb.ru/ru/business/support/support/'
+              : 'https://torgi.gov.ru/new/public/lots/reg',
+        )
+      : sourceUri;
+}
+
 extension Offers on BoundView {
   Widget bookmark(Offer item) {
     final on = m.favorite(item);
@@ -64,29 +81,177 @@ extension Offers on BoundView {
   }
 
   Widget card(Offer item) {
-    current = item;
-    final p = item.support
+    final template = item.support
         ? screens[2].find('Консультация по бизнес-плану')
         : screens[1].find(
             item.land ? 'Земельный участок' : 'Нежилое помещение',
           );
-    setText(p.find('Название и тип'), [item.meta, item.title]);
-    if (!item.support) {
-      setText(p.find('Цена и площадь'), [item.cost, item.area]);
+    final city = item.data['city'] as String?;
+    const prefix = '[ДЕМО] ';
+    final demo = item.isDemo;
+    var title = item.title.startsWith(prefix)
+        ? item.title.substring(prefix.length)
+        : item.title;
+    // The demo feed also includes the city in the title. Keep it once in the metadata.
+    if (demo && city != null && title.endsWith(' · $city')) {
+      title = title.substring(0, title.length - ' · $city'.length);
     }
-    setDirect(p, [
-      item.support
-          ? [
-              if (item.fields['amount_max'] != null) item.price,
-              if (item.fields['recipients'] != null) item.fields['recipients'],
-              item.status,
-            ].join(' · ')
-          : [
-              if (item.fields['price'] != null) 'Начальная цена · ${item.vat}',
-              item.status,
-            ].join(' · '),
-    ]);
-    return tap(p, () => m.open(item));
+    final meta = [
+      item.support ? item.data['category']['name'] : item.transaction,
+      if (city != null && city.isNotEmpty) city,
+    ].join(' · ');
+    final large = MediaQuery.textScalerOf(context).scale(14) > 17;
+    final heading = Text(title, style: manrope(17, line: 22));
+    final icon = template.find('Тип предложения');
+    final detail = item.support
+        ? item.fields['recipients'] as String?
+        : item.area;
+    final secondary = manrope(12, weight: 500, color: muted, line: 16);
+    return tap(
+      template,
+      () => m.open(item),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: Color(icon.data['color']),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: SizedBox.square(
+                    dimension: 24,
+                    child: FittedBox(child: box(icon.children.first)),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(meta, style: secondary),
+                      if (!large) ...[const SizedBox(height: 2), heading],
+                    ],
+                  ),
+                ),
+                SizedBox.square(dimension: 48, child: bookmark(item)),
+              ],
+            ),
+            if (large) ...[const SizedBox(height: 5), heading],
+            const SizedBox(height: 6),
+            SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 12,
+                runSpacing: 3,
+                children: [
+                  _cardPrice(item, large),
+                  if (detail != null && detail.isNotEmpty)
+                    Text(
+                      detail,
+                      style: manrope(
+                        item.support || item.fields['area_m2'] == null
+                            ? 13
+                            : 15,
+                        color: item.support ? muted : ink,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            if (!item.support && item.fields['price'] != null) ...[
+              const SizedBox(height: 2),
+              Text('Начальная цена · ${item.vat}', style: secondary),
+            ],
+            const SizedBox(height: 6),
+            SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 10,
+                runSpacing: 4,
+                children: [
+                  Text(item.status, style: secondary),
+                  if (demo)
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Motion.selected,
+                        borderRadius: BorderRadius.circular(7),
+                      ),
+                      child: Text(
+                        'Демо',
+                        style: manrope(12, weight: 700, line: 15),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _cardPrice(Offer item, bool large) {
+    if (item.fields[item.support ? 'amount_max' : 'price'] == null) {
+      return Text(item.price, style: manrope(16, color: muted, line: 22));
+    }
+    final period = !item.support && item.period.isNotEmpty
+        ? ' /\u00a0${item.period}'
+        : '';
+    final price = item.price.replaceAll(' ', '\u00a0');
+    if (large) {
+      // Allow the unit to move with the period when the full price cannot fit.
+      final amount = price
+          .replaceFirst('До\u00a0', '')
+          .replaceFirst('\u00a0₽', '');
+      return Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 6,
+        runSpacing: 2,
+        children: [
+          if (item.support) Text('До', style: manrope(15, color: muted)),
+          Text(
+            amount,
+            style: manrope(
+              MediaQuery.sizeOf(context).width < 355 ? 20 : 24,
+              weight: 700,
+            ),
+          ),
+          if (price.endsWith('₽') || period.isNotEmpty)
+            Text(
+              '${price.endsWith('₽') ? '₽' : ''}$period',
+              style: manrope(16),
+            ),
+        ],
+      );
+    }
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(text: price, style: manrope(24, weight: 700, line: 29)),
+          if (period.isNotEmpty)
+            TextSpan(
+              text: period,
+              style: manrope(14, color: muted),
+            ),
+        ],
+      ),
+    );
   }
 
   List<Widget> get next => [
@@ -118,11 +283,7 @@ extension Offers on BoundView {
             () => m.section(m.support),
             label: 'Сбросить фильтры',
           ),
-        for (final item in feed.items) ...[
-          card(item),
-          build(line),
-          const SizedBox(height: 10),
-        ],
+        for (final item in feed.items) ...[card(item), build(line)],
         ...next,
         if (feed.items.any((a) => a.title.startsWith('[ТЕСТ]')))
           build(p.children.last),
@@ -302,8 +463,43 @@ extension Offers on BoundView {
     );
   }
 
+  Widget sourceAction(Part p) {
+    final item = m.detail!;
+    if (!item.usesPortal) return tap(p, source);
+    final label = item.support
+        ? 'Перейти на портал ИнвестРБ'
+        : 'Перейти на портал ГИС Торги';
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          'Демо · Прямой ссылки нет. Откроется каталог.',
+          textAlign: TextAlign.center,
+          style: manrope(12, weight: 500, color: muted, line: 16),
+        ),
+        const SizedBox(height: 6),
+        tap(
+          p,
+          source,
+          child: box(
+            p,
+            content: [
+              Flexible(
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: p.children.first.style,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
   Future<void> source() async {
-    final uri = m.detail!.sourceUri;
+    final uri = m.detail!.destination;
     if (uri == null) {
       m.message('У этого предложения нет доступной ссылки на первоисточник.');
       return;

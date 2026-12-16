@@ -204,43 +204,47 @@ void main() {
     await t.pumpAndSettle();
     expect(m.draft['legal_form'], 'company');
   });
-  testWidgets(
-    'Bookmark consumes edge taps, announces pending, suppresses repeats and rolls back',
-    (t) async {
-      int calls = 0;
-      final done = Completer<http.Response>();
-      final api = Api(
-        Memory()..raw = '{"access_token":"sample"}',
-        transport: MockClient((_) async {
-          calls++;
-          return done.future;
-        }),
-      );
-      await api.restore();
-      final errors = <String>[];
-      final m = Mobile(api, errors.add)..loading = false;
-      m.history.add(0);
-      m.profile = {'city': 'Уфа'};
-      final item = Offer(sample(0));
-      m.home.items.add(item);
-      await mount(t, m);
-      final target = find.byKey(const ValueKey('bookmark-0'));
-      expect(t.getSize(target), const Size.square(48));
-      await t.tapAt(t.getTopLeft(target) + const Offset(2, 1));
-      await t.pump();
-      expect(m.route, 0);
-      expect(m.favorite(item), isTrue);
-      expect(t.widget<Semantics>(target).properties.value, 'Сохраняем…');
-      await t.tap(target);
-      await t.pump();
-      expect(calls, 1);
-      done.complete(http.Response('{}', 500));
-      await t.pumpAndSettle();
-      expect(m.favorite(item), isFalse);
-      expect(m.pending, isEmpty);
-      expect(errors, hasLength(1));
-    },
-  );
+  for (final (route, reduced) in [(0, false), (1, false), (1, true)]) {
+    testWidgets(
+      'Bookmark on route $route (reduced=$reduced) handles edge taps, pending and rollback',
+      (t) async {
+        int calls = 0;
+        final done = Completer<http.Response>();
+        final api = Api(
+          Memory()..raw = '{"access_token":"sample"}',
+          transport: MockClient((_) async {
+            calls++;
+            return done.future;
+          }),
+        );
+        await api.restore();
+        final errors = <String>[];
+        final m = Mobile(api, errors.add)..loading = false;
+        m.history.add(route);
+        m.profile = {'city': 'Уфа'};
+        final item = Offer(sample(0));
+        final feed = route == 0 ? m.home : m.catalog;
+        feed.items.add(item);
+        feed.total = 1;
+        await mount(t, m, reduced: reduced);
+        final target = find.byKey(const ValueKey('bookmark-0'));
+        expect(t.getSize(target), const Size.square(48));
+        await t.tapAt(t.getTopLeft(target) + const Offset(2, 1));
+        await t.pump();
+        expect(m.route, route);
+        expect(m.favorite(item), isTrue);
+        expect(t.widget<Semantics>(target).properties.value, 'Сохраняем…');
+        await t.tap(target);
+        await t.pump();
+        expect(calls, 1);
+        done.complete(http.Response('{}', 500));
+        await t.pumpAndSettle();
+        expect(m.favorite(item), isFalse);
+        expect(m.pending, isEmpty);
+        expect(errors, hasLength(1));
+      },
+    );
+  }
   test('Repeated open and Back invalidate a late detail response', () async {
     final reply = Completer<http.Response>();
     int calls = 0;

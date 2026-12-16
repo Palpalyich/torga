@@ -176,6 +176,16 @@ class BoundView extends Layout {
       if (r == 21 || r == 25 || r == 26) return businessForm(p);
     }
     if (p.text != null) return box(p, value: values[p]);
+    if (n == 'Словесный знак «Торга»') {
+      // The wordmark and its separate dot form one graphic.
+      return FittedBox(
+        fit: BoxFit.scaleDown,
+        child: MediaQuery.withNoTextScaling(child: box(p)),
+      );
+    }
+    if (n == 'Регион' && p.children.any((c) => c.text == 'Башкортостан')) {
+      return FittedBox(fit: BoxFit.scaleDown, child: box(p));
+    }
     if (n == 'Заголовок выдачи' ||
         n == 'Цена и метраж' ||
         n == 'Цена и площадь') {
@@ -226,7 +236,16 @@ class BoundView extends Layout {
                 ),
                 child: box(icon, background: Colors.transparent),
               ),
-              build(p.children.last),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 3),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: MediaQuery.withClampedTextScaling(
+                    maxScaleFactor: 1.35,
+                    child: build(p.children.last),
+                  ),
+                ),
+              ),
             ],
           ),
         ),
@@ -368,7 +387,7 @@ class BoundView extends Layout {
       return chip(p, false);
     }
     if ([21, 25].contains(r) && goals.containsValue(n)) return chip(p, true);
-    if (n.startsWith('Открыть на ')) return tap(p, source);
+    if (n.startsWith('Открыть на ')) return sourceAction(p);
     if (n == 'Условия использования') {
       return tap(
         p,

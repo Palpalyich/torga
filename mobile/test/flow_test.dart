@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
@@ -17,7 +18,7 @@ Json sample(int i) => {
   'kind': i < 2 ? 'property' : 'support',
   'category': {'code': i == 1 ? 'land' : 'grant', 'name': 'Субсидии и гранты'},
   'source': {'name': i < 2 ? 'ГИС Торги' : 'ИнвестРБ'},
-  'property': {
+  'property': <String, dynamic>{
     'price': '123456789012.00',
     'currency': 'RUB',
     'area_m2': '450.00',
@@ -38,6 +39,36 @@ Json sample(int i) => {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadDesign);
+  testWidgets('Catalog keeps demo, terms and status separate from the title', (
+    t,
+  ) async {
+    final m = Mobile(Api(Memory()), (_) {})..loading = false;
+    m.history.add(1);
+    final data = sample(1)
+      ..['title'] = '[ДЕМО] Участок под павильон · Октябрьский'
+      ..['city'] = 'Октябрьский';
+    data['property']['area_m2'] = null;
+    final unknown = sample(0)..['title'] = 'Помещение без цены';
+    unknown['property']['price'] = null;
+    m.catalog.items.addAll([Offer(data), Offer(unknown)]);
+    m.catalog.total = 2;
+    await t.pumpWidget(
+      MaterialApp(home: Builder(builder: (ctx) => BoundView(ctx, m).screen())),
+    );
+    await t.pumpAndSettle();
+    expect(find.text('Демо'), findsOneWidget);
+    expect(find.text('Аренда · Октябрьский'), findsOneWidget);
+    expect(find.text('Участок под павильон'), findsOneWidget);
+    expect(find.textContaining('ГИС Торги'), findsNothing);
+    expect(find.text('Площадь не указана'), findsOneWidget);
+    expect(find.text('Цена не указана'), findsOneWidget);
+    expect(find.textContaining('Начальная цена'), findsOneWidget);
+    expect(find.textContaining('год'), findsOneWidget);
+    expect(find.text('Приём открыт'), findsNWidgets(2));
+    expect(data['title'], '[ДЕМО] Участок под павильон · Октябрьский');
+    await t.pumpWidget(const SizedBox.shrink());
+    m.dispose();
+  });
   for (final variant in [27, 28, 29]) {
     testWidgets('Support selector survives catalog state $variant', (t) async {
       t.view.devicePixelRatio = 1;
@@ -84,7 +115,55 @@ void main() {
     }
     data['source_url'] = 'https://torgi.gov.ru/new/public/lots';
     expect(offer.sourceUri?.host, 'torgi.gov.ru');
+    expect(offer.destination, offer.sourceUri);
+    expect(offer.usesPortal, isFalse);
+    data['source_url'] = null;
+    data['title'] = 'Обычное предложение';
+    expect(offer.destination, isNull);
   });
+  for (final (kind, portal, url) in [
+    (0, 'ГИС Торги', 'https://torgi.gov.ru/new/public/lots/reg'),
+    (1, 'ГИС Торги', 'https://torgi.gov.ru/new/public/lots/reg'),
+    (2, 'ИнвестРБ', 'https://investrb.ru/ru/business/support/support/'),
+    (3, 'ИнвестРБ', 'https://investrb.ru/ru/business/support/support/'),
+  ]) {
+    testWidgets(
+      'Demo detail $kind names the portal and explains the fallback',
+      (t) async {
+        final m = Mobile(Api(Memory()), (_) {})..loading = false;
+        final item = Offer(
+          sample(kind)
+            ..['title'] = '[ДЕМО] Название'
+            ..['source_url'] = 'urn:uuid:demo',
+        );
+        expect(item.destination.toString(), url);
+        m.history.add(15);
+        m.detail = item;
+        await t.pumpWidget(
+          MaterialApp(
+            home: Builder(builder: (ctx) => BoundView(ctx, m).screen()),
+          ),
+        );
+        await t.pumpAndSettle();
+        expect(find.text('Перейти на портал $portal'), findsOneWidget);
+        expect(find.textContaining('Прямой ссылки нет'), findsOneWidget);
+        expect(t.takeException(), isNull);
+        final direct = Uri.parse(url).resolve('example');
+        item.data['source_url'] = direct.toString();
+        expect(item.destination, direct);
+        await t.pumpWidget(
+          MaterialApp(
+            home: Builder(builder: (ctx) => BoundView(ctx, m).screen()),
+          ),
+        );
+        await t.pumpAndSettle();
+        expect(find.text('Открыть на $portal'), findsOneWidget);
+        expect(find.textContaining('Прямой ссылки нет'), findsNothing);
+        await t.pumpWidget(const SizedBox.shrink());
+        m.dispose();
+      },
+    );
+  }
   testWidgets('Sort, apply purchase filters and reset', (t) async {
     t.view.devicePixelRatio = 1;
     t.view.physicalSize = const Size(393, 852);
@@ -188,7 +267,7 @@ void main() {
     expect(find.text('1 предложение'), findsOneWidget);
     await t.tap(find.textContaining('[ТЕСТ]').first);
     await t.pumpAndSettle();
-    expect(find.text('Открыть на ГИС Торги'), findsOneWidget);
+    expect(find.text('Перейти на портал ГИС Торги'), findsOneWidget);
     await t.binding.handlePopRoute();
     await t.pumpAndSettle();
     expect(find.text('1 предложение'), findsOneWidget);
@@ -336,6 +415,23 @@ void main() {
         );
         await t.pumpAndSettle();
         expect(t.takeException(), isNull, reason: 'screen $r');
+        if (r == 1 && scale == 2) {
+          for (final text in [
+            'торга',
+            'Главная',
+            'Каталог',
+            'Избранное',
+            'Профиль',
+          ]) {
+            final finder = find.text(text).last;
+            final paragraph = t.renderObject<RenderParagraph>(finder);
+            final boxes = paragraph.getBoxesForSelection(
+              TextSelection(baseOffset: 0, extentOffset: text.length),
+            );
+            expect(boxes.map((b) => b.top).toSet(), hasLength(1), reason: text);
+            expect(paragraph.didExceedMaxLines, isFalse, reason: text);
+          }
+        }
       }
     });
   }
