@@ -165,3 +165,23 @@ func TestRecipientMatchingDoesNotTreatIPInsideAnotherWordAsIP(t *testing.T) {
 		t.Fatalf("substring inside another word must not match ИП, got %s", state)
 	}
 }
+
+func TestExclusiveForms(t *testing.T) {
+	for _, c := range []struct{ r, f, want string }{
+		{"только некоммерческие организации", "company", "ineligible"},
+		{"только некоммерческие организации", "ip", "ineligible"},
+		{"только некоммерческие организации", "nko", "eligible"},
+		{"только социально ориентированные НКО", "nko", "needs_review"},
+		{"только юридические лица", "ip", "ineligible"},
+		{"только юридические лица", "company", "eligible"},
+		{"только юридические лица", "nko", "eligible"},
+		{"только ИП", "nko", "ineligible"},
+		{"только НКО", "", "needs_review"},
+		{"только для некоммерческих организаций региона", "company", "needs_review"},
+	} {
+		m := Evaluate(Profile{LegalForm: c.f, Region: "02"}, Offer{Kind: "support", Region: "02", Status: "open", Recipients: c.r}, time.Now())
+		if m.Eligibility != c.want {
+			t.Errorf("%+v got %s", c, m.Eligibility)
+		}
+	}
+}

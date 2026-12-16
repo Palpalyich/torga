@@ -138,7 +138,7 @@ func legalFormTerms(form string) []string {
 	case "ip", "ип", "индивидуальный предприниматель":
 		return []string{"ип", "индивидуальный предприниматель"}
 	case "company", "ооо", "организация", "юридическое лицо":
-		return []string{"ооо", "ао", "юридическое лицо", "организац", "коммерческ организация"}
+		return []string{"ооо", "ао", "юридическое лицо", "юридические лица"}
 	case "self employed", "самозанятый":
 		return []string{"самозанят"}
 	case "nko", "нко", "некоммерческая организация":
@@ -164,6 +164,13 @@ func recipientState(form, recipients string) (string, string) {
 		return "unknown", "Условия для этой формы бизнеса требуют проверки"
 	}
 	r := normalize(recipients)
+	// Resolve explicit exclusive forms before generic token matching.
+	if state, reason, ok := exclusiveRecipient(form, r); ok {
+		return state, reason
+	}
+	if containsAny(r, "некоммерческ", "социально ориентирован", "за исключением", "кроме ") || hasToken(r, "нко") {
+		return "unknown", "Состав получателей и исключения требуют проверки"
+	}
 	for _, term := range terms {
 		matched := false
 		if !strings.Contains(term, " ") && len([]rune(term)) <= 3 {
@@ -338,7 +345,9 @@ func Evaluate(p Profile, o Offer, now time.Time) Match {
 			case "":
 				add("recipient", "Помещение только для НКО, форма заявителя не указана", weight, "unknown")
 			case "nko":
-				// Check the intended use against the profile's activity below.
+				if containsAny(use, "социально ориентирован") {
+					add("recipient", "Социальную ориентированность НКО нужно подтвердить", weight, "unknown")
+				}
 			default:
 				add("recipient", "Имущество предназначено только для НКО", weight, "mismatched")
 			}
@@ -437,7 +446,7 @@ func Evaluate(p Profile, o Offer, now time.Time) Match {
 			}
 		}
 
-		if p.LegalForm != "" {
+		if p.LegalForm != "" || strings.TrimSpace(o.Recipients) != "" {
 			state, text := recipientState(p.LegalForm, o.Recipients)
 			add("recipient", text, 30, state)
 		}
@@ -494,4 +503,31 @@ func Evaluate(p Profile, o Offer, now time.Time) Match {
 		eligibility = "eligible"
 	}
 	return Match{Score: score, Coverage: coverage, Eligibility: eligibility, Reasons: reasons}
+}
+
+// A legal entity can also be a nonprofit. A profile has no social-status field.
+func exclusiveRecipient(form, text string) (string, string, bool) {
+	f := normalize(form)
+	if f != "ip" && f != "company" && f != "nko" {
+		return "", "", false
+	}
+	allowed := false
+	switch text {
+	case "только нко", "только некоммерческие организации", "исключительно некоммерческие организации", "только для нко", "только для некоммерческих организаций":
+		allowed = f == "nko"
+	case "только социально ориентированные нко", "только социально ориентированные некоммерческие организации", "только для социально ориентированных нко":
+		if f == "nko" {
+			return "unknown", "Социальную ориентированность НКО нужно подтвердить", true
+		}
+	case "только юридические лица", "исключительно юридические лица", "только для юридических лиц":
+		allowed = f == "company" || f == "nko"
+	case "только ип", "только индивидуальные предприниматели":
+		allowed = f == "ip"
+	default:
+		return "", "", false
+	}
+	if allowed {
+		return "matched", "Форма бизнеса указана среди получателей поддержки", true
+	}
+	return "mismatched", "Получатели ограничены другой организационной формой", true
 }
