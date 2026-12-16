@@ -508,7 +508,7 @@ func Evaluate(p Profile, o Offer, now time.Time) Match {
 // A legal entity can also be a nonprofit. A profile has no social-status field.
 func exclusiveRecipient(form, text string) (string, string, bool) {
 	f := normalize(form)
-	if f != "ip" && f != "company" && f != "nko" {
+	if f != "ip" && f != "company" && f != "nko" && f != "self employed" && f != "individual" {
 		return "", "", false
 	}
 	allowed := false
@@ -522,6 +522,9 @@ func exclusiveRecipient(form, text string) (string, string, bool) {
 	case "только юридические лица", "исключительно юридические лица", "только для юридических лиц":
 		allowed = f == "company" || f == "nko"
 	case "только ип", "только индивидуальные предприниматели":
+		if f == "self employed" {
+			return "unknown", "Статус ИП нужно подтвердить отдельно", true
+		}
 		allowed = f == "ip"
 	default:
 		return "", "", false

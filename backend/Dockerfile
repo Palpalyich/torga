@@ -11,7 +11,7 @@ FROM alpine:3.22
 RUN apk add --no-cache ca-certificates tzdata
 WORKDIR /app
 COPY --from=build /out/torga-api /out/torga-sync /app/
-COPY migrations /app/migrations
+COPY --chmod=755 migrations /app/migrations
 ENV HTTP_ADDR=:8080
 EXPOSE 8080
 USER 10001:10001

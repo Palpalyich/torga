@@ -176,6 +176,9 @@ func TestExclusiveForms(t *testing.T) {
 		{"только юридические лица", "company", "eligible"},
 		{"только юридические лица", "nko", "eligible"},
 		{"только ИП", "nko", "ineligible"},
+		{"только НКО", "self_employed", "ineligible"},
+		{"только ИП", "self_employed", "needs_review"},
+		{"только НКО", "individual", "ineligible"},
 		{"только НКО", "", "needs_review"},
 		{"только для некоммерческих организаций региона", "company", "needs_review"},
 	} {

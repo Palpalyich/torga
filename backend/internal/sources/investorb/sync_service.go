@@ -58,13 +58,18 @@ func importCatalog(ctx context.Context, endpoint string, fetch catalogPageFetche
 			return loadSupportType(ctx, endpoint, supportType, fetch)
 		}, result)
 	}
-	seen := map[string]bool{}
+	var seen map[string]bool
+	if sources.IsTrial(ctx) {
+		seen = make(map[string]bool)
+	}
 	for _, item := range items {
-		if seen[item.ExternalID] {
+		if seen != nil && seen[item.ExternalID] {
 			result.Skipped++
 			continue
 		}
-		seen[item.ExternalID] = true
+		if seen != nil {
+			seen[item.ExternalID] = true
+		}
 		if !sources.TakeRecord(ctx) {
 			return errors.Join(loadErr, sources.ErrBudget)
 		}
